@@ -1,0 +1,132 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مهامي | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612192003"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b3141c"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})</script></head><body>
+<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html">تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html">نماذج الاحصائيات</a><a href="training.html">ملف التدريب</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="records.html">سجلات الفحص</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="la7a.html">لائحة الجزاءات</a><a href="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
+<main>
+<div class="eyebrow">خاص · بكلمة سر</div><h1>مهامي على <em>التقويم.</em></h1>
+<p class="lead">أضف مهمة وهتظهر في تقويم جوجل بتاعك تلقائيًا. التعديل أو الحذف هنا بيتغير في التقويم كمان.</p>
+<div id="lock" class="tk-card"><label class="tk-l">كلمة السر</label><div class="tk-pw"><span class="pw"><input type="password" id="pw" class="tk-i" autocomplete="current-password"><button type="button" class="eye" id="eye" aria-label="إظهار كلمة السر" title="إظهار كلمة السر"><svg class="i1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.7-6.5 10-6.5S22 12 22 12s-3.7 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg><svg class="i2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.7-6.5 10-6.5S22 12 22 12s-3.7 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 4l16 16"/></svg></button></span></div><button class="tk-b" id="go">دخول</button><div id="lerr" class="tk-e"></div></div>
+<div id="app" style="display:none"><div class="tk-tabs"><button class="tk-t on" data-t="add" id="t_add">إضافة مهمة</button><button class="tk-t" data-t="list">مهامي</button></div>
+<div id="p_add" class="tk-card">
+<h3 id="ftitle">مهمة جديدة</h3>
+<label class="tk-l">العنوان *</label><input class="tk-i" id="f_title" maxlength="120">
+<div class="tk-row"><div><label class="tk-l">التاريخ *</label><input type="date" class="tk-i" id="f_date"></div>
+<div><label class="tk-l">من</label><input type="time" class="tk-i" id="f_start"></div>
+<div><label class="tk-l">إلى</label><input type="time" class="tk-i" id="f_end"></div></div>
+<label class="tk-c"><input type="checkbox" id="f_all"> طوال اليوم</label>
+<label class="tk-l">المكان</label><input class="tk-i" id="f_loc" maxlength="120">
+<label class="tk-l">ملاحظات</label><textarea class="tk-i" id="f_notes" rows="3" maxlength="1000"></textarea>
+<div id="rw"><label class="tk-l">تنبيه قبل الموعد</label><select class="tk-i" id="f_rem"><option value="0">بدون</option><option value="10">10 دقائق</option><option value="30" selected>30 دقيقة</option><option value="60">ساعة</option><option value="1440">يوم</option></select></div>
+<div id="rp"><label class="tk-l">التكرار</label><select class="tk-i" id="f_rep"><option value="none" selected>لا يتكرر</option><option value="daily">يومي</option><option value="weekly">أسبوعي</option><option value="monthly">شهري</option></select>
+<div id="rp2" style="display:none">
+<div id="rpw" style="display:none"><label class="tk-l">يوم الأسبوع (بيتختار تلقائي من تاريخ المهمة)</label><select class="tk-i" id="f_wday"><option value="0">الأحد</option><option value="1">الاثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option><option value="5">الجمعة</option><option value="6">السبت</option></select></div>
+<label class="tk-l">ينتهي</label><select class="tk-i" id="f_endt"><option value="never" selected>بدون نهاية</option><option value="times">بعد عدد مرات</option><option value="until">حتى تاريخ</option></select>
+<div id="rpt" style="display:none;margin-top:8px"><input type="number" class="tk-i" id="f_ntimes" min="2" max="100" value="10" inputmode="numeric"></div>
+<div id="rpu" style="display:none;margin-top:8px"><input type="date" class="tk-i" id="f_until"></div>
+</div></div>
+<div class="tk-e" id="ferr"></div><div class="tk-n" id="fhint" style="display:none"></div>
+<button class="tk-b" id="save">حفظ المهمة</button> <button class="tk-b tk-a" id="cancel" style="display:none">إلغاء التعديل</button>
+</div>
+<div id="p_list" class="tk-card tk-wide" style="display:none"><h3>مهامي القادمة <small style="font-weight:400;color:#51606e">(من تقويمك، الـ90 يوم الجاية — المتكرر بيظهر مرة واحدة)</small></h3><div class="tk-tw"><table class="tk-tb"><thead><tr><th>المهمة</th><th>التاريخ</th><th>الوقت</th><th>التكرار</th><th>التنبيه</th><th>المكان</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="rows_msg" class="tk-n"></div></div><div id="scpop" style="display:none"><div class="tk-modal"><b id="sc_t"></b><p id="sc_d"></p><button id="sc_one" class="tk-b">هذا الموعد فقط</button> <button id="sc_all" class="tk-b tk-a2">كل المرات</button> <button id="sc_x" class="tk-b tk-a">إلغاء</button></div></div>
+<div class="tk-n" id="stat"></div>
+</div></main>
+<style>
+.tk-card{background:#fff;border:1px solid #d8dee4;border-radius:14px;padding:18px;margin:14px 0;max-width:720px}
+.tk-l{display:block;font-weight:700;margin:12px 0 4px;font-size:14px}.tk-i{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b9c2cb;border-radius:9px;font:inherit;background:#fff}
+.tk-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}@media(max-width:560px){.tk-row{grid-template-columns:1fr}}
+.tk-c{display:flex;align-items:center;gap:8px;margin:10px 0;font-weight:700}.tk-c input{width:auto}.tk-b{margin-top:14px;padding:12px 22px;border:0;border-radius:10px;background:#b3141c;color:#fff;font:inherit;font-weight:700;cursor:pointer}.tk-b.tk-a{background:#e8ecf0;color:#0f2a47}
+.tk-e{color:#8f1016;font-weight:700;margin-top:8px}.tk-n{color:#1b6e3a;font-weight:700;margin:8px 0}
+.tk-wide{max-width:1100px}.tk-tw{overflow-x:auto}.tk-tb{width:100%;border-collapse:collapse;min-width:760px}.tk-tb th{background:#0f2a47;color:#fff;font-size:13px;padding:9px 10px;text-align:right;white-space:nowrap}.tk-tb td{border-top:1px solid #e3e8ee;padding:9px 10px;font-size:14px;vertical-align:middle}.tk-tb tr:hover td{background:#f6f8fa}.tk-tb small{color:#51606e;display:block;font-size:12px}.tk-tb td.tk-acts{white-space:nowrap}.tk-tb td.tk-acts button{margin:2px;padding:5px 14px;font-size:13px}.tk-s{display:inline-block;border-radius:99px;padding:1px 9px;font-size:11px;font-weight:700;margin-right:5px}.tk-s.ok{background:#e6f4ea;color:#1e7e34}.tk-s.wt{background:#fff3cd;color:#8a6d00}.tk-rem{display:inline-block;background:#eef2f7;border:1px solid #d0d8e0;border-radius:99px;padding:1px 9px;font-size:11px;margin:1px}.tk-b.tk-a2{background:#b3141c;color:#fff !important;border-color:#b3141c}#scpop{position:fixed;inset:0;background:rgba(15,42,71,.45);z-index:99;display:flex;align-items:center;justify-content:center}.tk-modal{background:#fff;border-radius:14px;padding:20px;max-width:420px;width:90%;text-align:center}.tk-modal b{font-size:16px}.tk-modal p{color:#51606e;font-size:14px;margin:10px 0 16px}.tk-modal .tk-b{margin:4px;padding:10px 16px;font-size:14px}
+.tk-tabs{display:flex;gap:8px;margin-top:10px}.tk-t{color:#0f2a47;padding:11px 20px;border-radius:10px;border:1px solid #b9c2cb;background:#fff;font:inherit;font-weight:700;cursor:pointer}.tk-t.on{background:#0f2a47;color:#fff !important;border-color:#0f2a47}
+.tk-r{border:1px solid #e1e6eb;border-radius:11px;padding:12px;margin:10px 0}.tk-r b{font-size:16px}.tk-r small{display:block;color:#51606e;margin-top:3px}
+.tk-s{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;margin-inline-start:8px}.tk-s.ok{background:#dff3e5;color:#1b6e3a}.tk-s.wt{background:#fff3cd;color:#7a5b00}.tk-s.dl{background:#fde2e2;color:#8f1016}
+.tk-pw{display:flex;gap:8px;align-items:stretch}.tk-eye{padding:0 16px;border:1px solid #b9c2cb;border-radius:9px;background:#fff;color:#0f2a47;font:inherit;font-weight:700;cursor:pointer}
+.tk-d{font-weight:700;color:#0f2a47;margin:16px 0 4px;padding-bottom:4px;border-bottom:2px solid #e1e6eb}
+.tk-x{margin-top:8px}.tk-x button{color:#0f2a47;padding:8px 16px;border-radius:8px;border:1px solid #b9c2cb;background:#fff;font:inherit;cursor:pointer;margin-inline-end:8px}.tk-x .d{color:#8f1016 !important;border-color:#e3b0b3}
+</style>
+<script>
+var API='/readonly.html',KEY='',MOCK=false,EDIT=null,TASKS=[];
+try{KEY=sessionStorage.getItem('tk_key')||''}catch(e){}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var MD=[{id:'a1|2026-12-06',title:'اكلم ابويا وامي واخواتي',date:'2026-12-06',start:'18:00',end:'19:00',allday:0,loc:'',notes:'',rec:1,mine:0,sync:'synced',rems:[30]},
+{id:'a1|2026-12-13',title:'اكلم ابويا وامي واخواتي',date:'2026-12-13',start:'18:00',end:'19:00',allday:0,loc:'',notes:'',rec:1,mine:0,sync:'synced',rems:[30]},
+{id:'a1|2026-12-20',title:'اكلم ابويا وامي واخواتي',date:'2026-12-20',start:'18:00',end:'19:00',allday:0,loc:'',notes:'',rec:1,mine:0,sync:'synced',rems:[30]},
+{id:'a6|2026-12-03',title:'فحص المخازن وطلمبات الحريق',date:'2026-12-03',start:'09:00',end:'10:00',allday:0,loc:'',notes:'',rec:1,mine:0,sync:'synced',rems:[60,1440]},
+{id:'a6|2026-12-10',title:'فحص المخازن وطلمبات الحريق',date:'2026-12-10',start:'09:00',end:'10:00',allday:0,loc:'',notes:'',rec:1,mine:0,sync:'synced',rems:[60,1440]},
+{id:'a6|2026-12-17',title:'فحص المخازن وطلمبات الحريق',date:'2026-12-17',start:'09:00',end:'10:00',allday:0,loc:'',notes:'',rec:1,mine:0,sync:'synced',rems:[60,1440]},
+{id:'a2|2026-12-10',title:'تقييم واختيار رجل السلامة',date:'2026-12-10',start:'09:00',end:'10:00',allday:0,loc:'',notes:'',rec:0,mine:0,sync:'synced',rems:[30]},
+{id:'a3|2026-12-10',title:'اجتماع لجنة السلامة',date:'2026-12-10',start:'10:00',end:'11:30',allday:0,loc:'قاعة الاجتماعات',notes:'مراجعة ملاحظات نوفمبر',rec:0,mine:1,sync:'synced',rems:[10]},
+{id:'a4|2026-12-14',title:'تفتيش الطفايات - المخزن',date:'2026-12-14',start:'',end:'',allday:1,loc:'',notes:'',rec:0,mine:1,sync:'synced',rems:[1440]},
+{id:'a5|2026-12-15',title:'القياسات البيئية',date:'2026-12-15',start:'09:00',end:'10:00',allday:0,loc:'',notes:'',rec:0,mine:0,sync:'synced',rems:[]}];
+function api(m,p,b){if(MOCK)return new Promise(function(res){setTimeout(function(){if(m==='GET')return res({tasks:MD});if(m==='POST'){if(b.id){MD.forEach(function(t,i){if(t.id==b.id)MD[i]=Object.assign({},t,b,{sync:'synced'})})}else{b.id=Date.now();b.sync='synced';MD.push(b)}}
+if(m==='DELETE'){MD=MD.filter(function(t){return t.id!=b.id})}res({ok:1})},150)});
+var body={key:KEY,action:m==='GET'?'cal':(m==='POST'?(b.id?'calsave':'save'):'caldelete')};if(m==='POST')body.task=b;if(m==='DELETE'||(m==='POST'&&b.id))body.id=b.id;if(b&&b.scope)body.scope=b.scope;
+return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(j&&j.error)throw{st:j.error==='unauthorized'?401:500,j:j};return j})}
+function show(){$('lock').style.display='none';$('app').style.display='';load()}
+
+$('pw').onkeydown=function(e){if(e.key==='Enter')$('go').click()};
+$('go').onclick=function(){KEY=$('pw').value;$('lerr').textContent='';api('GET','/api/tasks').then(function(){if(window.hseAudit)hseAudit(1,'/tasks');try{sessionStorage.setItem('tk_key',KEY)}catch(e){}show()}).catch(function(e){if(window.hseAudit)hseAudit(0,'/tasks');$('lerr').textContent=(e&&e.st===401)?'كلمة السر غير صحيحة.':'تعذر الاتصال، حاول مرة أخرى.'})};
+if(KEY||MOCK){KEY=KEY||'x';api('GET','/api/tasks').then(function(){show();if(location.hash=='#list')tab('list');if(location.hash=='#edit'){TASKS=MD;edit(1)}}).catch(function(){})}
+document.querySelectorAll('.tk-t').forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
+function tab(t){document.querySelectorAll('.tk-t').forEach(function(x){x.classList.toggle('on',x.dataset.t===t)});$('p_add').style.display=t==='add'?'':'none';$('p_list').style.display=t==='list'?'':'none';if(t==='add')repHint();if(t==='list')load()}
+$('f_all').onchange=function(){$('f_start').disabled=$('f_end').disabled=this.checked};
+function syncWday(){var d=$('f_date').value;if(d){var p=d.split('-');$('f_wday').value=String(new Date(+p[0],+p[1]-1,+p[2]).getDay())}}
+$('f_rep').onchange=function(){var v=this.value;$('rp2').style.display=v==='none'?'none':'';$('rpw').style.display=v==='weekly'?'':'none';if(v==='weekly')syncWday()};
+$('f_endt').onchange=function(){var v=this.value;$('rpt').style.display=v==='times'?'':'none';$('rpu').style.display=v==='until'?'':'none'};
+$('f_date').addEventListener('change',function(){if($('f_rep').value==='weekly')syncWday()});
+function load(){api('GET','/api/tasks').then(function(j){TASKS=j.tasks||[];draw()}).catch(function(){$('rows').textContent='تعذر تحميل المهام.'})}
+var WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function dlabel(d){var p=d.split('-'),x=new Date(+p[0],+p[1]-1,+p[2]);return WD[x.getDay()]+' '+(+p[2])+'/'+(+p[1])}
+function base(t){return String(t.id).split('|')[0]}
+function remL(m){var M={0:'بدون',10:'10 دقائق',30:'30 دقيقة',60:'ساعة',1440:'يوم'};return M[m]||(m+' دقيقة')}
+function freqL(g){if(!g[0].rec)return 'مرة واحدة';if(g.length<2)return 'متكرر';
+var d=function(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])};
+var gap=Math.round((d(g[1].date)-d(g[0].date))/86400000);
+var L=gap===1?'يومي':gap===7?'أسبوعي':gap===14?'كل أسبوعين':(gap>=28&&gap<=31)?'شهري':(gap>=360&&gap<=370)?'سنوي':'متكرر';
+return L}
+function draw(){var groups={},order=[];TASKS.forEach(function(t){var b=base(t);if(!groups[b]){groups[b]=[];order.push(b)}groups[b].push(t)});
+var rows=order.map(function(b){var g=groups[b].sort(function(a,c){return (a.date+(a.start||''))<(c.date+(c.start||''))?-1:1});return g});
+rows.sort(function(a,b){return (a[0].date+(a[0].start||''))<(b[0].date+(b[0].start||''))?-1:1});
+var h='';rows.forEach(function(g){var t=g[0],rec=t.rec;
+var bd=(t.mine?'<span class="tk-s ok">من الصفحة</span>':'');
+var rems=(t.rems&&t.rems.length)?t.rems.map(function(m){return '<span class="tk-rem">'+remL(m)+'</span>'}).join(''):'<small>بدون تنبيه خاص</small>';
+h+='<tr><td><b>'+esc(t.title)+'</b>'+bd+(t.notes?'<small>'+esc(t.notes)+'</small>':'')+'</td>'
++'<td style="white-space:nowrap">'+esc(dlabel(t.date))+(rec?'<small>'+(g.length>1?'+ '+(g.length-1)+' موعد تاني':'موعد واحد في الفترة')+'</small>':'')+'</td>'
++'<td style="white-space:nowrap">'+(t.allday?'طوال اليوم':(t.start?esc(t.start)+(t.end?' - '+esc(t.end)+(t.endnext?' (+1)':''):''):''))+'</td>'
++'<td style="white-space:nowrap">'+freqL(g)+'</td>'
++'<td>'+rems+'</td>'
++'<td>'+(t.loc?esc(t.loc):'')+'</td>'
++'<td class="tk-acts"><button data-e="'+esc(t.id)+'">تعديل</button><button class="d" data-d="'+esc(t.id)+'">حذف</button></td></tr>'});
+$('rows').innerHTML=h;
+$('rows_msg').textContent=h?'':'مفيش مهام في الـ90 يوم الجاية.';
+$('rows').querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){editAsk(b.dataset.e)}});
+$('rows').querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){delAsk(b.dataset.d)}})}
+var SCOPE='';
+function ask(t,mode,cb){if(!t.rec)return cb('one');
+$('sc_t').textContent=mode==='edit'?'تعديل مهمة متكررة':'حذف مهمة متكررة';
+$('sc_d').textContent=mode==='edit'?'"'+t.title+'" متكررة. تعديل "هذا الموعد فقط" يغيّر يوم '+dlabel(t.date)+' بس. "كل المرات" يغيّر العنوان والمكان والملاحظات في السلسلة كلها (التاريخ والوقت يتغيّروا لهذا الموعد بس).':'"'+t.title+'" متكررة. "هذا الموعد فقط" يمسح يوم '+dlabel(t.date)+' بس. "كل المرات" يمسح السلسلة كلها من التقويم.';
+$('scpop').style.display='flex';
+$('sc_one').onclick=function(){$('scpop').style.display='none';cb('one')};
+$('sc_all').onclick=function(){$('scpop').style.display='none';cb('all')};
+$('sc_x').onclick=function(){$('scpop').style.display='none'}}
+function editAsk(id){var t=TASKS.filter(function(x){return x.id==id})[0];if(!t)return;ask(t,'edit',function(s){edit(id,s)})}
+function delAsk(id){var t=TASKS.filter(function(x){return x.id==id})[0]||{};ask(t,'del',function(s){del(id,s)})}
+function edit(id,scope){var t=TASKS.filter(function(x){return x.id==id})[0];if(!t)return;EDIT=t.id;SCOPE=scope==='all'?'series':'';$('ftitle').textContent=SCOPE==='series'?'تعديل كل المرات':'تعديل مهمة';$('f_title').value=t.title;$('f_date').value=t.date;$('f_start').value=t.start||'';$('f_end').value=t.end||'';$('f_all').checked=!!t.allday;$('f_all').onchange();$('f_loc').value=t.loc||'';$('f_notes').value=t.notes||'';$('rw').style.display='none';$('rp').style.display='none';$('cancel').style.display='';var sr=SCOPE==='series';['f_date','f_start','f_end','f_all'].forEach(function(i){$(i).disabled=sr});$('ferr').textContent=sr?'تعديل كل المرات بيغيّر العنوان والمكان والملاحظات بس.':'';tab('add')}
+function reset(){EDIT=null;SCOPE='';['f_date','f_start','f_end','f_all'].forEach(function(i){$(i).disabled=false});$('ftitle').textContent='مهمة جديدة';['f_title','f_date','f_start','f_end','f_loc','f_notes'].forEach(function(i){$(i).value=''});$('f_all').checked=false;$('f_all').onchange();$('f_rem').value='30';$('rw').style.display='';$('rp').style.display='';$('f_rep').value='none';$('f_rep').onchange();$('f_endt').value='never';$('f_endt').onchange();$('f_ntimes').value='10';$('f_until').value='';$('cancel').style.display='none';$('ferr').textContent='';$('fhint').style.display='none';$('fhint').textContent=''}
+function repHint(){var fh=$('fhint');if(!fh)return;var st=$('f_start').value,en=$('f_end').value;if(!$('f_all').checked&&st&&en&&en<st){fh.textContent='المهمة بتنتهي تاني يوم الساعة '+en+' (بعد نص الليل).';fh.style.display=''}else{fh.style.display='none';fh.textContent=''}}
+['f_start','f_end','f_date'].forEach(function(i){$(i).addEventListener('change',repHint);$(i).addEventListener('input',repHint)});
+$('f_all').addEventListener('change',repHint);
+$('cancel').onclick=function(){reset();tab('list')};
+$('save').onclick=function(){var d={title:$('f_title').value.trim(),date:$('f_date').value,start:$('f_start').value,end:$('f_end').value,allday:$('f_all').checked?1:0,loc:$('f_loc').value.trim(),notes:$('f_notes').value.trim(),rem:EDIT?0:+$('f_rem').value};if(!EDIT){d.rep=$('f_rep').value;if(d.rep!=='none'){if(d.rep==='weekly')d.wday=+$('f_wday').value;d.endt=$('f_endt').value;if(d.endt==='times')d.ntimes=+$('f_ntimes').value||0;if(d.endt==='until')d.until=$('f_until').value}}
+if(EDIT){d.id=EDIT;if(SCOPE)d.scope=SCOPE}
+if(!d.title||!d.date){$('ferr').textContent='من فضلك اكتب العنوان والتاريخ.';return}
+if(!d.allday&&d.start&&d.end&&d.end===d.start){$('ferr').textContent='وقت النهاية لازم يكون مختلف عن وقت البداية.';return}
+if(!EDIT&&d.rep&&d.rep!=='none'){if(d.endt==='times'&&!(d.ntimes>=2)){$('ferr').textContent='اكتب عدد المرات (٢ على الأقل).';return}if(d.endt==='until'){if(!d.until){$('ferr').textContent='اختار تاريخ نهاية التكرار.';return}if(d.until<=d.date){$('ferr').textContent='تاريخ النهاية لازم يكون بعد تاريخ المهمة.';return}}}
+repHint();
+$('ferr').textContent='';api('POST','/api/tasks',d).then(function(){$('stat').textContent=EDIT?(SCOPE==='series'?'تم تعديل كل المرات. اتحدّثت في التقويم.':'تم تعديل المهمة. اتحدّثت في التقويم.'):'تم حفظ المهمة. اتضافت في التقويم.';reset();tab('list')}).catch(function(){$('ferr').textContent='تعذر الحفظ، حاول مرة أخرى.'})};
+function del(id,scope){var t=TASKS.filter(function(x){return x.id==id})[0]||{};var msg=scope==='all'?'متأكد تمسح "'+t.title+'" بكل مواعيدها من التقويم؟':'تحذف المهمة دي من يوم '+dlabel(t.date||'')+'؟ هتتشال من التقويم كمان.';if(!confirm(msg))return;var b={id:id};if(scope==='all')b.scope='series';api('DELETE','',b).then(function(){$('stat').textContent='تم الحذف.';load()})}
+</script>
+<script>/* show-password toggle */
+(function(){var b=document.getElementById("eye")||document.getElementById("b_eye");var i=document.getElementById("pw")||document.getElementById("lg_k");if(!b||!i)return;b.addEventListener("click",function(){var s=i.type==="password";i.type=s?"text":"password";b.classList.toggle("on",s);var t=s?"إخفاء كلمة السر":"إظهار كلمة السر";b.setAttribute("aria-label",t);b.title=t;try{i.focus()}catch(e){}});})();</script>
+<script>window.FXB="20261219-2003";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612192003" defer></script><script src="shelf-theme.js?v=202612192003" defer></script></body></html>
+
+<!-- v45 -->

@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة المؤشرات | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612192003"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b3141c"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})</script><style>
+#fA .fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0 12px}
+@media(min-width:700px){#fA .fgrid{grid-template-columns:repeat(4,1fr)}}
+#fA .fcard{background:#fff;border:1px solid #dfe6ec;border-radius:14px;padding:12px;text-align:center}
+#fA .fcard b{display:block;font-size:26px;color:#0f2a47;line-height:1.1}
+#fA .fcard span{font-size:12.5px;color:#5b6b73}
+#fA .fchart{display:flex;gap:6px;align-items:flex-end;height:150px;background:#fff;border:1px solid #dfe6ec;border-radius:14px;padding:12px 10px 6px}
+#fA .fb{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px}
+#fA .fb em{font-size:11.5px;font-weight:800;color:#0f2a47;font-style:normal}
+#fA .fbt{flex:1;width:100%;display:flex;align-items:flex-end}
+#fA .fbt i{display:block;width:100%;background:#0f2a47;border-radius:4px 4px 0 0;min-height:2px}
+#fA .fb span{font-size:10.5px;color:#5b6b73}
+#fA .fsub{font-size:12.5px;color:#3d4f5e;margin:8px 2px 0;line-height:1.7}
+#fA .fprog{background:#fff;border:1px solid #dfe6ec;border-radius:14px;padding:10px 12px;margin:10px 0 0}
+#fA .fprogt{height:10px;background:#e8eef4;border-radius:6px;overflow:hidden;margin-bottom:8px}
+#fA .fprogt i{display:block;height:100%;background:#15803d;border-radius:6px}
+#fA .fprog span{font-size:12.5px;color:#3d4f5e;line-height:1.7}
+#fA .fprog b{color:#0f2a47}
+#fA .fnote{font-size:12px;color:#5b6b73;margin:8px 2px 0;line-height:1.7;background:#fff8e6;border:1px solid #f0dca8;border-radius:12px;padding:10px 12px}
+</style>
+</head><body>
+<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html">تحليل الحوادث</a><a href="dashboard.html" class=on>لوحة المؤشرات</a><a href="forms.html">نماذج الاحصائيات</a><a href="training.html">ملف التدريب</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="records.html">سجلات الفحص</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="la7a.html">لائحة الجزاءات</a><a href="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
+<main class="xm"><div class="xl"><div class="xh"><div class="xd"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#fff" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5z"/></svg><span>DATE: <b id="xdt">--</b></span></div><div class="xt">HSE DASHBOARD</div><img class="xg" src="logo.jpg" alt="SINCO"></div>
+<div class="kbar" id="kb"></div><div class="kbn"><span>أهداف 2026 من ملف الأهداف ومؤشرات الأداء الرسمي · القيم من الشيت · الأهداف قابلة للتعديل</span> <button type="button" class="tgb" onclick="tgEdit()">تعديل الأهداف</button></div>
+<div id="err" class="derr" hidden>تعذّر تحميل البيانات الآن. تأكد من الاتصال بالإنترنت وحاول مرة أخرى بعد قليل.<br><button onclick="location.reload()">إعادة المحاولة</button></div>
+<div class="xsh"><div class="xs">1- HSE Observations</div><div class="asof" data-src="obs"></div></div><div class="flt" id="fo"></div><div class="kp" id="ko"></div><div id="co"></div>
+<div class="xsh"><div class="xs">2- Awareness Hours</div><div class="asof" data-src="training + people"></div></div><div class="flt" id="ft"></div><div class="kp" id="kt"></div><div id="ct"></div>
+<div class="xsh"><div class="xs">3- Objective &amp; KPIs</div><div class="asof" data-src="incidents + objectives"></div></div><div class="flt" id="f3"></div><div id="c3"></div>
+<div class="xsh"><div class="xs">4- Work Permits</div><div class="asof" data-src="permits"></div></div><div class="flt" id="f4"></div><div id="c4"></div>
+<div class="xsh"><div class="xs">5- Hazardous Waste</div><div class="asof" data-src="waste"></div></div><div class="flt" id="f5"></div><div id="c5"></div>
+<div class="xsh"><div class="xs">6- Safety Committee</div><div class="asof" data-src="committee_month"></div></div><div class="flt" id="f6"></div><div id="c6"></div>
+<div class="xsh"><div class="xs">7- Pest Control Vists</div><div class="asof" data-src="pest"></div></div><div id="c7"></div>
+<div class="xsh"><div class="xs">8- Fire Fighting System Status</div><div class="asof" data-src="fire_water + fire_gas"></div></div><div id="c8"></div>
+<div class="xsh"><div class="xs">8- CCTV System</div><div class="asof" data-src="cctv"></div></div><div id="c9"></div>
+<div class="xsh"><div class="xs">9- Incidents Trend</div><div class="asof" data-src="incidents"></div></div><div id="cA"></div>
+<div class="xsh"><div class="xs x3">Benchmarking</div><div class="asof" data-src="obs + incidents"></div></div><div id="cx"></div>
+<div class="xsh"><div class="xs">10- لوحات إنذار الحريق</div></div><div id="fA"></div>
+<div class="xf">آخر تحديث للبيانات: <span id="upd">--</span> · أرقام مجمّعة بدون أسماء · <a href="dashboard-old.html">لوحة المؤشرات السابقة</a></div></div><script src="dashlive.js"></script><script src="fire_block.js"></script></main><footer>إعداد: HSE Manager / Mohamed Nagib · أداة استرشادية، المرجع الرسمي هو النص المنشور في الوقائع المصرية · بياناتك تبقى على جهازك فقط</footer><div id="fbm" class="fbm" onclick="if(event.target==this)fbClose()"><div class="fbbox"><button class="fbx" onclick="fbClose()" aria-label="إغلاق">✕</button><h3>شارك بملاحظتك</h3><p>امسح الكود بكاميرا الموبايل لفتح نموذج المشاركة والاستشارات. البيانات المرسلة لا يراها إلا مسئول السلامة.</p><img src="qr.jpg" alt="رمز QR لنموذج المشاركة والاستشارات" class="fbqr"><a class="btn" href="https://tally.so/r/M1NYB8" target="_blank" rel="noopener">أو افتح النموذج مباشرة ↗</a></div></div><script>function fbOpen(){document.getElementById('fbm').classList.add('on')}function fbClose(){document.getElementById('fbm').classList.remove('on')}addEventListener('keydown',e=>{if(e.key==='Escape')fbClose()});</script><script src="ai.js?v=202612192003"></script><script>window.FXB="20261219-2003";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612192003" defer></script><script src="shelf-theme.js?v=202612192003" defer></script></body></html><!-- v8 -->
+
+<!-- v45 -->

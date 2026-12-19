@@ -1,0 +1,175 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نموذج حضور التدريب TBT | HSE Manager Mohamed Nagib</title>
+<link rel="stylesheet" href="style.css?v=202612192003">
+<style>
+ .pv-bar{background:#fff8e8;border:1px solid #f0e0b8;color:#8a6d3b;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:13.5px}
+ .fld{margin:0 0 12px}
+ .fld label{display:block;font-size:13px;font-weight:600;margin:0 0 4px;color:#22303a}
+ .fld input,.fld select,.fld textarea{width:100%;box-sizing:border-box;border:1px solid #d5dee3;border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;background:#fff;direction:rtl}
+ .fld textarea{min-height:80px;resize:vertical}
+ .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+ @media(max-width:700px){.row2,.row3{grid-template-columns:1fr}}
+ .card{background:#fff;border:1px solid #e2e8ee;border-radius:16px;padding:16px 18px;margin:0 0 14px}
+ .card h3{margin:0 0 12px;font-size:16px;color:#8f1016}
+ table.att{width:100%;border-collapse:collapse;font-size:13.5px}
+ table.att th,table.att td{border:1px solid #e2e8ee;padding:6px 8px;text-align:right}
+ table.att th{background:#f4f7fa;font-weight:600;color:#3b4d5a}
+ table.att input{border:0;width:100%;padding:4px;font:inherit;background:transparent}
+ .hint{font-size:12.5px;color:#5B7285;margin:6px 2px 0}
+ .pill{display:inline-block;font-size:11.5px;background:#f1f5f8;color:#5B7285;border-radius:20px;padding:2px 9px;margin-inline-start:6px}
+</style></head><body>
+<main class="wrap" style="max-width:980px;margin:0 auto;padding:18px">
+  <h1 style="font-size:22px;margin:0 0 4px">نموذج حضور التدريب TBT</h1>
+  <p class="hint" style="margin:0 0 14px">نفس حقول تسجيل الموظف وتسجيل المقاول الخارجي بالحرف، عشان الثلاثة ينزلوا في شيت واحد.</p>
+
+  <div class="pv-bar">الفكرة: نفس أسلوب «تسجيل ملاحظة سلامة» — تدخل بيانات التدريب مرة، وتضيف الحضور بكود الموظف، وفي الآخر تطلع كشف حضور جاهز للطباعة/PDF. مفيش توقيعات إلكترونية.</div>
+
+  <div class="card">
+    <h3>١. بيانات التدريب</h3>
+    <div class="row2">
+      <div class="fld"><label>السنة <span class="pill">year</span></label><select id="tyear"></select></div>
+      <div class="fld"><label>الشهر <span class="pill">month</span></label><select id="tmonth"></select></div>
+    </div>
+    <div class="fld"><label>مدة تدريب <span class="pill">dur</span></label>
+      <div id="tdur" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+    <div class="row2">
+      <div class="fld"><label>نوع التدريب <span class="pill">prog</span></label>
+        <select id="ttype"><option value="">اختر نوع التدريب…</option></select>
+      </div>
+      <div class="fld"><label>القائم بالتدريب <span class="pill">trainer</span></label><select id="ttrainer"></select></div>
+    </div>
+    <div class="fld"><label>المكان / الموقع <span class="pill">place</span></label><input id="tplace" placeholder="الوحدة / الورشة / المنطقة"></div>
+    <p class="hint">الحقول الستة دي هي نفس حقول تسجيل الموظف وتسجيل المقاول الخارجي بالحرف، فالصف بينزل في نفس الشيت.</p>
+  </div>
+
+  <div class="card">
+    <h3>٢. محتوى التدريب</h3>
+    <div class="fld"><label>نقاط التدريب (كل نقطة في سطر)</label>
+      <textarea id="tpoints" placeholder="تتحمّل لوحدها أول ما تختار نوع التدريب"></textarea>
+    </div>
+    <p class="hint" id="tnote" style="margin:-4px 0 10px;color:#8a5a00">المحتوى بيتحمّل تلقائيًا بعد ما تختار النوع — لسه مستني ماتريال كل نوع منك.</p>
+    <div class="row2">
+      <div class="fld"><label>المخاطر اللي اتكلمتوا عنها</label><textarea id="thazards" placeholder="بتتحمّل مع النوع"></textarea></div>
+      <div class="fld"><label>إجراءات التحكم المتفق عليها</label><textarea id="tcontrols" placeholder="بتتحمّل مع النوع"></textarea></div>
+    </div>
+    <div class="fld"><label>أسئلة أو ملاحظات من الفريق</label><textarea id="tquestions" placeholder="اختياري"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h3>٣. الحضور <span class="pill">بكود الموظف</span></h3>
+    <table class="att" id="att">
+      <thead><tr><th style="width:34px">#</th><th style="width:110px">النوع</th><th style="width:110px">الكود</th><th>الاسم</th><th style="width:170px">الوظيفة</th><th style="width:150px">الإدارة</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><select class="ak"><option value="emp">موظف</option><option value="contractor">مقاول</option></select></td><td><input class="ac" inputmode="numeric" placeholder="الكود"></td><td><input class="an" placeholder="بيطلع من الكود"></td><td><input class="aj" placeholder="بيطلع من الكود"></td><td><input class="ad" placeholder="بيطلع من الكود"></td></tr>
+        <tr><td>2</td><td><select class="ak"><option value="emp">موظف</option><option value="contractor">مقاول</option></select></td><td><input class="ac" inputmode="numeric"></td><td><input class="an"></td><td><input class="aj"></td><td><input class="ad"></td></tr>
+        <tr><td>3</td><td><select class="ak"><option value="emp">موظف</option><option value="contractor">مقاول</option></select></td><td><input class="ac" inputmode="numeric"></td><td><input class="an"></td><td><input class="aj"></td><td><input class="ad"></td></tr>
+        <tr><td>4</td><td><select class="ak"><option value="emp">موظف</option><option value="contractor">مقاول</option></select></td><td><input class="ac" inputmode="numeric"></td><td><input class="an"></td><td><input class="aj"></td><td><input class="ad"></td></tr>
+        <tr><td>5</td><td><select class="ak"><option value="emp">موظف</option><option value="contractor">مقاول</option></select></td><td><input class="ac" inputmode="numeric"></td><td><input class="an"></td><td><input class="aj"></td><td><input class="ad"></td></tr>
+      </tbody>
+    </table>
+    <p class="hint">تكتب كود الموظف فيطلع الاسم والوظيفة لوحدهما من سجل العاملين — من غير توقيعات. <button type="button" class="alt" id="addrow" style="padding:4px 10px;font-size:13px">+ أضف صف</button></p>
+    <div class="row2" style="margin-top:12px">
+      <div class="fld"><label>عدد الحضور</label><input id="attcount" value="0" disabled></div>
+      <div class="fld"><label>مقاولين ضمن الحضور؟</label><select><option>لا</option><option>أيوة</option></select></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>٤. الإخراج</h3>
+    <p class="hint">مفيش توقيعات إلكترونية في النموذج. الإخراج: كشف حضور للطباعة (PDF) + ملف Excel، والبيانات تتحفظ مع سجل التدريب.</p>
+  </div>
+
+  <div class="card" style="background:#fbfcfd">
+    <h3>حاجات محتاج قرارك فيها</h3>
+    <ul style="margin:0;padding-inline-start:20px;font-size:14px;line-height:1.9;color:#3b4d5a">
+      <li>محتاج خانة «مدة التدريب بالساعات» لحساب مصفوفة التدريب، ولا التاريخ والوقت كفاية؟</li>
+      <li>تحتاج ترفق صورة/فيديو للتدريب زي نموذج الملاحظات؟</li>
+    </ul>
+  </div>
+</main>
+<script src="tbt-data.js"></script>
+<script>
+(function(){
+  var T = document.getElementById('ttype'), REG = window.TBT_REG || {}, PROGS = window.TBT_PROGS || [], C = window.TBT_CONTENT || {};
+  function fillSel(id, arr, ph){
+    var el = document.getElementById(id); if (!el) return;
+    if (ph) { var o0 = document.createElement('option'); o0.value = ''; o0.textContent = ph; el.appendChild(o0); }
+    (arr || []).forEach(function(v){ var o = document.createElement('option'); o.value = v; o.textContent = v; el.appendChild(o); });
+  }
+  fillSel('tyear', window.TBT_YEARS, null);
+  fillSel('tmonth', window.TBT_MONTHS, null);
+  var nowY = String(new Date().getFullYear()), nowM = ['January','February','March','April','May','June','July','August','September','October','November','December'][new Date().getMonth()];
+  var yEl = document.getElementById('tyear'), mEl = document.getElementById('tmonth');
+  if (yEl) { yEl.value = (window.TBT_YEARS || []).indexOf(nowY) >= 0 ? nowY : (window.TBT_YEARS || []).slice(-1)[0]; }
+  if (mEl) { mEl.value = nowM; }
+  fillSel('ttrainer', window.TBT_TRAINERS, 'اختر القائم بالتدريب…');
+  var dsel = '';
+  (window.TBT_DURS || []).forEach(function(v){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'dchip'; b.textContent = v;
+    b.style.cssText = 'border:1px solid #cfd8e3;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer';
+    b.onclick = function(){
+      dsel = (dsel === v) ? '' : v;
+      [].forEach.call(document.querySelectorAll('#tdur .dchip'), function(x){ x.style.background = (x.textContent === dsel) ? '#1a7f37' : '#fff'; x.style.color = (x.textContent === dsel) ? '#fff' : '#0f2a47'; });
+    };
+    document.getElementById('tdur').appendChild(b);
+  });
+  window.TBT_ROW = function(){ return { kind: 'emp', code: '', name: '', job: '', dept: '', year: (document.getElementById('tyear')||{}).value || '', month: (document.getElementById('tmonth')||{}).value || '', dur: dsel, prog: (document.getElementById('ttype')||{}).value || '', trainer: (document.getElementById('ttrainer')||{}).value || '', place: (document.getElementById('tplace')||{}).value || '' }; };
+  var groups = {};
+  PROGS.forEach(function(p){ (groups[p.section] = groups[p.section] || []).push(p); });
+  Object.keys(groups).forEach(function(sec){
+    var og = document.createElement('optgroup'); og.label = sec;
+    groups[sec].forEach(function(p){
+      var o = document.createElement('option'); o.value = p.no; o.textContent = p.no + '. ' + p.name; og.appendChild(o);
+    });
+    T.appendChild(og);
+  });
+  var note = document.getElementById('tnote');
+  T.addEventListener('change', function(){
+    var c = C[T.value] || {};
+    document.getElementById('tpoints').value = (c.points || []).join('\n');
+    document.getElementById('thazards').value = c.hazards || '';
+    document.getElementById('tcontrols').value = c.controls || '';
+    document.getElementById('tquestions').value = c.questions || '';
+    if (!T.value) { note.textContent = 'اختر نوع التدريب الأول.'; return; }
+    note.textContent = (c.points && c.points.length) ? 'المحتوى اتحمّل من ماتريال النوع ده — راجعه وعدّل اللي تحبه.' : 'محتوى النوع ده لسه ما وصلش — ابعته وأنا أحمّله تلقائي. لحد ساعتها اكتب النقاط بنفسك.';
+  });
+
+  var att = document.getElementById('att');
+  function recount(){
+    var n = 0;
+    [].forEach.call(att.querySelectorAll('tbody tr'), function(tr){
+      if (tr.querySelector('.ac').value.trim() || tr.querySelector('.an').value.trim()) n++;
+    });
+    document.getElementById('attcount').value = n;
+  }
+  function lookup(inp){
+    var tr = inp.closest('tr'), code = inp.value.trim(), an = tr.querySelector('.an'), aj = tr.querySelector('.aj');
+    if (!code) { return; }
+    var hit = REG[code];
+    if (hit) { an.value = hit[0] || ''; aj.value = hit[1] || ''; tr.querySelector('.ad').value = hit[2] || ''; inp.style.borderColor = '#1a7f37'; }
+    else { inp.style.borderColor = '#c0392b'; an.value = ''; aj.value = ''; tr.querySelector('.ad').value = ''; }
+    recount();
+  }
+  att.addEventListener('change', function(e){
+    if (e.target.classList.contains('ak')) {
+      var tr = e.target.closest('tr'), con = e.target.value === 'contractor';
+      tr.querySelector('.ac').disabled = con; tr.querySelector('.ac').value = '';
+      tr.querySelector('.an').readOnly = !con; tr.querySelector('.aj').readOnly = !con; tr.querySelector('.ad').readOnly = !con;
+      if (con) { tr.querySelector('.an').value = ''; tr.querySelector('.aj').value = ''; tr.querySelector('.ad').value = ''; tr.querySelector('.an').placeholder = 'اسم المقاول'; tr.querySelector('.aj').placeholder = 'الوظيفة'; tr.querySelector('.ad').placeholder = 'الإدارة / الشركة'; }
+    }
+  });
+  att.addEventListener('input', function(e){
+    if (e.target.classList.contains('ac')) { clearTimeout(e.target._t); e.target._t = setTimeout(function(){ lookup(e.target); }, 250); }
+    else if (e.target.classList.contains('an') || e.target.classList.contains('aj')) recount();
+  });
+  document.getElementById('addrow').addEventListener('click', function(){
+    var tr = document.createElement('tr'), n = att.querySelectorAll('tbody tr').length + 1;
+    tr.innerHTML = '<td>'+n+'</td><td><select class="ak"><option value="emp">موظف</option><option value="contractor">مقاول</option></select></td><td><input class="ac" inputmode="numeric"></td><td><input class="an"></td><td><input class="aj"></td><td><input class="ad"></td>';
+    att.querySelector('tbody').appendChild(tr);
+  });
+  recount();
+})();
+</script>
+<script>window.FXB="20261219-2003";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612192003" defer></script></body></html>

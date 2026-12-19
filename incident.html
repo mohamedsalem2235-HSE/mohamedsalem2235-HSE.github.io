@@ -1,0 +1,226 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تحليل الحوادث | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612192003"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b3141c"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})</script>
+<style>
+ .ia-wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+ .ia-head{padding:22px 0 6px}
+ .ia-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:14px 0 26px}
+ .ia-card{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;text-decoration:none;display:block;transition:.15s}
+ .ia-card:hover{border-color:var(--teal);box-shadow:0 6px 18px #b3141c18}
+ .ia-card .ic{width:40px;height:40px;border-radius:12px;background:var(--teal2);display:grid;place-items:center;font-size:20px;margin-bottom:14px}
+ .ia-card h3{margin:2px 0 2px;font-size:19px}
+ .ia-card small{color:var(--mut);font-size:12px;display:block;margin-bottom:8px}
+ .ia-card p{margin:0 0 10px;font-size:13.5px;color:var(--mut)}
+ .ia-card b{font-size:13px;color:var(--navy)}
+ .ia-soon{border:1px dashed #c9d5df;border-radius:16px;padding:16px 18px;background:#fbfcfd;margin-bottom:26px}
+ .ia-soon h3{margin:0 0 4px;font-size:15px}
+ .ia-soon p{margin:0;font-size:13px;color:var(--mut)}
+ .ia-soon ul{margin:10px 0 0;padding-inline-start:18px;font-size:13.5px;color:var(--mut)}
+ .ia-sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+ .ia-sec h3{margin:0 0 8px;font-size:17px}
+ .ia-sec p{margin:0 0 8px;font-size:14.5px}
+ .ia-sec ul,.ia-sec ol{margin:8px 0 0;padding-inline-start:22px;font-size:14.5px}
+ .ia-sec li{margin-bottom:7px}
+ .ia-rule{border:0;border-inline-start:4px solid var(--amber);background:#fff7e0;border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 14px}
+ .ia-fig{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+ .ia-fig img{width:100%;height:auto;display:block;border-radius:10px}
+ @media(max-width:700px){.ia-fig{overflow-x:auto}.ia-fig img{width:auto;min-width:660px}.ia-fig #fb-svg svg{min-width:680px;height:auto;display:block}}
+ .ia-fig figcaption{font-size:12.5px;color:var(--mut);margin-top:8px}
+ /* ===== الأداة التفاعلية ===== */
+ .tw-tool{background:#fff;border:2px solid var(--teal);border-radius:18px;padding:16px;margin-bottom:18px}
+ .tw-tool h3{margin:0 0 4px;font-size:18px}
+ .tw-sub{font-size:13px;color:var(--mut);margin:0 0 12px}
+ .tw-field{margin-bottom:10px}
+ .tw-field label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+ .tw-field input,.tw-field textarea{width:100%;padding:10px 12px;border:1px solid #cfd9e1;border-radius:10px;font:inherit;background:#fff;font-size:14px}
+ .tw-field textarea{min-height:70px;resize:vertical}
+ .tw-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+ .tw-btn{background:var(--navy);color:#fff;border:0;padding:11px 18px;border-radius:10px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;margin:6px 0 0 0}
+ .tw-btn.alt{background:#fff;color:var(--navy);border:1px solid var(--line)}
+ .tw-btn.ghost{background:transparent;color:var(--teal);border:1px dashed var(--teal)}
+ .tw-btn:disabled{opacity:.45;cursor:default}
+ .tw-step{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fcfdfe}
+ .tw-step.root{border-color:var(--teal);background:#fdecec}
+ .tw-step .hdr{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px}
+ .tw-step .hdr .tag{background:var(--teal2);color:var(--teal);border-radius:6px;padding:2px 8px;font-size:11.5px}
+ .tw-step p.txt{margin:0;font-size:14px;white-space:pre-wrap}
+ .tw-verdict{margin-top:8px;border-radius:10px;padding:10px 12px;font-size:13px;border:1px solid}
+ .tw-verdict .v{font-weight:700;display:block;margin-bottom:3px}
+ .v-ok{background:#eaf7ee;border-color:#bfe3c9;color:#1d5c32}
+ .v-shallow{background:#fff7e0;border-color:#f0d79a;color:#7a5b00}
+ .v-restate{background:#fdecea;border-color:#f3c3c5;color:#8f1016}
+ .v-blame{background:#fdecea;border-color:#f3c3c5;color:#8f1016}
+ .v-unver{background:#eef4fa;border-color:#c9d9e8;color:#28486b}
+ .v-off{background:#f4f6f8;border-color:#dfe6ec;color:#5b7285}
+ .tw-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+ .tw-acts .tw-btn{margin:0;padding:8px 14px;font-size:13px}
+ .tw-plan{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+ .tw-plan h4{margin:0 0 8px;font-size:15px}
+ .tw-rpn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end}
+ .tw-rpn input{text-align:center}
+ .tw-rpn .out{background:var(--teal2);border-radius:10px;padding:9px 6px;text-align:center;font-weight:700;color:var(--navy);font-size:15px}
+ .tw-actions-list{list-style:none;padding:0;margin:10px 0 0}
+ .tw-actions-list li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;margin-bottom:6px;background:#fff}
+ .tw-export{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+ .tw-note{font-size:12px;color:var(--mut);margin-top:8px}
+ @media(max-width:600px){.tw-row3{grid-template-columns:1fr}.tw-rpn{grid-template-columns:repeat(2,1fr)}}
+ @media print{.top,footer,.ia-head .eyebrow,.tw-tool .tw-field,.tw-acts,.tw-export,.tw-note,.back,.ia-sec:not(.print-keep){display:none!important}.tw-tool{border:0;padding:0}.tw-step{break-inside:avoid}}
+
+ /* ===== شريط أدوات التحليل ===== */
+ .ia-ph{margin:10px 0 6px}
+ .ia-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 6px;padding:5px;border-radius:14px;background:#fbfcfd;border:1px solid #e6ecf1;box-shadow:0 2px 8px #0b142012}
+ .ia-tools.pinned{position:fixed;top:0;left:0;right:0;margin:0;border-radius:0;padding:4px 8px;z-index:6;box-shadow:0 3px 12px #0003}
+ .ia-tools.pinned a{padding:4px 2px}
+ .ia-tools a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border-radius:10px;text-decoration:none;color:var(--navy);font-size:10.5px;line-height:1.15;background:#fff;border:1px solid #e6ecf1;min-width:0;text-align:center}
+ .ia-tools a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+ .ia-tools .t-ic{display:block;width:19px;height:19px;line-height:1}.ia-tools .t-ic svg{width:19px;height:19px;display:block}
+ html.sh-on .ia-tools{background:#f3e2bd;border-color:#c9a86a}
+ html.sh-on .ia-tools a{background:#fffaf0;border-color:#d9c193;color:#3d2a13}
+ html.sh-on .ia-tools a.on{background:#6b431d;border-color:#6b431d;color:#fff}
+ html.bd-on .ia-tools{background:#fff;border-color:#111;box-shadow:none}
+ html.bd-on .ia-tools a{background:#fff;border-color:#111;color:#111;border-radius:0}
+ html.bd-on .ia-tools a.on{background:#111;color:#fff}
+ html.dk-on .ia-tools{background:#101e2e;border-color:#1e3a55;box-shadow:0 2px 10px #0006}
+ html.dk-on .ia-tools a{background:#16283c;border-color:#1e3a55;color:#e6eef6}
+ html.dk-on .ia-tools a.on{background:#2fd18b;border-color:#2fd18b;color:#07131d}
+ #cards{display:none}
+ .ia-fold-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:8px 0 0;padding:9px 12px;border:1px solid #e6ecf1;border-radius:12px;background:#fff;color:var(--navy);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+ .ia-fold-ar{font-size:15px;line-height:1}
+ .ia-fold-bd{padding-top:6px}
+ .ia-fold.closed .ia-fold-bd{display:none}
+ .ia-tools a.on{background:#1a8f4c!important;border-color:#1a8f4c!important;color:#fff!important}
+ html.dk-on .ia-fold-hd{background:#16283c;border-color:#1e3a55;color:#e6eef6}
+ html.sh-on .ia-fold-hd{background:#fffaf0;border-color:#d9c193;color:#3d2a13}
+ html.bd-on .ia-fold-hd{background:#fff;border-color:#111;color:#111;border-radius:0}
+</style></head><body>
+<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html" class=on>تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html">النماذج الرسمية</a><a href="training.html">ملف التدريب</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="records.html">سجلات الفحص</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
+<main class="ia-wrap">
+<div class="ia-ph" id="iaPh"><div class="ia-tools" id="iaTools" aria-label="أدوات التحليل">
+ <a href="#/fishbone"><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5c-4.2 0-7.7 2.3-10 5.5 2.3 3.2 5.8 5.5 10 5.5 3.3 0 6-2.5 6-5.5s-2.7-5.5-6-5.5z"/><path d="M4.5 12L2 8.5v7L4.5 12z"/><circle cx="16.5" cy="11" r=".9" fill="currentColor" stroke="none"/></svg></span><span class="t-nm">عظمة السمكة</span></a>
+ <a href="#/whywhy"><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.6a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.1 1-1.1 1.9"/><circle cx="12" cy="17" r=".95" fill="currentColor" stroke="none"/></svg></span><span class="t-nm">لماذا – لماذا</span></a>
+ <a href="#/fta"><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.6" r="2.1"/><path d="M12 6.7v3M12 9.7H6.6M12 9.7h5.4M6.6 9.7v2.9M17.4 9.7v2.9"/><circle cx="6.6" cy="15" r="2.1"/><circle cx="17.4" cy="15" r="2.1"/></svg></span><span class="t-nm">شجرة الأعطال</span></a>
+ <a href="#/bowtie"><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5l8 5.5-8 5.5v-11z"/><path d="M21 6.5l-8 5.5 8 5.5v-11z"/><path d="M11 12h2"/></svg></span><span class="t-nm">ربطة العنق</span></a>
+</div></div>
+<div class="ia-fold" id="iaFold">
+ <button type="button" class="ia-fold-hd" id="iaFoldBtn" aria-expanded="true" aria-controls="iaFoldBd">
+  <span class="ia-fold-t">بيانات الحادثة والحوادث السابقة</span><span class="ia-fold-ar" id="iaFoldAr">↑</span></button>
+ <div class="ia-fold-bd" id="iaFoldBd"><div id="case-slot"></div>
+<div id="archive-slot"></div></div>
+</div>
+<div id="list">
+ <div class="ia-head"><div class="eyebrow">أدوات التحقيق</div><h1>تحليل <em>الحوادث</em></h1>
+ <p class="lead">اختار الموديل. الموديلات التفاعلية بتوريك خطوة واحدة في المرة، وبتقيّم كل خطوة قبل ما تكمّل.</p></div>
+ <div class="ia-grid" id="cards"></div>
+ <div class="ia-soon" id="soon"><h3>موديلات جاية</h3><p>التاب مفتوح للإضافة من مكان واحد في الكود.</p><ul id="soonlist"></ul></div>
+</div>
+<div id="detail" hidden></div>
+</main>
+<footer>إعداد: HSE Manager / Mohamed Nagib · أداة استرشادية، المرجع الرسمي هو النصوص المنشورة · بياناتك تبقى على جهازك فقط</footer>
+<div id="fbm" class="fbm" onclick="if(event.target==this)fbClose()"><div class="fbbox"><button class="fbx" onclick="fbClose()" aria-label="إغلاق">✕</button><h3>شارك بملاحظتك</h3><p>امسح الكود بكاميرا الموبايل لفتح نموذج المشاركة والاستشارات. البيانات المرسلة لا يراها إلا مسئول السلامة.</p><img src="qr.jpg" alt="رمز QR لنموذج المشاركة والاستشارات" class="fbqr"><a class="btn" href="https://tally.so/r/M1NYB8" target="_blank" rel="noopener">أو افتح النموذج مباشرة ↗</a></div></div>
+<script>function fbOpen(){document.getElementById('fbm').classList.add('on')}function fbClose(){document.getElementById('fbm').classList.remove('on')}addEventListener('keydown',e=>{if(e.key==='Escape')fbClose()});</script>
+<script src="incident-taxonomy.js"></script>
+<script src="incident-models.js"></script>
+<script src="incident-case.js"></script>
+<script src="incident-archive.js"></script>
+<script src="whywhy-tool.js"></script>
+<script src="fishbone-tool.js"></script>
+<script src="bowtie-tool.js"></script>
+<script src="fta-tool.js"></script>
+<script src="xlsx-lite.js"></script>
+<script src="incident-export.js"></script>
+<script>
+(function(){
+  var M = window.INCIDENT_MODELS || [], SOON = window.COMING_SOON || [];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function list(items, tag){return '<'+tag+'>'+items.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</'+tag+'>'}
+
+  function renderList(){
+    document.getElementById('cards').innerHTML = M.map(function(m){
+      return '<a class="ia-card" href="#/'+m.id+'"><div class="ic">'+esc(m.icon||'📄')+'</div>'
+        + '<h3>'+esc(m.name)+'</h3><small>'+esc(m.en||'')+'</small>'
+        + '<p>'+esc(m.short||'')+'</p><b>'+(m.tool?'افتح الأداة ←':'افتح الموديل ←')+'</b></a>';
+    }).join('');
+    document.getElementById('soonlist').innerHTML = SOON.length
+      ? SOON.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')
+      : '<li>لسه فاضي — أول ما يوصل ملف موديل جديد هيظهر هنا وفي القايمة.</li>';
+  }
+
+  function renderModel(m){
+    var h = '<a class="back" href="#/">← كل الموديلات</a>'
+      + '<div class="ia-head"><div class="eyebrow">'+esc(m.en||'')+'</div><h1>'+esc(m.name)+'</h1>'
+      + '<p class="lead">'+esc(m.short||'')+'</p></div>';
+    if (m.tool) h += '<div id="tool-slot"></div>';
+    if (m.diagram) h += '<figure class="ia-fig"><img src="'+esc(m.diagram)+'" alt="'+esc(m.name)+'" loading="lazy">'
+      + (m.diagramNote?'<figcaption>'+esc(m.diagramNote)+'</figcaption>':'')+'</figure>';
+    if (m.tree && m.tree.cols){
+      h += '<div class="ia-sec"><h3>'+esc(m.tree.t||'شكل الشجرة')+'</h3>'
+        + '<p class="tw-sub">اسحب لليسار تشوف باقي الأعمدة.</p><div class="ia-tree">';
+      m.tree.cols.forEach(function(c){
+        h += '<div class="ia-col '+(c.tone||'')+'"><div class="lbl">'+esc(c.label)+'</div>'
+          + c.items.map(function(t){return '<div class="node">'+esc(t)+'</div>'}).join('')+'</div>';
+      });
+      h += '</div></div>';
+    }
+    h += '<div class="ia-sec"><h3>إيه هي</h3><p>'+esc(m.what||'')+'</p>'
+      + (m.when?'<p><b>امتى تستخدمها:</b> '+esc(m.when)+'</p>':'')+'</div>';
+    if (m.rule) h += '<div class="ia-rule">'+esc(m.rule)+'</div>';
+    if (m.parts) m.parts.forEach(function(p){ h += '<div class="ia-sec"><h3>'+esc(p.t)+'</h3>'+list(p.items,'ul')+'</div>'; });
+    if (m.steps) h += '<div class="ia-sec"><h3>طريقة الاستخدام خطوة خطوة</h3>'+list(m.steps,'ol')+'</div>';
+    if (m.rpn){
+      h += '<div class="ia-sec"><h3>'+esc(m.rpn.t)+'</h3><p>'+esc(m.rpn.text)+'</p>'+list(m.rpn.items,'ul');
+      if (m.rpn.example){ var ex=m.rpn.example;
+        h += '<p style="margin-top:14px"><b>'+esc(ex.t)+'</b></p><table style="width:100%;border-collapse:collapse;font-size:13.5px"><thead><tr>'
+          + ex.rows[0].map(function(c){return '<th style="border:1px solid #dfe6ec;background:#fdecec;padding:8px">'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'
+          + ex.rows.slice(1).map(function(r){return '<tr>'+r.map(function(c){return '<td style="border:1px solid #dfe6ec;padding:8px;text-align:center">'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')
+          + '</tbody></table>' + (ex.note?'<p class="tw-note">'+esc(ex.note)+'</p>':'');
+      }
+      h += '</div>';
+    }
+    if (m.case){
+      h += '<div class="ia-sec"><h3>'+esc(m.case.t)+'</h3><p>'+esc(m.case.text)+'</p>'+list(m.case.items,'ul')
+        + (m.case.note?'<p class="tw-note">'+esc(m.case.note)+'</p>':'')+'</div>';
+    }
+    if (m.file){
+      h += '<div class="ia-sec"><h3>ملف الشرح</h3><p>'+esc(m.file.note||'')+'</p>'
+        + '<a class="tw-btn" style="display:inline-block;text-decoration:none" href="'+esc(m.file.href)+'" download>'+esc(m.file.name)+' ⬇</a></div>';
+    }
+    h += '<a class="back" href="#/" style="margin-top:8px">← كل الموديلات</a>';
+    return h;
+  }
+
+  function route(){
+    var id = (location.hash||'').replace(/^#\/?/,'');
+    var m = M.filter(function(x){return x.id===id})[0];
+    var l = document.getElementById('list'), det = document.getElementById('detail');
+    if (m){
+      det.innerHTML = renderModel(m); det.hidden=false; l.hidden=true; window.scrollTo(0,0);
+      document.title = m.name+' | تحليل الحوادث';
+      if (m.tool && window.WHYWHY && m.tool==='whywhy'){ WHYWHY.mount(document.getElementById('tool-slot'), m); }
+      if (m.tool && window.FISHBONE && m.tool==='fishbone'){ FISHBONE.mount(document.getElementById('tool-slot')); }
+      if (m.tool && window.BOWTIE && m.tool==='bowtie'){ BOWTIE.mount(document.getElementById('tool-slot')); }
+      if (m.tool && window.FTA && m.tool==='fta'){ FTA.mount(document.getElementById('tool-slot')); }
+    } else { det.hidden=true; l.hidden=false; document.title='تحليل الحوادث | HSE Manager Mohamed Nagib'; }
+  }
+  renderList(); route(); addEventListener('hashchange', route);
+})();
+</script>
+<script src="ai.js?v=202612192003"></script>
+<script>if(window.INCIDENT_CASE){INCIDENT_CASE.mount(document.getElementById('case-slot'));}if(window.INCIDENT_ARCHIVE){INCIDENT_ARCHIVE.mount(document.getElementById('archive-slot'));}</script>
+<script>
+(function(){
+  var ph=document.getElementById('iaPh'), bar=document.getElementById('iaTools');
+  if(!ph||!bar) return;
+  var TOOLS={ '#/fishbone':1, '#/whywhy':1, '#/fta':1, '#/bowtie':1 };
+  var fold=document.getElementById('iaFold'), fbtn=document.getElementById('iaFoldBtn'), far=document.getElementById('iaFoldAr');
+  function setFold(closed){ if(!fold) return; fold.classList.toggle('closed',!!closed); fbtn.setAttribute('aria-expanded', closed?'false':'true'); far.textContent = closed?'\u2193':'\u2191'; }
+  if(fbtn) fbtn.addEventListener('click',function(){ setFold(!fold.classList.contains('closed')); });
+  function mark(){var h=(location.hash||'#/').split('?')[0];document.querySelectorAll('#iaTools a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===h)})}
+  function size(){var was=bar.classList.contains('pinned');if(was)bar.classList.remove('pinned');ph.style.height='auto';var h=bar.offsetHeight;ph.style.height=h+'px';if(was)bar.classList.add('pinned');upd()}
+  function upd(){var r=ph.getBoundingClientRect();if(r.top<0){if(!bar.classList.contains('pinned'))bar.classList.add('pinned')}else if(bar.classList.contains('pinned')){bar.classList.remove('pinned')}}
+  mark();size();setFold(!!TOOLS[(location.hash||'#/').split('?')[0]]);
+  addEventListener('scroll',upd,{passive:true});
+  addEventListener('resize',size);
+  addEventListener('hashchange',function(){mark();setTimeout(size,60);setFold(!!TOOLS[(location.hash||'#/').split('?')[0]])});
+  addEventListener('load',size);
+  [200,600,1400].forEach(function(ms){setTimeout(size,ms)});
+})();
+</script>
+<script>window.FXB="20261219-2003";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612192003" defer></script><script src="shelf-theme.js?v=202612192003" defer></script></body></html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><script src="standby-guard.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لائحة الجزاءات</title>
+<link rel="stylesheet" href="style.css?v=202612192003">
+<style>
+:root{--ink:#1b2430;--mut:#5d6b7a;--line:#d7dee6;--bg:#fff;--soft:#f4f7fa;--amber:#8a5a00;--amberbg:#fff3d6;--grey:#4a5560;--greybg:#eef1f4;--red:#9b1c1c;--redbg:#fdecec;--hand:#0b5d4a;--handbg:#e3f4ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.6}
+header{padding:10px 12px 0}
+h1{font-size:22px;margin:6px 0 4px}
+.src{font-size:13px;color:var(--mut);margin:0 0 10px}
+.src b{color:var(--ink)}
+.search{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 12px;border-bottom:1px solid var(--line)}
+#q{width:100%;padding:11px 12px;font-size:16px;border:1px solid #b9c4cf;border-radius:10px;background:#fff}
+#count{font-size:13px;color:var(--mut);margin:6px 2px 0}
+.legend{margin:8px 12px 0;font-size:13px}
+.legend summary{cursor:pointer;color:var(--mut);padding:6px 0}
+.legend ul{margin:4px 0 10px;padding-inline-start:18px}
+.chip{display:inline-block;font-size:12px;padding:1px 7px;border-radius:999px;border:1px solid;white-space:nowrap;vertical-align:middle}
+.c-amber{color:var(--amber);background:var(--amberbg);border-color:#e5c98a}
+.c-grey{color:var(--grey);background:var(--greybg);border-color:#c9d2db}
+.c-red{color:var(--red);background:var(--redbg);border-color:#e7b4b4}
+.c-hand{color:var(--hand);background:var(--handbg);border-color:#a9d6c9}
+.c-merge{color:var(--mut);background:#f6f8fa;border-color:#d7dee6}
+.wrap{padding:0 8px 40px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:768px;margin-top:10px}
+th:nth-child(3),th:nth-child(4),th:nth-child(5),th:nth-child(6),td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6){min-width:88px}
+td:last-child{min-width:118px}
+td.vtext{min-width:212px;max-width:250px}
+th,td{border:1px solid var(--line);padding:8px;vertical-align:top;font-size:14.5px}
+thead th{background:var(--soft);position:sticky;top:56px;z-index:10;font-size:13.5px}
+th.numcol,td.numcol{width:46px;text-align:center;font-weight:700;color:var(--mut)}
+td.vtext{min-width:212px;max-width:250px}
+td.vtext.sticky{position:sticky;inset-inline-start:0;background:var(--bg);z-index:5}
+tr.sec td{background:#eaf0f6;font-weight:700;font-size:15px}
+tr.flag td.vtext{box-shadow:inset 3px 0 0 #e5c98a}
+.num{font-weight:700;margin-inline-end:4px}
+.itm{display:block;font-size:13.5px;color:#33404e;margin-top:3px}
+.itm b{color:var(--mut);font-weight:600}
+.pl{display:block}
+.pl + .pl{margin-top:3px;padding-top:3px;border-top:1px dotted #cfd8e1}
+.pl b{font-weight:600;color:var(--mut);margin-inline-end:3px}
+.empty{color:#9aa6b2}
+.struck{text-decoration:line-through;color:#8b96a1}
+.handline{display:block;font-size:13px;color:var(--hand);margin-top:3px}
+.note-hand{color:var(--hand)}
+.foot{margin:22px 12px 0;font-size:13.5px;color:#2b3642}
+.foot h2{font-size:17px;margin:18px 0 6px}
+.foot ol{padding-inline-start:20px}
+.foot li{margin-bottom:7px}
+.sig{margin-top:14px;font-size:13.5px;color:var(--mut)}
+.prov{margin:18px 12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:13px}
+.prov p{margin:0 0 6px}
+.prov p:last-child{margin:0}
+.nohit{padding:16px 12px;color:var(--mut)}
+@media print{
+ @page{size:A4 landscape;margin:9mm}
+ nav,header .src{display:none}
+ header{padding:0}
+ h1{font-size:15pt;margin:0 0 2mm}
+ thead th{position:static}
+ tr,td,th{break-inside:avoid;page-break-inside:avoid}
+ tr.vrow{break-inside:avoid;page-break-inside:avoid;display:table-row}
+ body{font-size:11pt}
+ .search,.legend{display:none}
+ .wrap{overflow:visible;padding:0}
+ table{min-width:0}
+ thead{display:table-header-group}
+ tr{break-inside:avoid}
+ th,td{font-size:9.5pt;padding:4px}
+ td.vtext.sticky{position:static}
+ .chip{border:1px solid #000;background:#fff!important;color:#000!important}
+}
+</style>
+</head>
+<body>
+<nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html">تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html">نماذج الاحصائيات</a><a href="training.html">ملف التدريب</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="records.html">سجلات الفحص</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="la7a.html" class=on>لائحة الجزاءات</a><a href="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav>
+<header>
+<h1>لائحة الجزاءات</h1>
+<p class="src">لائحة الجزاءات الصادرة عن الشركة كما وردت في نسختها الممسوحة الموقّعة (3 صفحات، 59 مخالفة). <b>ليست نص قانون العمل 14/2025</b> ولا تُنسب إليه.</p>
+</header>
+
+<div class="search">
+ <input id="q" type="search" placeholder="ابحث برقم المخالفة أو بكلمة من نصها أو من الجزاء…" autocomplete="off" aria-label="بحث في لائحة الجزاءات">
+ <div id="count">59 مخالفة</div>
+</div>
+
+<details class="legend">
+ <summary>مفتاح العلامات وطريقة القراءة</summary>
+ <ul>
+  <li><span class="chip c-amber">[يحتاج تأكيد]</span> الخانة أو الصف لم يُحسم ربطه بالأصل. القيمة معروضة للاسترشاد ولا تُنشر كرقم مؤكد.</li>
+  <li><span class="chip c-grey">[ناقص في الصورة]</span> النسخة الممسوحة قطعت النص عند حدّ العمود، ولا توجد نسخة أفضل.</li>
+  <li><span class="chip c-red">[غير مقروء]</span> الكلمة غير واضحة في الورق نفسه.</li>
+  <li><span class="chip c-hand">بخط اليد</span> القيمة أو الملاحظة مكتوبة بالقلم على الورق، وليست مطبوعة في اللائحة.</li>
+  <li><span class="chip c-merge">مدمج</span> خانة واحدة تمتد على أكثر من مرحلة أو على أكثر من بند؛ تُعرض مرة واحدة لأنها في الورق قيمة واحدة.</li>
+  <li><b>—</b> الشرطة تعني أن الورق لا يحمل قيمة في هذه الخانة، لا أن المخالفة بلا جزاء.</li>
+ </ul>
+</details>
+
+<div class="wrap">
+<table id="tbl">
+ <thead>
+  <tr>
+   <th class="numcol">رقم</th>
+   <th>نوع المخالفة</th>
+   <th>أول مرة</th>
+   <th>ثاني مرة</th>
+   <th>ثالث مرة</th>
+   <th>رابع مرة</th>
+   <th>ملاحظات</th>
+  </tr>
+ </thead>
+ <tbody id="tb"></tbody>
+</table>
+<div id="nohit" class="nohit" hidden>لا نتائج. جرّب كلمة واحدة من نص المخالفة، أو رقم المخالفة.</div>
+</div>
+
+<div class="foot">
+ <h2>حواشي اللائحة</h2>
+ <ol id="fn"></ol>
+ <h2>ختام الوثيقة</h2>
+ <p id="closing"></p>
+ <div class="sig" id="sigs"></div>
+ <div class="prov">
+  <p><b>المصدر:</b> لائحة الجزاءات الصادرة عن الشركة، نسخة ممسوحة موقّعة من ثلاث صفحات. النص منقول من صورة الورق بالعين، والصورة هي المرجع عند أي خلاف.</p>
+  <p><b>هذه ليست نص قانون العمل رقم 14 لسنة 2025، ولا تُنسب إليه.</b> اللائحة الداخلية للشركة وقانون العمل يبقيان الأصل، وما هنا نقل أمين لما هو مطبوع في الورق.</p>
+  <p>عدد المخالفات 59، والترقيم كما في الورق (الرقم 12 مكرر، ولا يوجد رقم 15). موضع عدم اليقين معلَّم داخل الجدول ولم يُملأ بلا دليل.</p>
+ </div>
+</div>
+
+<script src="la7a-data.js"></script>
+<script>
+(function(){
+ var D=window.LA7A||{rows:[],sections:[],footnotes:[]};
+ var tb=document.getElementById('tb'), q=document.getElementById('q'),
+     cnt=document.getElementById('count'), nohit=document.getElementById('nohit');
+
+ function norm(s){
+  if(!s) return '';
+  s=String(s).replace(/[\u064B-\u0652\u0640]/g,'');
+  s=s.replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+  s=s.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});
+  s=s.replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);});
+  return s.replace(/\s+/g,' ').trim();
+ }
+ function stripAl(w){ return w.replace(/^ال/,''); }
+
+ function cellText(cell){
+  if(!cell) return '';
+  return cell.map(function(l){ return (l.l? l.l+') ':'') + (l.t||''); }).join(' | ');
+ }
+ function rowIndex(r){
+  var parts=[String(r.num), r.text||'', cellText(r.notes?[{l:null,t:r.notes}]:null)];
+  r.items.forEach(function(i){parts.push(i.t);});
+  ['first','second','third','fourth'].forEach(function(k){parts.push(cellText(r.pen[k]));});
+  parts.push(r.notes||'');
+  return norm(parts.join(' '));
+ }
+ D.rows.forEach(function(r){ r._idx=rowIndex(r); });
+
+ function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+ function chip(kind,label){ return '<span class="chip c-'+kind+'">'+label+'</span>'; }
+ function flagChip(f){
+  if(f==='needs_confirm') return chip('amber','[يحتاج تأكيد]');
+  if(f==='unreadable') return chip('red','[غير مقروء]');
+  if(f==='missing_in_scan') return chip('grey','[ناقص في الصورة]');
+  return '';
+ }
+
+ function penCell(r,colIdx,colKey){
+  // colIdx: 1..4
+  var hand=r.hand.filter(function(h){return h.cols.indexOf(colIdx)>-1 && !h.sub;})[0];
+  var lines=r.pen[colKey]||[];
+  var hasText=lines.some(function(l){return l.t;});
+  var html='';
+  if(!hasText){
+   html='<span class="empty">—</span>';
+  }else{
+   html=lines.map(function(l){
+     var v=l.t? esc(l.t) : '<span class="empty">—</span>';
+     if(hand && hand.struck && hand.struck!=='[يحتاج تأكيد]' && l.t && l.t.indexOf(hand.struck)>-1){
+      var pre=l.t.slice(0,l.t.indexOf(hand.struck)), post=l.t.slice(l.t.indexOf(hand.struck)+hand.struck.length);
+      v=esc(pre)+'<span class="struck">'+esc(hand.struck)+'</span>'+esc(post);
+     }
+     var pf=l.f? ' '+flagChip(l.f) : '';
+     return '<span class="pl">'+(l.l? '<b>'+esc(l.l)+'</b>':'')+v+pf+'</span>';
+   }).join('');
+  }
+  if(hand){
+   if(hand.struck && hand.struck!=='[يحتاج تأكيد]' && !hasText) html+='<span class="struck">'+esc(hand.struck)+'</span>';
+   html+='<span class="handline">'+chip('hand','بخط اليد')+' '+esc(hand.t||'')+'</span>';
+  }
+  return html;
+ }
+
+ function render(list){
+  tb.innerHTML='';
+  var lastSec=null;
+  list.forEach(function(r){
+   if(r.sec!==lastSec){
+    lastSec=r.sec;
+    var s=D.sections.filter(function(x){return x.key===r.sec;})[0];
+    if(s){ tb.insertAdjacentHTML('beforeend','<tr class="sec"><td colspan="7">'+esc(s.title)+'</td></tr>'); }
+    if(r.num===16){
+     tb.insertAdjacentHTML('beforeend','<tr><td class="numcol">—</td><td class="vtext" colspan="6"><span class="empty">لا يوجد رقم 15 في الورق؛ الترقيم يقفز من 14 إلى 16 كما هو مطبوع.</span></td></tr>');
+    }
+   }
+   var tr=document.createElement('tr');
+   tr.className='vrow'+(r.flag==='needs_confirm'?' flag':'');
+   var numCell='<td class="numcol">'+r.num+(r.occ>1?'<div style="font-size:11px;font-weight:400">('+r.occ+')</div>':'')+'</td>';
+   var txt='<td class="vtext sticky">';
+   if(r.flag==='needs_confirm') txt+=flagChip('needs_confirm')+' ';
+   txt+='<span class="num">'+r.num+(r.occ>1?' ('+r.occ+')':'')+'</span> '+esc(r.text);
+   r.items.forEach(function(i){ txt+='<span class="itm"><b>'+esc(i.l)+')</b> '+esc(i.t)+'</span>'; });
+   // مدمج على كل المراحل
+   var full=r.merged.filter(function(m){return m.cols.length===4 && !m.sub;})[0];
+   var subFull=r.merged.filter(function(m){return m.cols.length===4 && m.sub;})[0];
+   if(subFull){
+    var subLine=r.pen.first.map(function(l){return l.t;}).filter(Boolean)[0]||'';
+    txt+='<span class="itm">'+chip('merge','مدمج')+' جزاء البند '+esc(subFull.sub)+': '+esc(subLine)+' (لكل المراحل)</span>';
+   }
+   txt+='</td>';
+   tr.innerHTML=numCell+txt;
+   var keys=['first','second','third','fourth'];
+   if(full){
+    var span=document.createElement('td'); span.colSpan=4;
+    var v=(r.pen.first||[]).map(function(l){return esc(l.t);}).filter(Boolean).join(' ');
+    span.innerHTML=(v||'<span class="empty">—</span>')+' '+chip('merge','مدمج على المراحل الأربع');
+    var hh=r.hand.filter(function(h){return h.cols.length===4;})[0];
+    if(hh){ span.innerHTML+='<span class="handline">'+chip('hand','بخط اليد')+' '+esc(hh.t||'')+'</span>'; }
+    tr.appendChild(span);
+   } else {
+    var span34=r.merged.filter(function(m){return m.cols.join(',')==='3,4' && !m.sub;})[0];
+    for(var i=0;i<4;i++){
+     var td=document.createElement('td');
+     td.innerHTML=penCell(r,i+1,keys[i]);
+     if(span34 && i===2){
+      td.colSpan=2;
+      var vv=(r.pen.third||[]).map(function(l){return esc(l.t);}).filter(Boolean).join(' ');
+      if(vv) td.innerHTML=vv+' '+chip('merge','مدمج')+(td.innerHTML.indexOf('handline')>-1?td.innerHTML.slice(td.innerHTML.indexOf('<span class="handline">')):'');
+      tr.appendChild(td); i++;
+      continue;
+     }
+     tr.appendChild(td);
+    }
+   }
+   var nd=document.createElement('td');
+   var n=(r.notes||'').trim();
+   if(!n) nd.innerHTML='<span class="empty">—</span>';
+   else if(n==='[غير مقروء]') nd.innerHTML=flagChip('unreadable')+' '+(r.notes_hand?chip('hand','بخط اليد'):'');
+   else nd.innerHTML=(r.notes_hand?chip('hand','بخط اليد')+' ':'')+esc(n);
+   tr.appendChild(nd);
+   if(r.why) tr.title=r.why;
+   tb.appendChild(tr);
+  });
+ }
+
+ function search(term){
+  var t=norm(term);
+  if(!t){ render(D.rows); cnt.textContent='59 مخالفة'; nohit.hidden=true; return; }
+  var words=t.split(' ').filter(Boolean).map(stripAl);
+  var scored=[];
+  D.rows.forEach(function(r){
+   var hay=r._idx, score=0, ok=true;
+   words.forEach(function(w){
+    if(hay.indexOf(w)===-1){ ok=false; return; }
+    score+= (hay.split(w).length-1);
+   });
+   if(!ok) return;
+   if(String(r.num)===t) score+=100;
+   else if(String(r.num).indexOf(t)===0) score+=30;
+   scored.push({r:r,s:score});
+  });
+  scored.sort(function(a,b){ return b.s-a.s || a.r.num-b.r.num || a.r.occ-b.r.occ; });
+  render(scored.map(function(x){return x.r;}));
+  cnt.textContent=scored.length? (scored.length+' نتيجة من 59') : 'لا نتائج';
+  nohit.hidden = scored.length>0;
+ }
+
+ var tmr=null;
+ q.addEventListener('input',function(){ clearTimeout(tmr); tmr=setTimeout(function(){ search(q.value); },90); });
+
+ // الحواشي والختام
+ var fn=document.getElementById('fn');
+ D.footnotes.forEach(function(f){ var li=document.createElement('li'); li.id='fn'+f.n; li.textContent=f.text; fn.appendChild(li); });
+ document.getElementById('closing').textContent=D.closing||'';
+ document.getElementById('sigs').innerHTML=(D.signatures||[]).map(function(s){return '<div>'+esc(s)+'</div>';}).join('');
+
+ render(D.rows);
+})();
+</script>
+<script>window.FXB="20261219-2003";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612192003" defer></script><script src="shelf-theme.js?v=202612192003" defer></script></body>
+</html>

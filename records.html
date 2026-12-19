@@ -1,0 +1,54 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سجلات الفحص | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612192003"><style>
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.rtabs button{padding:10px 16px;border-radius:10px;border:1px solid #cfd9e1;background:#fff;color:#0f2a47;font:inherit;font-weight:600;cursor:pointer}.rtabs button.on{background:#b3141c;color:#fff;border-color:var(--teal)}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.sheet h2{text-align:center;font-size:18px;margin:0 0 4px}.sheet .src{text-align:center;color:var(--mut);font-size:12px;margin-bottom:12px}
+.hg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #333;margin-bottom:14px}.hg div{padding:6px 8px;border:1px solid #333}.hg label{font-weight:700;font-size:12px;display:block}.hg input{border:0;border-bottom:1px dotted #777;border-radius:0;padding:4px 2px;font-size:13px}
+.tw{overflow-x:auto}.rt{border-collapse:collapse;width:100%;min-width:900px}.rt th,.rt td{border:1px solid #333;padding:0;font-size:12px}.rt th{background:#eef3f6;padding:5px 3px;font-weight:700;text-align:center}.rt td input,.rt td select,.rt td textarea{border:0;border-radius:0;padding:8px 4px;font-size:12px;min-height:34px;background:transparent;width:100%}.rt td.n{text-align:center;width:28px}
+.ft{margin-top:10px;font-size:12px;color:#222}.ft ul{margin:4px 0;padding-right:18px}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.acts button{padding:10px 16px;border-radius:10px;border:0;background:var(--teal);color:#fff;font:inherit;font-weight:600;cursor:pointer}.acts button.alt{background:#fff;color:var(--navy);border:1px solid #cfd9e1}
+@page{size:A4 landscape;margin:0}
+@media print{
+.rtabs,.acts,.hdrf,.top,footer,.fbm{display:none!important}
+html,body{margin:0!important;padding:0!important;height:auto!important;background:#fff!important}
+main{padding:0!important;max-width:none!important;height:auto!important}
+.sheet{border:0!important;border-radius:0!important;padding:9mm 9mm 7mm!important;box-sizing:border-box!important;min-height:200mm!important;height:auto!important;overflow:visible!important;display:flex!important;flex-direction:column!important;color:#000!important;font-size:9px!important;background:#fff!important}
+.sheet h2{font-size:15px!important;line-height:1.35!important;margin:0 0 1.5mm!important;font-weight:700!important;letter-spacing:0!important}
+.sheet .src{font-size:9.5px!important;color:#000!important;margin:0 0 3.5mm!important;padding-bottom:2mm!important;border-bottom:.4mm solid #000!important}
+.hg{grid-template-columns:repeat(4,1fr)!important;gap:0!important;border:.4mm solid #000!important;border-radius:0!important;margin:0 0 3.5mm!important;break-inside:avoid!important;page-break-inside:avoid!important}
+.hg div{border:0!important;padding:1.2mm 2mm!important}
+.hg div:not(:nth-child(4n)){border-left:.25mm solid #000!important}
+.hg div:nth-child(n+5){border-top:.25mm solid #000!important}
+.hg label{display:block!important;font-size:8px!important;font-weight:700!important;line-height:1.25!important;margin:0!important;color:#000!important}
+.hg input{border:0!important;border-bottom:.25mm solid #000!important;border-radius:0!important;font-size:9px!important;height:auto!important;min-height:0!important;padding:.6mm 0!important;line-height:1.25!important;background:transparent!important;text-align:right!important;color:#000!important}
+.tw{overflow:visible!important;overflow-x:visible!important;flex:0 0 auto!important;display:block!important}
+.rt{width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important;height:auto!important}
+.rt th:first-child,.rt td.n{width:3.5%!important}
+.rt th,.rt td{border:.3mm solid #000!important;font-size:8.5px!important;text-align:center!important;vertical-align:middle!important;padding:0!important;color:#000!important}
+.rt th{font-weight:700!important;line-height:1.25!important;background:#eef0f2!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+.rt tr:first-child{height:9mm!important}
+.rt tr:first-child th{height:9mm!important}
+.rt tr{height:8.5mm!important;break-inside:avoid!important;page-break-inside:avoid!important}
+.rt tr.er{display:none!important}
+.rt select{appearance:none!important;-webkit-appearance:none!important;background-image:none!important;padding-right:0!important}
+.rt td input,.rt td select,.rt td textarea{font-size:8.5px!important;min-height:0!important;height:auto!important;padding:0 1mm!important;width:100%!important;box-sizing:border-box!important;text-align:center!important;background:transparent!important;border:0!important;color:#000!important}
+.sheet .ft{margin:4mm 0 0!important;padding:2mm 0 0!important;border-top:.4mm solid #000!important;font-size:8.5px!important;color:#000!important;flex:0 0 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important}
+.sheet .ft:has(textarea){flex:1 1 auto!important}
+.sheet .ft b{font-size:8.5px!important;display:block!important;margin:0 0 1.5mm!important}
+.sheet .ft textarea{border:.3mm solid #000!important;border-radius:0!important;width:100%!important;flex:1 1 auto!important;min-height:14mm!important;padding:1.5mm!important;box-sizing:border-box!important;font-size:9px!important;background:#fff!important;resize:none!important;text-align:right!important}
+.sheet .ft ul{margin:1mm 0 0!important;padding-right:4mm!important;font-size:8.5px!important;line-height:1.6!important}
+
+.pnote{margin:4mm 0 0!important;padding:2mm 0 0!important;border-top:.4mm solid #000!important;display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:20mm!important;font-size:8.5px!important;color:#000!important;break-inside:avoid!important}
+.pnote b{display:block!important;margin:0 0 1.5mm!important;font-weight:700!important;font-size:8.5px!important}
+.pnote .pl{flex:1 1 auto!important;border:.3mm solid #000!important;min-height:14mm!important}
+.psig{display:flex!important;justify-content:space-between!important;gap:6mm!important;margin:5mm 0 0!important;padding-top:3mm!important;border-top:.4mm solid #000!important;font-size:8.5px!important;font-weight:700!important;color:#000!important;break-inside:avoid!important;page-break-inside:avoid!important}
+.psig span{display:flex!important;align-items:flex-end!important;gap:2mm!important;white-space:nowrap!important}
+.psig i{display:inline-block!important;width:38mm!important;border-bottom:.25mm solid #000!important;height:4mm!important}
+}
+@media screen{.pnote,.psig{display:none!important}}
+</style><script>addEventListener("beforeprint",function(){window.__dt=document.title;document.title="سجلات الفحص"});addEventListener("afterprint",function(){if(window.__dt)document.title=window.__dt});</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b3141c"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})</script></head><body>
+<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html">تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html">نماذج الاحصائيات</a><a href="training.html">ملف التدريب</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="records.html" class=on>سجلات الفحص</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="la7a.html">لائحة الجزاءات</a><a href="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
+<main><div class="hdrf"><div class="eyebrow">قرار 250 لسنة 2026 - الباب الثالث، الفصل الثالث: السجلات</div><h1>سجلات الفحص. <em>تعبئة على الشاشة أو بخط اليد، وطباعة على A4.</em></h1><p class="lead">اختر السجل، املأه هنا (يُحفظ تلقائياً على جهازك) أو اطبعه فارغاً واملأه يدوياً. زر «إضافة صف» يزيد عدد الصفوف.</p></div>
+<div class="rtabs hdrf" id="tabs"></div><div class="sheet" id="sheet"></div>
+<div class="acts"><button onclick="addRow()">+ إضافة صف</button><button onclick="window.print()">طباعة</button><button class="alt" onclick="clr()">مسح بيانات هذا السجل</button></div>
+<div class="note hdrf">هذه السجلات تنسيقات طباعة مساعدة بنفس أعمدة نماذج القرار 250. بياناتك تُحفظ على هذا الجهاز فقط. راجع النص المنشور في الوقائع المصرية قبل الاعتماد.</div><script src="records.js"></script></main><footer>إعداد: HSE Manager / Mohamed Nagib · أداة استرشادية، المرجع الرسمي هو النص المنشور في الوقائع المصرية · بياناتك تبقى على جهازك فقط</footer><div id="fbm" class="fbm" onclick="if(event.target==this)fbClose()"><div class="fbbox"><button class="fbx" onclick="fbClose()" aria-label="إغلاق">✕</button><h3>شارك بملاحظتك</h3><p>امسح الكود بكاميرا الموبايل لفتح نموذج المشاركة والاستشارات. البيانات المرسلة لا يراها إلا مسئول السلامة.</p><img src="qr.jpg" alt="رمز QR لنموذج المشاركة والاستشارات" class="fbqr"><a class="btn" href="https://tally.so/r/M1NYB8" target="_blank" rel="noopener">أو افتح النموذج مباشرة ↗</a></div></div><script>function fbOpen(){document.getElementById('fbm').classList.add('on')}function fbClose(){document.getElementById('fbm').classList.remove('on')}addEventListener('keydown',e=>{if(e.key==='Escape')fbClose()});</script><script src="ai.js?v=202612192003"></script><script>window.FXB="20261219-2003";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612192003" defer></script><script src="shelf-theme.js?v=202612192003" defer></script></body></html><!-- v8 -->
+
+<!-- v45 -->

@@ -1,0 +1,332 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الوصول للطفاية | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612192003"><meta name="theme-color" content="#b3141c"><link rel="icon" type="image/png" href="icon-192.png"><meta name="robots" content="noindex">
+<style>
+body{background:#f6f8fa}
+.fxw{max-width:560px;margin:0 auto;padding:2px 8px 6px}
+.fxh{background:#0f2a47;color:#fff;border-radius:14px;padding:7px 10px;margin-bottom:6px}
+.fxh .no{font-size:20px;font-weight:800;letter-spacing:.4px}
+.fxh .ty{font-size:13px;margin-top:0}
+.fxh .ty{font-size:15.5px;opacity:.92;margin-top:2px}
+.fxh .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:12px;font-size:13.5px}
+.fxh .meta div{background:#ffffff1a;border-radius:10px;padding:7px 10px}
+.fxh .meta span{display:block;font-size:11.5px;opacity:.75}
+.fxc{background:#fff;border:1px solid #dfe6ec;border-radius:16px;padding:14px;margin-bottom:12px}
+.fxc h3{margin:0 0 10px;font-size:15.5px;color:#0f2a47;border-right:4px solid #b3141c;padding-right:8px}
+.fxc select{font-size:16px;padding:13px 12px}
+.sub{width:100%;padding:18px;font-size:18px;border-radius:14px;background:#b3141c;margin:4px 0 0;font-weight:800}
+.sub:disabled{opacity:.6}
+.st{margin-top:10px;font-size:14.5px;font-weight:700;min-height:22px}
+.st.bad{color:#8f1016}
+.done{background:#e9f6ef;border:1px solid #b7e0c6;border-radius:16px;padding:20px;text-align:center}
+.done b{display:block;font-size:20px;color:#14532d;margin-bottom:8px}
+.done p{margin:4px 0;font-size:14.5px;color:#22303a}
+.done a{display:inline-block;margin-top:14px;background:#0f2a47;color:#fff;text-decoration:none;padding:12px 18px;border-radius:11px;font-weight:700;font-size:14.5px}
+.last{background:#f7fafb;border:1px solid #dfe6ec;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#3d4f5e;line-height:1.7}
+.last b{color:#0f2a47}
+.ask{display:flex;gap:8px;margin-top:10px}
+.ask input{font-size:16px;padding:13px 12px;text-align:center;letter-spacing:1px}
+.ask button{margin:0;padding:13px 16px;font-size:15px;border-radius:11px;background:#0f2a47;white-space:nowrap}
+.done a.again{background:#b3141c;margin-inline-end:10px}
+.done .againwrap{margin-top:14px}
+
+.bkbar{max-width:560px;margin:0 auto;padding:0 14px;display:flex;justify-content:flex-start}
+.bk{display:inline-block;width:auto;background:#0f2a47;color:#fff;border:0;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+.bk:active{opacity:.85}
+.fxc{padding:6px 8px;margin:4px 0;border-radius:12px}
+.fxc h3{font-size:14.5px;margin:0 0 6px}
+.sub{padding:9px 12px;font-size:14.5px}
+.cleanrow{display:flex;align-items:center;gap:9px;padding:8px 9px;border:1.5px solid #cfd8e0;border-radius:10px;margin:0 0 8px;font-size:14px;font-weight:800;color:#0f2a47;background:#f7fafb;transition:background .15s,border-color .15s}
+.cleanrow input{width:22px;height:22px;flex:none;margin:0}
+.cleanrow.need{background:#fff4e5;border-color:#e6a52b;box-shadow:0 0 0 3px rgba(230,165,43,.28)}
+#qnoteWrap.need textarea{border:2px solid #c62828!important;background:#fff5f5;box-shadow:0 0 0 3px rgba(198,40,40,.18)}
+#qnoteWrap.need::before{content:'مطلوب: اكتب المشكلة قبل التسجيل';display:block;font-size:12.5px;font-weight:800;color:#8f1016;margin-bottom:4px}
+.st:empty{display:none!important;margin:0!important;padding:0!important}
+#phprev:empty{display:none!important;margin:0!important}
+.fxc:empty{display:none!important}
+.fxpbox{position:relative;display:inline-block;max-width:100%;line-height:0}
+.fxpbox img{display:block;max-width:100%;max-height:calc(100vh - 370px);width:auto;height:auto;border-radius:10px;border:1px solid #dbe5ea;background:#fff}
+.fxlab{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1.5px solid #b3141c;border-radius:8px;color:#8f1016;font-weight:800;font-size:11.5px;line-height:1.3;padding:2px 6px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.22);text-align:center}
+.fxlab b{display:block;font-size:12px;font-weight:900;color:#0f2a47;letter-spacing:.2px;direction:rtl;unicode-bidi:plaintext}
+</style><script>var FX_HUB='https://hidden-boat-18b3.mohamed-salem2235.workers.dev/';
+var FXCFG={parent:'fxscan.html',fallback:'fxscan.html'};
+function fxBack(){var emb=(window.parent&&window.parent!==window);
+if(emb&&FXCFG.parent){location.href=FXCFG.parent;return;}
+if(emb){try{window.parent.postMessage({fxAppBack:true},'*');}catch(e){}return;}
+if(document.referrer&&history.length>1&&document.referrer.indexOf(location.origin+'/')===0){history.back();return;}
+location.href=FXCFG.fallback;}</script>
+<script src="fx-points.js"></script>
+<script>window.FXB="20261219-2003";</script>
+<script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store',method:'HEAD'}).then(function(r){var s=r.headers.get('X-FX-Build');if(!s||s===window.FXB)return;if(sessionStorage.getItem('fx.reloaded')===s)return;sessionStorage.setItem('fx.reloaded',s);location.reload();}).catch(function(){});}catch(e){}})();</script>
+</head><body>
+<div class="bkbar"><button type="button" class="bk" onclick="fxBack()">→ رجوع</button></div>
+<div class="fxw">
+  <div id="top" class="fxh"><div class="no">جاري التحميل…</div></div>
+  <div id="body"></div>
+</div>
+<script>
+var DATA=null, UNIT=null;
+function q(s){return document.querySelector(s);}
+function p2(n){return (n<10?'0':'')+n;}
+function curMonth(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1);}
+function id(){var m=location.search.match(/[?&]id=([^&]+)/);return m?norm(decodeURIComponent(m[1])):'';}
+function foldDigits(v){return String(v||'').replace(/[\u0660-\u0669]/g,function(d){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d);}).replace(/[\u06F0-\u06F9]/g,function(d){return '\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9'.indexOf(d);});}
+function isDemoId(v){return /^D-\d{1,3}$/i.test(v||'');}
+function norm(v){
+  v=foldDigits(v).replace(/[\u200e\u200f\u061c]/g,'').replace(/[\u2010-\u2015]/g,'-').replace(/\s+/g,' ').trim().toUpperCase();
+  if(/^EXT-?\d{1,3}$/.test(v)) return v.indexOf('-')<0?('EXT-'+v.replace(/\D/g,'')):v;
+  var dm=v.match(/^(?:D|\u062F|TEST|DEMO|\u062A\u062C\u0631\u064A\u0628\u064A)[-\s_]*([0-9]{1,3})$/);
+  if(dm){var dn=parseInt(dm[1],10);if(dn>0)return 'D-'+(dn<10?'0':'')+dn;}
+  var d=v.replace(/[^0-9]/g,'');
+  if(!d||d.length>4) return '';
+  var n=parseInt(d,10);
+  if(!n) return '';
+  return '0'+n;
+}
+
+function askBox(msg){
+  q('#top').innerHTML='<div class="no">'+(msg||'اكتب رقم الطفاية')+'</div>';
+  q('#body').innerHTML='<div class="fxc"><h3>رقم الطفاية</h3>'+
+    '<div class="ask"><input id="num" placeholder="0135 أو D-05" inputmode="text" autocomplete="off"><button id="go">افتح</button></div>'+
+    '<div class="note" id="askhint" style="font-size:12px;color:#5b6b73;margin-top:6px"></div>'+
+    '<div class="st bad" id="st"></div></div>';
+  q('#askhint') && (q('#askhint').textContent='لو عايز تجرّب نوع معيّن: أكواد الاختبار بتبدأ بـ D- (مثال D-05 بودرة، D-55 فوم، D-65 FM200، D-79 CO2 غمر كلي).');
+  q('#go').addEventListener('click',function(){
+    var raw=q('#num').value;
+    if(!raw||!raw.trim()){return;}
+    var v=norm(raw);
+    if(!v){q('#st').textContent='رقم غير صحيح';return;}
+    location.href='fxcheck.html?id='+v;
+  });
+}
+
+function render(){
+  var x=UNIT;
+  /* كود من غير نوع مسجّل: مفيش صورة ولا بنود — نوضّحها بدل شاشة فاضية */
+  var pk=window.FXPOINTS?window.FXPOINTS.pick(x):{key:'-'};
+  if(!x.demo && (x.pending || !pk.key)){
+    q('#top').innerHTML='<div class="no">'+x.id+'</div><div class="ty">الكود مسجّل بس من غير نوع</div>';
+    q('#body').innerHTML='<div class="fxc" style="background:#fff4e5;border:1.5px solid #e6a52b;padding:12px">'
+      + '<div style="font-size:16px;font-weight:800;color:#8a4b00;margin-bottom:6px">الكود '+x.id+' لسه من غير نوع مسجّل</div>'
+      + '<div style="font-size:13.5px;color:#4a3a1a;line-height:1.8">مفيش نوع ولا سعة ولا صورة ولا بنود فحص للكود ده، عشان كده مفيش صورة تظهر. مش هينفع يتسجل عليه فحص لحد ما شيت الأكواد يوصل ويتسجل نوعه.</div>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
+      + '<a href="fxcheck.html?id=D-05" style="background:#0f2a47;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:700;font-size:13.5px">جرّب كود تجريبي (D-05)</a>'
+      + '<a href="fxmonth.html" style="background:#fff;color:#0f2a47;border:1.5px solid #0f2a47;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:700;font-size:13.5px">شاشة الشهر</a>'
+      + '</div></div>';
+    return;
+  }
+  if(x.pending){
+    q('#top').innerHTML='<div class="no">'+x.id+'</div>'+
+      '<div class="ty">الكود مسجّل — النوع والسعة والمكان لسه ما اتسجلوش</div>';
+  } else {
+    q('#top').innerHTML='<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">'+
+        '<div class="ty" style="font-size:14px;margin:0">طفاية '+x.type+' '+x.capacity+'</div>'+
+        '<div class="no">'+x.id+'</div>'+
+      '</div>'+
+      '<div class="meta" style="display:block;font-size:12.5px;opacity:.92;margin-top:2px">'+x.zone+' · '+x.floor+' · '+x.location+'</div>';
+  }
+  var h='';
+  if(UNIT.demo){
+    h+='<div class="fxc" style="background:#fff4e5;border:1.5px solid #e6a52b;padding:7px 9px;margin:4px 0">'
+     + '<div style="font-size:13px;font-weight:800;color:#8a4b00">كود تجريبي — بيانات للاختبار بس</div>'
+     + '<div style="font-size:12px;color:#8a4b00;line-height:1.6">الفحص ده بيتسجل في سجل تجريبي منفصل، مش بيتحسب في تقرير الشهر، وممكن يتحذف كله من صفحة الفحص الشهري بزرار واحد.</div>'
+     + '</div>';
+  }
+
+  var topEl=q('#top');
+  if(topEl && !topEl.querySelector('#insp')){
+    var sel=document.createElement('select'); sel.id='insp';
+    sel.style.cssText='width:100%;margin-top:6px;padding:6px 8px;border-radius:9px;border:0;font:inherit;font-size:13px';
+    sel.innerHTML='<option value="">اختر المفتش</option>'+DATA.inspectors.map(function(i){return '<option value="'+i.name+'">'+i.name+'</option>';}).join('');
+    topEl.appendChild(sel);
+  }
+  h+='<div id="pts"></div>';
+  h+='<div class="fxc" id="qbox">'
+   + '<label id="cleanrow" class="cleanrow">'
+   + '<input type="checkbox" id="cleanck">'
+   + '<span>٨. نظافة الطفاية — هل تم عمل النظافة؟</span></label>'
+   + '<div class="st" id="qst" style="margin-bottom:6px;font-size:13px"></div>'
+   + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+   + '<button class="sub" id="qok" style="flex:1;background:#14532d;padding:5px 8px;font-size:12.5px;border-radius:9px">كل البنود مستوفاة</button>'
+   + '<button class="sub" id="qbad" style="flex:1;background:#8f1016;padding:5px 8px;font-size:12.5px;border-radius:9px">فيه مشاكل في البنود</button>'
+   + '</div>'
+   + '<div id="qnoteWrap" hidden style="margin-top:8px"><textarea id="qnote" rows="2" placeholder="اكتب المشكلة (مطلوب)" style="width:100%;box-sizing:border-box;border:1px solid #cfd8dc;border-radius:9px;padding:6px 8px;font:inherit;font-size:13px"></textarea></div>'
+   + '</div>';
+  h+='<div id="phbox" style="display:flex;gap:8px;align-items:stretch;margin:6px 0">'
+   + '<input type="file" id="phfile" accept="image/*" capture="environment" style="display:none">'
+   + '<button class="sub" id="phbtn" style="flex:1;background:#0f2a47;padding:6px 8px;font-size:12.5px;border-radius:9px;margin:0">التقط صورة الطفاية</button>'
+   + '</div>'
+   + '<div id="phprev" style="margin:4px 0"></div>'
+   + '<div class="st" id="phst" style="font-size:12px;margin:2px 0"></div>';
+  h+='<button class="sub" id="sub" style="padding:8px;font-size:14px">تم الفحص</button><div class="st" id="st"></div>';
+  q('#body').innerHTML=h;
+  var want=((location.search.match(/[?&]insp=([^&]+)/)||[])[1]||'').trim();
+  if(!want){try{want=localStorage.getItem('fx.insp')||'';}catch(e){}}
+  if(want){var m2=decodeURIComponent(want);var hit=false;Array.prototype.forEach.call(q('#insp').options,function(o){if(o.value===m2){hit=true;}});if(hit){q('#insp').value=m2;}}
+  q('#insp').addEventListener('change',function(){try{localStorage.setItem('fx.insp',q('#insp').value);}catch(e){}});
+  renderPoints();
+  var ck=q('#cleanck'), row=q('#cleanrow');
+  if(ck){ ck.checked=CHK.clean; ck.addEventListener('change',function(){ CHK.clean=ck.checked; if(ck.checked&&row)row.classList.remove('need'); saveChk(); }); }
+  wireQuestion();
+  wirePhoto();
+  q('#sub').addEventListener('click',submit);
+  loadLast();
+}
+
+var CHK = { verdict: '', note: '', photo: '', clean: false };
+
+/* رفع صورة الفحص على درايف محمد — نفس Apps Script بتاع نموذج TBT */
+var PHOTO_API='/readonly.html';
+function uploadPhoto(){
+  return new Promise(function(res){
+    var b64=String(CHK.photo||'').split(',')[1]||'';
+    if(!b64){res('');return;}
+    fetch(PHOTO_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({action:'file',base:'ext_inspection',folder:'فحص الطفايات',seq:1,
+        file:{name:'ext_'+UNIT.id+'_'+Date.now()+'.jpg',type:'image/jpeg',data:b64}})})
+    .then(function(r){return r.json();})
+    .then(function(j){res((j&&j.ok&&j.url)?j.url:'');})
+    .catch(function(){res('');});
+  });
+}
+
+function fxMonth(){ return curMonth(); }
+function chkKey(){ return 'fx.chk.' + UNIT.id + '.' + fxMonth(); }
+function phKey(){ return 'fx.ph.' + UNIT.id + '.' + fxMonth(); }
+function saveChk(){ try { localStorage.setItem(chkKey(), JSON.stringify({verdict:CHK.verdict, note:CHK.note, photo:CHK.photo, clean:CHK.clean})); } catch(e){} }
+function loadChk(){
+  try { var v = JSON.parse(localStorage.getItem(chkKey())||'{}'); CHK.verdict=v.verdict||''; CHK.note=v.note||''; CHK.photo=v.photo||''; CHK.clean=!!v.clean; } catch(e){}
+}
+
+function renderPoints(){
+  var box = q('#pts'); if (!box || !window.FXPOINTS) return;
+  var r = window.FXPOINTS.pick(UNIT);
+  var T = r.key ? window.FXPOINTS.TYPES[r.key] : null;
+  if (!T) {
+    box.innerHTML = '<div class="fxc"><h3>بنود الفحص والنوع</h3>' +
+      '<div class="st bad">' + r.why + '</div></div>';
+    return;
+  }
+  var labs = '';
+  (T.labels || []).forEach(function (L) {
+    labs += '<span class="fxlab" style="left:' + L.x + '%;top:' + L.y + '%">' + L.t + '<b>' + L.v + '</b></span>';
+  });
+  var imgs = '<span class="fxpbox"><img src="' + T.img + '?v=' + (window.FXB || '1') + '" alt="' + T.name + '">' + labs + '</span>';
+  box.innerHTML = '<div class="fxc" style="padding:6px 8px;text-align:center">' + imgs + '</div>';
+}
+
+function wireQuestion(){
+  var ok = q('#qok'), bad = q('#qbad'), note = q('#qnote'), nw = q('#qnoteWrap'), st = q('#qst');
+  if (!ok) return;
+  loadChk();
+  if (CHK.verdict === 'ok') { st.className = 'st'; st.textContent = 'مسجل: كل البنود مستوفاة.'; }
+  if (CHK.verdict === 'issues') { st.className = 'st bad'; st.textContent = 'مسجل: فيه مشاكل — ' + (CHK.note||''); nw.hidden = false; note.value = CHK.note || ''; }
+  function clearNeed(){ if(nw) nw.classList.remove('need'); }
+  ok.addEventListener('click', function(){ CHK.verdict='ok'; CHK.note=''; saveChk(); st.className='st'; st.textContent='مسجل: كل البنود مستوفاة.'; nw.hidden=true; note.value=''; clearNeed(); });
+  bad.addEventListener('click', function(){ CHK.verdict='issues'; CHK.note=note.value.slice(0,400); saveChk(); nw.hidden=false; note.focus(); st.className='st bad'; st.textContent='اكتب المشكلة بالتفصيل — خانة المشكلة مطلوبة.'; });
+  note.addEventListener('input', function(){ CHK.note = note.value.slice(0,400); if(CHK.note.trim()) clearNeed(); if (CHK.verdict==='issues') saveChk(); });
+}
+
+function wirePhoto(){
+  var f = q('#phfile'), b = q('#phbtn'), pv = q('#phprev'), st = q('#phst');
+  if (!f || !b) return;
+  loadChk();
+  if (CHK.photo) { pv.innerHTML = '<img src="' + CHK.photo + '" style="width:100%;max-height:130px;object-fit:cover;border-radius:10px;border:1px solid #dbe5ea;display:block">'; st.className='st'; st.textContent='فيه صورة محفوظة للفحص ده — تقدر تصور تاني وتستبدلها.'; }
+  b.addEventListener('click', function(){ f.click(); });
+  f.addEventListener('change', function(){
+    var file = f.files && f.files[0]; if (!file) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var c = document.createElement('canvas'), mx = 1100;
+        var sc = Math.min(1, mx / Math.max(img.width, img.height));
+        c.width = Math.round(img.width*sc); c.height = Math.round(img.height*sc);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        CHK.photo = c.toDataURL('image/jpeg', 0.72);
+        saveChk();
+        pv.innerHTML = '<img src="' + CHK.photo + '" style="width:100%;max-height:130px;object-fit:cover;border-radius:10px;border:1px solid #dbe5ea;display:block">';
+        st.className = 'st'; st.textContent = 'الصورة اتحفظت مع الكود ' + UNIT.id + '.';
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  });
+}
+
+function loadLast(){
+  fetch((UNIT.demo?'fxapi/demo?m=':'fxapi/rec?m=')+curMonth()+'&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+    var mine=(j.records||[]).filter(function(r){return r.ext===UNIT.id && (r.kind||'arrival')==='inspect';});
+    if(!mine.length)return;
+    mine.sort(function(a,b){return b.ts-a.ts;});
+    var r=mine[0];
+    var t=q('#top');
+    if(t && !t.querySelector('#lastline')){
+      var ln=document.createElement('div'); ln.id='lastline';
+      ln.style.cssText='font-size:11.5px;opacity:.85;margin-top:2px';
+      ln.textContent='آخر فحص: '+r.inspector+' — '+new Date(r.ts).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true});
+      t.appendChild(ln);
+    }
+  }).catch(function(){});
+}
+
+function submit(){
+  var st=q('#st'), insp=q('#insp').value;
+  if(!CHK.verdict && !CHK.note) loadChk();
+  if(!CHK.clean){
+    st.className='st bad';st.textContent='لازم تأكّد بند النظافة الأول (علامة الصح).';
+    var rw=q('#cleanrow');
+    if(rw){ rw.classList.add('need'); try{rw.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){rw.scrollIntoView();} }
+    try{q('#cleanck').focus();}catch(e){}
+    return;
+  }
+  if(!CHK.verdict){st.className='st bad';st.textContent='لازم تجاوب الأول: كل البنود مستوفاة ولا فيه مشاكل؟';var qb=q('#qbox');if(qb){qb.classList.add('need');}try{q('#qbox').scrollIntoView({block:'center'});}catch(e){}return;}
+  if(CHK.verdict==='issues' && !CHK.note.trim()){
+    st.className='st bad';
+    st.textContent='ما اتسجلش: انت اخترت «فيه مشاكل في البنود»، فلازم تكتب المشكلة الأول.';
+    var nw2=q('#qnoteWrap'), nt2=q('#qnote');
+    if(nw2){ nw2.hidden=false; nw2.classList.add('need'); try{nw2.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){try{nw2.scrollIntoView();}catch(e2){}} }
+    try{nt2.focus();}catch(e){}
+    return;
+  }
+  if(!insp){st.className='st bad';st.textContent='اختر المفتش الأول';return;}
+  var btn=q('#sub');btn.disabled=true;st.className='st';st.textContent='جاري التسجيل…';
+  var up = CHK.photo ? uploadPhoto() : Promise.resolve('');
+  up.then(function(link){
+    if(CHK.photo){ st.textContent = link ? 'الصورة اترفعت على الدرايف — جاري تسجيل الفحص…' : 'الصورة ما اترفعتش — بيسجل الفحص…'; }
+    return fetch('fxapi/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ext:UNIT.id, inspector:insp, kind:'inspect', demo:!!UNIT.demo, items:CHK.verdict, note:CHK.note||'', photo:CHK.photo?'1':'', photoLink:link||''})});
+  })
+  .then(function(r){return r.json();}).then(function(j){
+    if(!j.ok){throw new Error(j.error||'فشل');}
+    try{
+      var _d=JSON.parse(localStorage.getItem('fx.done')||'[]');
+      _d.push({ext:UNIT.id,inspector:insp,month:j.month,ts:Date.now()});
+      if(_d.length>400){_d=_d.slice(-400);}
+      localStorage.setItem('fx.done',JSON.stringify(_d));
+    }catch(e){}
+    var _ts=parseInt(String(j.k||'').split(':')[2],10);
+    var when=isFinite(_ts)?new Date(_ts).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true}):j.stamp;
+    var phline = j.photo ? (String(j.photo).indexOf('http')===0 ? '<p style="font-size:12.5px">الصورة اترفعت على درايف ✓</p>' : '<p style="font-size:12.5px">الصورة محفوظة على الجهاز بس (الرفع مامشيش).</p>') : '';
+    q('#body').innerHTML='<div class="done"><b>تم تسجيل الفحص ✓</b>'+
+      '<p>'+UNIT.id+'</p><p>'+when+' — '+insp+'</p>'+phline+
+      '<a href="fxscan.html" class="again">تسجيل فحص جديد</a>'+
+      '<a href="fxmonth.html">شوف شاشة الشهر</a></div>';
+    window.scrollTo(0,0);
+  }).catch(function(e){
+    btn.disabled=false;st.className='st bad';st.textContent='ما اتسجلش: '+e.message;
+  });
+}
+
+Promise.all([
+  fetch('fx-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}),
+  fetch('fx-demo.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return {units:[]};})
+]).then(function(res){
+  DATA=res[0]; var DEMO=res[1]||{units:[]}; var i=id();
+  UNIT=(DATA.extinguishers||[]).filter(function(x){return x.id===i;})[0];
+  if(!UNIT && isDemoId(i)) UNIT=(DEMO.units||[]).filter(function(x){return String(x.id).toUpperCase()===i.toUpperCase();})[0];
+  if(!UNIT){askBox(i?'الطفاية غير معروفة':'اكتب رقم الطفاية');return;}
+  render();
+}).catch(function(e){
+  q('#top').innerHTML='<div class="no">مشكلة تحميل</div>';
+  q('#body').innerHTML='<div class="fxc"><p style="font-size:14px">ما قدرناش نحمّل بيانات الطفايات. جرّب تحديث الصفحة.</p></div>';
+});
+</script>
+<script>window.FXB="20261219-2003";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612192003" defer></script></body></html>

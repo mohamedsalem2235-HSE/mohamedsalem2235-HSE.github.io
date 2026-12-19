@@ -1,0 +1,116 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تحليل الملاحظات والأخطار | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612192003"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b3141c"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})</script></head><body>
+<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات</a><a href="hazards.html" class=on>تحليل الأخطار وتقييم المخاطر</a><a href="incident.html">تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html">نماذج الاحصائيات</a><a href="training.html">ملف التدريب</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="records.html">سجلات الفحص</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
+<main><style>
+.subtabs{display:flex;gap:10px;margin:18px 0 6px;border-bottom:2px solid var(--line);flex-wrap:wrap}.subtabs a{padding:12px 22px;border-radius:12px 12px 0 0;font-weight:700;font-size:16px;color:#0f2a47;background:#eef2f5;border:1px solid var(--line);border-bottom:0;margin-bottom:-2px;text-decoration:none}.subtabs a.on{background:#b3141c;color:#fff;border-color:#b3141c}.hubh{font-size:13px;color:var(--mut);margin-top:14px}
+.hz2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:18px}
+.hz2 .card{padding:26px}.hz2 .card .ic{width:56px;height:56px;font-size:28px;border-radius:14px}.hz2 .card h3{font-size:21px}.hz2 .card p{font-size:14px;line-height:1.8}
+.lv{display:inline-block;min-width:46px;text-align:center;padding:3px 10px;border-radius:99px;font-weight:700;font-size:13px;color:#fff}
+.l1{background:#2e9e57}.l2{background:#e0b400;color:#222}.l3{background:#ee7d1a}.l4{background:#c8102e}
+.mx{border-collapse:separate;border-spacing:4px;width:auto;margin:8px auto;direction:rtl}.mx td,.mx th{border:0;text-align:center;font-size:13px;padding:0}
+.mx td.c{width:64px;height:48px;border-radius:8px;color:#fff;font-weight:700;font-size:17px;cursor:pointer;position:relative}.mx td.c.l2{color:#222}.mx td.c.sel{outline:3px solid #0f2a47;outline-offset:1px}
+.mx th{background:none;color:var(--mut);font-weight:600;padding:2px 6px;line-height:1.3}.mx th.rh{text-align:right;min-width:110px}
+.lg{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.lg div{flex:1 1 200px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;background:#fff}
+.aib{border:2px dashed #b3141c;background:#fff8f8}.aib .tag{display:inline-block;background:#b3141c;color:#fff;border-radius:99px;padding:2px 12px;font-size:12px;font-weight:700}
+.aihz{background:#fff;border:1px solid var(--line);border-right:5px solid #b3141c;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14px;line-height:1.7}.aihz ol{margin:4px 22px 6px 0;padding:0}.aihz .lvn{font-weight:700;color:#0f2a47}
+.aiwarn{background:#fff3cd;border:1px solid #e0b400;border-radius:8px;padding:8px 12px;font-size:13px;margin:8px 0}.aierr{background:#fde8ea;border:1px solid #c8102e;color:#8f1016;border-radius:8px;padding:10px 12px;font-weight:700;margin:8px 0}
+.aitag{display:inline-block;background:#b3141c;color:#fff;border-radius:99px;padding:1px 8px;font-size:11px}
+.tw2{overflow-x:auto}.reg{min-width:1100px}.reg td,.reg th{font-size:13px;vertical-align:top}.reg td button{padding:3px 10px;margin:0;font-size:12px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}.kp div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kp b{display:block;font-size:28px;color:var(--navy)}.kp span{font-size:13px;color:var(--mut)}
+.br{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}.br .n{flex:0 0 190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br .t{flex:1;background:#eef2f5;border-radius:6px;height:18px;overflow:hidden}.br .t i{display:block;height:100%;background:var(--navy);border-radius:6px}.br .v{flex:0 0 78px;text-align:left;direction:ltr;color:var(--mut)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.mt12{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:8px}.mt12 div{flex:1;text-align:center;font-size:11px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.mt12 i{display:block;background:#b3141c;border-radius:5px 5px 0 0;min-height:2px}
+.note{font-size:13px;color:var(--mut);line-height:1.8}.insight li{margin:6px 0;line-height:1.8}
+.fbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:10px 0 8px;padding:10px 12px;background:#f6f8fa;border:1px solid var(--line);border-radius:10px}.fbar label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:0 0 4px}.fbar select{padding:8px 10px;border:1px solid #b9c2cb;border-radius:8px;font:inherit;background:#fff;min-width:132px}.fbar .cnt{font-size:13px;color:var(--navy);font-weight:700;margin-inline-start:auto;padding-bottom:9px}
+@media(max-width:600px){.br .n{flex-basis:110px}.mx td.c{width:46px;height:40px}.mx th.rh{min-width:70px;font-size:11px}}
+@media print{.top,.noprint,footer{display:none!important}}
+</style><div class="hubh noprint">تحليل الأخطار وتقييم المخاطر</div><div class="subtabs noprint"><a href="obs-analysis.html" class="on">📊 تحليل الملاحظات والأخطار</a><a href="risk.html">⚠ تقييم المخاطر</a></div><h1>تحليل الملاحظات والأخطار</h1>
+<p class="lead">تحليل تلقائي لملاحظات السلامة من نفس بيانات لوحة المؤشرات (أرقام مجمعة فقط، بدون أسماء).</p>
+<div class="box aib"><b>تحليل صورة خطر <span class="tag">اقتراح بالذكاء الاصطناعي</span></b>
+<div class="aiwarn">⚠ هذا اقتراح من الذكاء الاصطناعي، راجعه مع مسؤول السلامة قبل الاعتماد. تجنّب تصوير الوجوه أو الأسماء أو أي بيانات شخصية. الصورة لا تُحفظ. تقييم الاحتمالية والشدة يدخله المسؤول بنفسه.</div>
+<input type="file" id="ph" accept="image/*" style="display:none" onchange="phPick(this)">
+<button onclick="document.getElementById('ph').click()">📷 اختر صورة أو التقطها</button> <button id="phgo" class="alt" onclick="phGo()" disabled>حلّل الصورة</button> <span id="phcnt" class="note"></span>
+<div id="phprev" style="margin:8px 0"></div><div id="phout"></div></div>
+<script>
+var AIIMG=null,AIAPI="https://hse-chat.mohamed-salem2235.workers.dev/chat",AILIM=15,AIH=null;
+/* ===== تحليل الصورة (اقتراح بالذكاء الاصطناعي) ===== */
+var LVN={elimination:'إزالة الخطر',substitution:'استبدال',engineering:'ضوابط هندسية',administrative:'ضوابط إدارية',ppe:'معدات وقاية شخصية'};
+function aiUsed(){try{var o=JSON.parse(localStorage.getItem('ai_img')||'{}');var d=new Date().toISOString().slice(0,10);return o.d===d?o.n:0}catch(e){return 0}}
+function aiBump(){var d=new Date().toISOString().slice(0,10);localStorage.setItem('ai_img',JSON.stringify({d:d,n:aiUsed()+1}))}
+function aiCnt(){var r=AILIM-aiUsed();$('phcnt').textContent='المتبقي اليوم: '+Math.max(r,0)+' من '+AILIM+' تحاليل';if(r<=0)$('phgo').disabled=true}
+function phPick(inp){var f=inp.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,768/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);AIIMG=c.toDataURL('image/jpeg',0.75);$('phprev').innerHTML='<img src="'+AIIMG+'" style="max-width:300px;border-radius:8px;border:1px solid #ccd">';$('phout').innerHTML='';$('phgo').disabled=aiUsed()>=AILIM;aiCnt()};im.src=rd.result};rd.readAsDataURL(f)}
+function phGo(){if(!AIIMG)return;if(aiUsed()>=AILIM){$('phout').innerHTML='<div class="aierr">وصلت للحد اليومي لتحليل الصور ('+AILIM+' تحاليل). جرّب بكرة.</div>';return}
+$('phgo').disabled=true;$('phout').innerHTML='<p class="note">جارٍ تحليل الصورة... (حوالي 15 ثانية)</p>';
+var hd={'Content-Type':'application/json'},m=location.hash.match(/tid=(\w+)/);if(m)hd['X-Test-Id']=m[1];
+fetch(AIAPI,{method:'POST',headers:hd,body:JSON.stringify({q:'',img:AIIMG})}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
+if(x.s!==200||!x.j.hazards){$('phout').innerHTML='<div class="aierr">'+esc(x.j.e||'تعذر التحليل الآن')+'</div>';$('phgo').disabled=(x.s===429)||aiUsed()>=AILIM;return}
+aiBump();aiCnt();AIH=x.j.hazards;
+if(!AIH.length){$('phout').innerHTML='<p class="note">'+esc(x.j.note||'لم أر خطراً واضحاً في الصورة.')+'</p>';return}
+$('phout').innerHTML='<div class="aiwarn"><b>اقتراح بالذكاء الاصطناعي، راجعه مع مسؤول السلامة.</b> اضغط «أضف إلى F01» لنقل الخطر إلى النموذج وتعديله ثم أدخل الاحتمال والشدة.</div>'+AIH.map(function(h,i){
+var ref=h.type==='osha'?'مرجع أمريكي (OSHA) وليس قانوناً مصرياً: '+esc(h.ref)+(h.link?' <a href="'+esc(h.link)+'" target="_blank" rel="noopener">النص الكامل</a>':''):esc(h.ref);
+return '<div class="aihz"><b>'+(i+1)+'. '+esc(h.name)+'</b><br>الأثر المحتمل: '+esc(h.harm)+'<br>المرجع: '+ref+'<br><span class="lvn">طرق التحكم (بترتيب هرم الضوابط):</span><ol>'+h.controls.map(function(c){return '<li><span class="lvn">'+LVN[c.level]+':</span> '+esc(c.text)+'</li>'}).join('')+'</ol><button onclick="aiUse('+i+')">أضف إلى F01</button></div>'}).join('');
+$('phgo').disabled=aiUsed()>=AILIM}).catch(function(){$('phout').innerHTML='<div class="aierr">تعذر الاتصال بالمساعد الآن. جرّب بعد قليل.</div>';$('phgo').disabled=false})}
+function aiUse(i){var h=AIH[i];try{localStorage.setItem('risk_draft',JSON.stringify({t:Date.now(),haz:h.name,eff:h.harm,ctl:h.controls.map(function(c,n){return (n+1)+') '+LVN[c.level]+': '+c.text}).join('\n'),ref:h.ref+(h.type==='osha'?' (مرجع أمريكي وليس قانوناً مصرياً)':''),lk:h.link||''}))}catch(e){}location.href='risk.html#frm'}
+window.addEventListener('load',aiCnt);
+</script>
+<div class="box noprint"><div class="row"><div><label>القسم</label><select id="fd"></select></div></div><div class="note" id="src"></div></div>
+<div id="out"><div class="box">جاري تحميل البيانات...</div></div>
+<script>
+var API='https://hse-risk.mohamed-salem2235.workers.dev';
+var B='https://docs.google.com/spreadsheets/d/1lCiSnVBOOq08eFv3wnD0mHPfey7vR47IP7iorDI5igw/gviz/tq?tqx=out:csv&sheet=';
+var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var MA=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var SV={High:'عالية',Medium:'متوسطة',Low:'منخفضة',Normal:'عادية'},CL={'Unsafe Event':'تصرف / حالة غير آمنة','Near Miss':'شبه حادث'};
+var CN={},ST={y:'',m:'',d:''};
+try{var _s=JSON.parse(localStorage.getItem('obs_f')||'{}');ST={y:_s.y||'',m:_s.m||'',d:_s.d||''}}catch(e){}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nf(n){return String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function save(){try{localStorage.setItem('obs_f',JSON.stringify(ST))}catch(e){}}
+function csv(t){var rows=[],r=[],f='',q=false,i=0,c;for(;i<t.length;i++){c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f!==''||r.length){r.push(f);rows.push(r)}var h=rows.shift()||[];return rows.filter(function(x){return x.length>=h.length}).map(function(x){var o={};h.forEach(function(k,j){o[k]=x[j]});return o})}
+function bars(list,tot,col){var mx=Math.max.apply(null,[1].concat(list.map(function(x){return x[1]})));return list.map(function(x){return '<div class="br"><span class="n" title="'+esc(x[0])+'">'+esc(x[0])+'</span><span class="t"><i style="width:'+x[1]/mx*100+'%;'+(col?'background:'+col:'')+'"></i></span><span class="v">'+nf(x[1])+' · '+(tot?Math.round(x[1]/tot*100):0)+'%</span></div>'}).join('')||'<div class="note">لا توجد بيانات</div>'}
+function cname(c){return CN[c]||c}
+function ctrl(o){
+  var mo='<option value="">كل الشهور</option>'+MN.map(function(n,i){return '<option value="'+n+'"'+(ST.m===n?' selected':'')+'>'+MA[i]+'</option>'}).join('');
+  var yo='<option value="">كل السنوات</option>'+(o.years||[]).map(function(y){return '<option'+(ST.y===y?' selected':'')+'>'+y+'</option>'}).join('');
+  var cnt=o.total?(nf(o.total)+' ملاحظة في '+nf(o.rows)+' صف'):'مفيش بيانات للاختيار ده';
+  return '<div class="fbar noprint"><div><label>الشهر</label><select id="fm">'+mo+'</select></div><div><label>السنة</label><select id="fy">'+yo+'</select></div><div class="cnt">'+cnt+'</div></div>'}
+function wire(){var fm=$('fm'),fy=$('fy'),fd=$('fd');
+  if(fm)fm.onchange=function(){ST.m=this.value;save();load()};
+  if(fy)fy.onchange=function(){ST.y=this.value;save();load()};
+  if(fd&&!fd._w){fd._w=1;fd.onchange=function(){ST.d=this.value;save();load()}}}
+function paint(o){
+  var tot=o.total||0;
+  var fd=$('fd');
+  if(fd){fd.innerHTML='<option value="">كل الأقسام</option>'+(o.depts||[]).map(function(d){return '<option'+(ST.d===d?' selected':'')+'>'+esc(d)+'</option>'}).join('')}
+  $('src').textContent='المصدر: ملف بيانات لوحة المؤشرات (ملاحظات السلامة) — '+nf(o.rows_all)+' صف مجمع، التصفية على الخادم'+(o.warn?' · نسخة محفوظة':'');
+  var h='';
+  if(!tot){$('out').innerHTML='<div class="box"><b>ماذا تقول البيانات؟</b>'+ctrl(o)+'<div class="note">لا توجد ملاحظات لهذا الاختيار.</div></div>';wire();return}
+  var hi0=o.high||0,cl0=o.closed||0,nm0=o.nearmiss||0;
+  h+='<div class="kp"><div><b>'+nf(tot)+'</b><span>إجمالي الملاحظات</span></div><div><b>'+Math.round(cl0/tot*100)+'%</b><span>نسبة الإغلاق</span></div><div><b style="color:#c8102e">'+Math.round(hi0/tot*100)+'%</b><span>عالية الخطورة ('+nf(hi0)+')</span></div><div><b>'+nf(nm0)+'</b><span>شبه حوادث</span></div></div>';
+  h+='<div class="box"><b>ماذا تقول البيانات؟</b>'+ctrl(o);
+  var cat=(o.by_cat||[]).map(function(x){return [cname(x[0]),x[1]]});
+  var cum=0,p80=0;cat.forEach(function(x,i){cum+=x[1];if(!p80&&cum/tot>=0.8)p80=i+1});
+  var dep=o.by_dept||[],sv=(o.by_sev||[]).map(function(x){return [SV[x[0]]||x[0],x[1]]}),cls=(o.by_class||[]).map(function(x){return [CL[x[0]]||x[0],x[1]]});
+  var hc=(o.by_cat_high||[]).slice(0,3).map(function(x){return cname(x[0])});
+  var ins=[];
+  ins.push('أكثر فئة تكراراً: <b>'+esc(cat[0][0])+'</b> ('+Math.round(cat[0][1]/tot*100)+'%). أعلى '+p80+' فئات تمثل 80% من الملاحظات، ابدأ بها في خطط التحسين.');
+  if(dep.length)ins.push('أكثر قسم تسجيلاً للملاحظات: <b>'+esc(dep[0][0])+'</b> ('+Math.round(dep[0][1]/tot*100)+'%).');
+  if(hc.length)ins.push('الملاحظات عالية الخطورة تتركز في: <b>'+hc.map(esc).join('، ')+'</b>. هذه أولى بالإدراج في <a href="risk.html">سجل تقييم المخاطر</a>.');
+  ins.push('نسبة الإغلاق '+Math.round(o.closed/tot*100)+'%'+(tot-o.closed?'، يوجد '+nf(tot-o.closed)+' ملاحظة ما زالت مفتوحة.':'، كل الملاحظات مغلقة.'));
+  if(o.nearmiss/tot<0.05)ins.push('شبه الحوادث تمثل '+(Math.round(o.nearmiss/tot*1000)/10)+'% فقط. تشجيع الإبلاغ عن شبه الحوادث يكشف الأخطار قبل وقوع الإصابات.');
+  h+='<ul class="insight">'+ins.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>';
+  var mm=o.by_month||[],mmx=Math.max.apply(null,[1].concat(mm)),sel=ST.m?MN.indexOf(ST.m):-1;
+  var mh='<b>الاتجاه الشهري'+(ST.y?' ('+ST.y+')':' (كل السنوات)')+'</b>'+(sel>=0?' <span class="note">— '+MA[sel]+' مظلل</span>':'');
+  var mt='<div class="mt12">'+mm.map(function(v,i){var on=(sel<0||i===sel);return '<div><span>'+(v||'')+'</span><i style="height:'+(v/mmx*100)+'%;'+(on?'':'background:#cbd5dc')+'"></i><span'+(i===sel?' style="font-weight:700;color:#b3141c"':'')+'>'+MA[i].slice(0,3)+'</span></div>'}).join('')+'</div>';
+  var ytot=(o.by_year||[]).reduce(function(s2,x){return s2+x[1]},0);
+  h+='<div class="cols"><div class="box"><b>أكثر الفئات تكراراً (باريتو)</b>'+bars(cat.slice(0,10),tot)+'</div><div class="box"><b>حسب القسم</b>'+bars(dep,tot,'#0f2a47')+'</div>'
+   +'<div class="box"><b>حسب الخطورة</b>'+bars(sv,tot,'#c8102e')+'<br><b>حسب التصنيف</b>'+bars(cls,tot,'#e8a317')+'</div>'
+   +'<div class="box">'+mh+mt+'<br><b>حسب السنة</b>'+bars((o.by_year||[]).map(function(x){return [x[0],x[1]]}),ytot,'#70ad47')+'</div></div>';
+  $('out').innerHTML=h;wire()}
+function load(){
+  var q=API+'/api/obs?y='+encodeURIComponent(ST.y)+'&m='+encodeURIComponent(ST.m)+'&d='+encodeURIComponent(ST.d);
+  fetch(q,{cache:'no-store'}).then(function(r){return r.json()}).then(paint).catch(function(){$('out').innerHTML='<div class="box">تعذر تحميل بيانات الملاحظات الآن. تأكد من الاتصال بالإنترنت وأعد المحاولة.</div>'})}
+fetch(B+'categories',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(csv).then(function(rows){rows.forEach(function(c){CN[c.code]=(c.name||c.code).split(' / ')[0]})}).catch(function(){}).then(load);
+</script></main><footer>إعداد: HSE Manager / Mohamed Nagib · أداة استرشادية، المرجع الرسمي هو النص المنشور في الوقائع المصرية · بياناتك تبقى على جهازك فقط</footer><div id="fbm" class="fbm" onclick="if(event.target==this)fbClose()"><div class="fbbox"><button class="fbx" onclick="fbClose()" aria-label="إغلاق">✕</button><h3>شارك بملاحظتك</h3><p>امسح الكود بكاميرا الموبايل لفتح نموذج المشاركة والاستشارات. البيانات المرسلة لا يراها إلا مسئول السلامة.</p><img src="qr.jpg" alt="رمز QR لنموذج المشاركة والاستشارات" class="fbqr"><a class="btn" href="https://tally.so/r/M1NYB8" target="_blank" rel="noopener">أو افتح النموذج مباشرة ↗</a></div></div><script>function fbOpen(){document.getElementById('fbm').classList.add('on')}function fbClose(){document.getElementById('fbm').classList.remove('on')}addEventListener('keydown',e=>{if(e.key==='Escape')fbClose()});</script><script src="ai.js?v=202612192003"></script><script>window.FXB="20261219-2003";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612192003" defer></script><script src="shelf-theme.js?v=202612192003" defer></script></body></html>
+
+<!-- v45 -->

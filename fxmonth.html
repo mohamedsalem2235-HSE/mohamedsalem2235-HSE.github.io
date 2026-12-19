@@ -1,0 +1,354 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>متابعة الوصول للطفايات | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612192003"><meta name="theme-color" content="#b3141c"><link rel="icon" type="image/png" href="icon-192.png"><meta name="robots" content="noindex">
+<style>
+body{background:#f6f8fa}
+.mw{max-width:900px;margin:0 auto;padding:14px 14px 40px}
+.mh{background:#0f2a47;color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mh h1{margin:0;font-size:20px;color:#fff}
+.mh .mo{display:flex;gap:8px;align-items:center;background:#ffffff1a;border-radius:12px;padding:8px 10px}
+.mh select{border:0;border-radius:9px;padding:9px 10px;font:inherit;font-size:14px;background:#fff;color:#0b1622;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid #dfe6ec;border-radius:14px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:26px;color:#0f2a47;line-height:1.2}
+.kpi.g b{color:#14532d}.kpi.r b{color:#8f1016}
+.kpi span{font-size:12.5px;color:#5b6b73}
+.mc{background:#fff;border:1px solid #dfe6ec;border-radius:16px;padding:14px;margin-bottom:12px}
+.mc h3{margin:0 0 10px;font-size:15.5px;color:#0f2a47;border-right:4px solid #b3141c;padding-right:8px}
+.u{border:1px solid #e3eaee;border-radius:13px;padding:11px 12px;margin-bottom:9px;display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;background:#fff}
+.u .bd{width:10px;height:10px;border-radius:50%;flex:none}
+.u .bd.ok{background:#1a8f4c}.u .bd.no{background:#c9352c}
+.u .t{flex:1;min-width:0}
+.u .t b{display:block;font-size:15px;color:#0f2a47}
+.u .t span{display:block;font-size:12.5px;color:#5b6b73;line-height:1.6}
+.u .tag{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.u .tag.ok{background:#e9f6ef;color:#14532d;border:1px solid #b7e0c6}
+.u .tag.no{background:#fdecec;color:#8f1016;border:1px solid #f0c9cb}
+.exp{display:flex;gap:8px;flex-wrap:wrap}
+.exp a,.exp button{margin:0;text-decoration:none;display:inline-block;padding:12px 16px;border-radius:12px;font-weight:700;font-size:14.5px}
+.exp a.csv{background:#0f2a47;color:#fff}
+.exp a.cards{background:#fff;color:#0f2a47;border:1.5px solid #0f2a47}
+.empty{font-size:14px;color:#14532d;background:#e9f6ef;border:1px solid #b7e0c6;border-radius:12px;padding:12px}
+.note{font-size:12.5px;color:#5b6b73;margin-top:10px;line-height:1.7}
+.insbar{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.insbar b{font-size:27px;color:#14532d;line-height:1}
+.insbar span{font-size:13px;color:#5b6b73}
+.codes{display:flex;flex-wrap:wrap;gap:8px}
+.codes a,.codes span{background:#e9f6ef;border:1px solid #b7e0c6;color:#14532d;font-weight:800;border-radius:10px;padding:8px 12px;font-size:15px;letter-spacing:.5px;text-decoration:none}
+.ask{display:flex;gap:8px}
+.ask input{font-size:16px;padding:13px 12px;text-align:center;letter-spacing:1px}
+.ask button{margin:0;padding:13px 16px;font-size:15px;border-radius:11px;background:#0f2a47;white-space:nowrap}
+.askmsg{font-size:13px;font-weight:700;color:#8f1016;margin-top:8px;min-height:18px}
+.bkbar{max-width:560px;margin:0 auto;padding:10px 14px 0;display:flex;justify-content:flex-start}
+.bk{display:inline-block;width:auto;background:#0f2a47;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+.bk:active{opacity:.85}
+.itabs{display:flex;gap:8px;margin:0 0 12px}
+.itabs button{flex:1;padding:10px 6px;border-radius:10px;border:1.5px solid #cfd8e0;background:#f4f7f9;font:inherit;font-size:14px;font-weight:800;color:#0f2a47;cursor:pointer}
+.itabs button.on{background:#15803d;color:#fff;border-color:#0d5c2b}
+.ifrow{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.ifrow label{font-size:13px;color:#5b6b73;white-space:nowrap}
+.ifrow select{flex:1;font:inherit;font-size:14px;padding:8px;border:1px solid #dfe6ec;border-radius:9px;background:#fff;color:#0b1622}
+.icount{font-size:13px;font-weight:800;color:#0f2a47;margin:0 0 8px}
+.twrap{overflow-x:auto}
+table.itbl{width:100%;border-collapse:collapse;font-size:11.5px}
+table.itbl th,table.itbl td{border:1px solid #e3eaee;padding:5px 2px;text-align:center;line-height:1.3}
+table.itbl th{background:#f3f7f9;color:#0f2a47;font-size:11px;font-weight:800}
+table.itbl td.n{font-weight:800;color:#0f2a47;white-space:nowrap}
+table.itbl td.dt,table.itbl td.tm{white-space:nowrap}
+table.itbl td.ins{font-size:11px}
+table.itbl td.ty{color:#5b6b73;font-size:10.5px}
+table.itbl tbody tr:nth-child(even) td{background:#fbfdfe}
+.codes span.demo{background:#eef1f4;border-color:#d5dde3;color:#5b6b73}
+</style><script>var FX_HUB='https://hidden-boat-18b3.mohamed-salem2235.workers.dev/';
+var FXCFG={parent:'firecheck.html',fallback:'firecheck.html'};
+function fxBack(){var emb=(window.parent&&window.parent!==window);
+if(emb&&FXCFG.parent){location.href=FXCFG.parent;return;}
+if(emb){try{window.parent.postMessage({fxAppBack:true},'*');}catch(e){}return;}
+if(document.referrer&&history.length>1&&document.referrer.indexOf(location.origin+'/')===0){history.back();return;}
+location.href=FXCFG.fallback;}</script>
+<script src="xlsx-lite.js"></script>
+<script>window.FXB="20261219-2003";</script>
+<script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store',method:'HEAD'}).then(function(r){var s=r.headers.get('X-FX-Build');if(!s||s===window.FXB)return;if(sessionStorage.getItem('fx.reloaded')===s)return;sessionStorage.setItem('fx.reloaded',s);location.reload();}).catch(function(){});}catch(e){}})();</script>
+</head><body>
+<div class="bkbar"><button type="button" class="bk" onclick="fxBack()">→ رجوع</button></div>
+<div class="mw">
+  <div class="mh">
+    <h1>متابعة الوصول للطفايات</h1>
+    <div class="mo"><span style="font-size:13px">الشهر</span><select id="m"></select></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi g"><b id="k1">0</b><span>تم الفحص</span></div>
+    <div class="kpi r"><b id="k2">0</b><span>لم يتم الفحص</span></div>
+    <div class="kpi"><b id="k3">0%</b><span>نسبة الفحص</span></div>
+  </div>
+  <div id="pnote"></div>
+  <div class="mc">
+    <div class="itabs" id="itabs">
+      <button type="button" class="on" data-p="done">الأكواد اللي اتفحصت</button>
+      <button type="button" data-p="miss">أكواد ما اتفحصتش</button>
+    </div>
+    <div id="p-done">
+      <div class="ifrow"><label for="iflt">المفتش</label><select id="iflt"></select></div>
+      <div class="icount" id="idoneN">&mdash;</div>
+      <div class="twrap"><table class="itbl">
+        <thead><tr><th>الكود</th><th>المفتش</th><th>التاريخ</th><th>الوقت</th><th>نوع الطفاية</th></tr></thead>
+        <tbody id="idone"></tbody>
+      </table></div>
+      <div class="note">الجدول من سجل الفحص على السيرفر لكل الأجهزة. «—» في نوع الطفاية معناه إن بيانات الحصر لسه ما اتسجلتش للكود ده.</div>
+    </div>
+    <div id="p-miss" hidden>
+      <div class="icount" id="imissN">&mdash;</div>
+      <div id="imiss" class="codes"></div>
+      <div class="note">القايمة دي فيها كل الأكواد اللي ما اتفحصتش الشهر ده، حتى اللي بيانات حصرها ناقصة، ومش بتتأثر بفلتر المفتش. الأكواد الرمادية (D-…) أكواد تجريبية.</div>
+    </div>
+  </div>
+  <div class="mc"><h3>لو الكود مش بيتقرأ</h3>
+    <div class="ask"><input id="num" placeholder="0135 أو D-05" inputmode="text" autocomplete="off"><button id="go">افتح الطفاية</button></div>
+    <div class="askmsg" id="amsg"></div>
+    <div class="note">للأكواد التجريبية اكتب <b>D-05</b> — أو اضغط على المدى في كارت «أكواد تجريبية» فوق ويفتح أول كود في المدى على طول.</div>
+  </div>
+  <div class="mc"><h3>تصدير</h3>
+    <div class="exp">
+      <a class="csv" id="csv" href="#">تنزيل CSV (يفتح في إكسل)</a>
+      <a class="csv" id="xls" href="#" style="background:#14532d">تنزيل Excel (.xlsx)</a>
+      <a class="cards" href="fxcards.html">كروت QR للطباعة</a>
+    </div>
+    <div class="note">الملف بيطلع بكل الطفايات: اللي تم الفحص ليها واللي ما تمش، ومعاه وقت الوصول واسم المفتش. وملف الإكسل فيه عمود الكود وعمود «نتيجة الفحص / ملاحظات» وعمود رابط الصورة.</div>
+  </div>
+  <div class="mc" id="dmc"><h3>أكواد تجريبية للاختبار</h3>
+    <div class="codes" id="dmranges"></div>
+    <div class="note">الأكواد دي للاختبار بس (بتبدأ بـ D-). فحوصاتها بتتسجل في سجل منفصل تمامًا: مش بتظهر في الجدول فوق، ومش بتتحسب في النسبة، ومش بتنزل في ملف الإكسل، وبتتحذف كلها من هنا بزرار واحد.</div>
+    <div class="exp" style="margin-top:8px">
+      <button type="button" class="csv" id="dmshow" style="background:#0f2a47;color:#fff;border:0">عرض الفحوصات التجريبية (0)</button>
+      <button type="button" class="csv" id="dmclear" style="background:#8f1016;color:#fff;border:0">حذف كل البيانات التجريبية</button>
+    </div>
+    <div id="dmtbl" hidden style="margin-top:10px"></div>
+    <div class="askmsg" id="dmmsg"></div>
+  </div>
+</div>
+<script>
+var DATA=null;
+var INS_SHOW_NAMES=false; /* false = العدد والأكواد بس (من غير أسماء ولا توقيت) */
+var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function q(s){return document.querySelector(s);}
+function p2(n){return (n<10?'0':'')+n;}
+function curMonth(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1);}
+function fmt(ts){return new Date(ts).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true});}
+function fmtFull(ts){
+  var d=new Date(ts);
+  var day=d.toLocaleDateString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'2-digit',month:'long',year:'numeric'});
+  var tm=d.toLocaleTimeString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:true});
+  return day+' · '+tm;
+}
+function monthOptions(){
+  var out=[], d=new Date();
+  for(var i=-3;i<=2;i++){
+    var dt=new Date(d.getFullYear(),d.getMonth()+i,1);
+    out.push('<option value="'+dt.getFullYear()+'-'+p2(dt.getMonth()+1)+'">'+MONTHS[dt.getMonth()]+' '+dt.getFullYear()+'</option>');
+  }
+  return out.join('');
+}
+
+var ST={recs:[],byCode:{},filter:'',testN:0};
+var DEMO={ranges:[],recs:[]};
+function paintDemoRanges(){
+  var el=q('#dmranges'); if(!el) return;
+  el.innerHTML=(DEMO.ranges||[]).map(function(r){
+    var a='D-'+(r.from<10?'0':'')+r.from, b='D-'+(r.to<10?'0':'')+r.to;
+    return '<a href="fxcheck.html?id='+a+'&b='+window.FXB+'" style="background:#fff4e5;border-color:#e6a52b;color:#8a4b00;text-decoration:none;cursor:pointer">'+a+' — '+b+' · '+r.label+' ↗</a>';
+  }).join('');
+}
+function paintDemo(){
+  var n=(DEMO.recs||[]).length, b=q('#dmshow');
+  if(b) b.textContent='عرض الفحوصات التجريبية ('+n+')';
+  var rows=(DEMO.recs||[]).slice().sort(function(x,y){return y.ts-x.ts;}).map(function(r){
+    return '<tr><td class="n">'+r.ext+'</td><td class="ins">'+(r.inspector||'')+'</td><td class="dt">'+fmtD(r.ts)+'</td><td class="tm">'+fmtT(r.ts)+'</td><td class="ty">'+((r.type||'')+' '+(r.capacity||'')).trim()+'</td></tr>';
+  }).join('');
+  var t=q('#dmtbl');
+  if(t) t.innerHTML='<div class="twrap"><table class="itbl"><thead><tr><th>الكود</th><th>المفتش</th><th>التاريخ</th><th>الوقت</th><th>النوع</th></tr></thead><tbody>'+(rows||'<tr><td colspan="5" style="color:#5b6b73;padding:12px">مفيش فحوصات تجريبية الشهر ده.</td></tr>')+'</tbody></table></div>';
+}
+var SCOPE_REAL_ONLY=true; /* true = أكواد الحصر بس؛ أكواد D- التجريبية مستبعدة */
+function fmtD(ts){return new Date(ts).toLocaleDateString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'2-digit',month:'short'});}
+function fmtT(ts){return new Date(ts).toLocaleTimeString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:true});}
+function unitOf(ext){var u=null;((DATA&&DATA.extinguishers)||[]).forEach(function(x){if(x.id===ext)u=x;});return u;}
+function sortCodes(a,b){var pa=/^EXT-/.test(a),pb=/^EXT-/.test(b);if(pa!==pb)return pa?1:-1;if(pa)return a<b?-1:(a>b?1:0);return (parseInt(a,10)||0)-(parseInt(b,10)||0);}
+function buildByCode(recs){
+  var byCode={};
+  recs.forEach(function(r){
+    if((r.kind||'arrival')!=='inspect') return;
+    var c=byCode[r.ext]||(byCode[r.ext]={latest:null,byInsp:{},count:0});
+    c.count++;
+    if(!c.latest||r.ts>c.latest.ts) c.latest=r;
+    var p=c.byInsp[r.inspector];
+    if(!p||r.ts>p.ts) c.byInsp[r.inspector]=r;
+  });
+  return byCode;
+}
+function paintDone(){
+  var byCode=ST.byCode, f=ST.filter;
+  var codes=Object.keys(byCode).filter(function(c){return (!SCOPE_REAL_ONLY||!/^D-/i.test(c))&&(!f||byCode[c].byInsp[f]);});
+  codes.sort(sortCodes);
+  var rows=codes.map(function(c){
+    var r=f?byCode[c].byInsp[f]:byCode[c].latest;
+    var u=unitOf(c);
+    var ty=(u&&!u.pending)?(u.type+' '+u.capacity):'—';
+    return '<tr><td class="n">'+c+'</td><td class="ins">'+r.inspector+'</td><td class="dt">'+fmtD(r.ts)+'</td><td class="tm">'+fmtT(r.ts)+'</td><td class="ty">'+ty+'</td></tr>';
+  }).join('');
+  q('#idone').innerHTML = rows || '<tr><td colspan="5" style="color:#5b6b73;padding:12px">لسه ما اتسجلش فحص الشهر ده.</td></tr>';
+  var nRecs=ST.recs.filter(function(r){return (r.kind||'arrival')==='inspect' && (!f||r.inspector===f) && (!SCOPE_REAL_ONLY||!/^D-/i.test(r.ext));}).length;
+  q('#idoneN').textContent='عدد الأكواد: '+codes.length+' · عدد الفحوصات: '+nRecs+(f?(' · '+f):'')+(ST.testN?(' · مستبعد: '+ST.testN+' فحص تجريبي'):'');
+}
+function paintMiss(){
+  var all=((DATA&&DATA.extinguishers)||[]).filter(function(u){return !SCOPE_REAL_ONLY||!/^D-/i.test(u.id);});
+  var miss=all.filter(function(u){return !ST.byCode[u.id];}).map(function(u){return u.id;}).sort(sortCodes);
+  q('#imissN').textContent='ما اتفحصتش: '+miss.length+' كود من '+all.length;
+  q('#imiss').innerHTML = miss.map(function(c){
+    return '<span'+(/^D-/i.test(c)?' class="demo"':'')+'>'+c+'</span>';
+  }).join('') || '<span style="background:none;border:0;padding:0;color:#14532d">كل الأكواد اتفحصت</span>';
+}
+function showPanel(p){
+  q('#p-done').hidden = p!=='done';
+  q('#p-miss').hidden = p!=='miss';
+  Array.prototype.forEach.call(document.querySelectorAll('#itabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-p')===p);});
+}
+function paint(records){
+  var recs=records||[];
+  var testKeys={}; ((DATA&&DATA.testRecords)||[]).forEach(function(k){testKeys[k]=1;});
+  var rawN=recs.filter(function(r){return (r.kind||'arrival')==='inspect';}).length;
+  recs=recs.filter(function(r){return !testKeys[r.k];});
+  ST.testN=rawN-recs.filter(function(r){return (r.kind||'arrival')==='inspect';}).length;
+  ST.recs=recs; ST.byCode=buildByCode(recs);
+  var units=(DATA.extinguishers||[]);
+  var pop=units.filter(function(u){return SCOPE_REAL_ONLY?!/^D-/i.test(u.id):!u.pending;});
+  var done=0; pop.forEach(function(u){ if(ST.byCode[u.id]) done++; });
+  q('#k1').textContent=done; q('#k2').textContent=pop.length-done;
+  q('#k3').textContent=(pop.length?Math.round(done/pop.length*100):0)+'%';
+  var pend=pop.filter(function(u){return u.pending;}).length;
+  var demoN=units.length-pop.length;
+  var note='';
+  if(pend) note+='<div class="note">'+pend+' كود لسه من غير بيانات حصر (النوع والسعة والمكان)، فعمود نوع الطفاية فاضي لحد ما تتسجل.';
+  if(demoN) note+=(pend?' ':'<div class="note">')+demoN+' كود تجريبي (D-…) مستبعد من التقرير.';
+  if(note&&!/<\/div>$/.test(note)) note+='</div>';
+  var pn=q('#pnote'); if(pn) pn.innerHTML=note;
+  var names={};
+  Object.keys(ST.byCode).forEach(function(c){Object.keys(ST.byCode[c].byInsp).forEach(function(n){names[n]=1;});});
+  ((DATA.inspectors)||[]).forEach(function(i){names[i.name]=1;});
+  var opts=['<option value="">كل المفتشين</option>'];
+  Object.keys(names).forEach(function(n){opts.push('<option value="'+n+'">'+n+'</option>');});
+  var sel=q('#iflt'); sel.innerHTML=opts.join(''); sel.value=ST.filter||'';
+  paintDone(); paintMiss();
+}
+(function(){
+  var sel=q('#iflt');
+  if(sel) sel.addEventListener('change',function(){ST.filter=sel.value;paintDone();});
+  var tabs=q('#itabs');
+  if(tabs) tabs.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(b)showPanel(b.getAttribute('data-p'));});
+})();
+
+function load(){
+  var m=q('#m').value||curMonth();
+  q('#csv').href='fxapi/export?m='+m+'&t='+Date.now();
+  fetch('fxapi/demo?m='+m+'&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+    DEMO.recs=j.records||[]; paintDemo();
+  }).catch(function(){});
+  fetch('fxapi/rec?m='+m+'&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+    paint(j.records||[]);
+  }).catch(function(){
+    q('#list').innerHTML='<div class="note">ما قدرناش نحمّل السجلات. جرّب تحديث الصفحة.</div>';
+  });
+}
+
+function foldDigits(v){return String(v||'').replace(/[\u0660-\u0669]/g,function(d){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d);}).replace(/[\u06F0-\u06F9]/g,function(d){return '\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9'.indexOf(d);});}
+function norm(v){
+  v=foldDigits(v).replace(/[\u200e\u200f\u061c]/g,'').replace(/[\u2010-\u2015]/g,'-').replace(/\s+/g,' ').trim().toUpperCase();
+  if(/^EXT-?\d{1,3}$/.test(v)) return v.indexOf('-')<0?('EXT-'+v.replace(/\D/g,'')):v;
+  var dm=v.match(/^(?:D|\u062F|TEST|DEMO|\u062A\u062C\u0631\u064A\u0628\u064A)[-\s_]*([0-9]{1,3})$/);
+  if(dm){var dn=parseInt(dm[1],10);if(dn>0)return 'D-'+(dn<10?'0':'')+dn;}
+  var d=v.replace(/[^0-9]/g,'');
+  if(!d||d.length>4) return '';
+  var n=parseInt(d,10);
+  if(!n) return '';
+  return '0'+n;
+}
+function openNum(){
+  var raw=q('#num').value;
+  if(!raw||!raw.trim()){q('#amsg').textContent='اكتب رقم الطفاية';return;}
+  var v=norm(raw);
+  if(!v){q('#amsg').textContent='رقم غير صحيح';return;}
+  location.href='fxcheck.html?id='+v+'&b='+window.FXB;
+}
+
+fetch('fx-demo.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  DEMO.ranges=(j&&j.ranges)||[]; paintDemoRanges();
+}).catch(function(){});
+(function(){
+  var sh=q('#dmshow'), cl=q('#dmclear');
+  if(sh) sh.addEventListener('click',function(){var t=q('#dmtbl');t.hidden=!t.hidden;});
+  if(cl) cl.addEventListener('click',function(){
+    if(!confirm('حذف كل الفحوصات التجريبية؟ فحوصات الطفايات الحقيقية مش هتتأثر.'))return;
+    cl.disabled=true; cl.textContent='بيحذف…';
+    fetch('fxapi/demo/clear',{method:'POST'}).then(function(r){return r.json();}).then(function(j){
+      cl.disabled=false; cl.textContent='حذف كل البيانات التجريبية';
+      q('#dmmsg').textContent='اتحذف '+j.deleted+' فحص تجريبي.';
+      DEMO.recs=[]; paintDemo();
+    }).catch(function(){cl.disabled=false;cl.textContent='حذف كل البيانات التجريبية';q('#dmmsg').textContent='ما قدرناش نحذف. جرّب تاني.';});
+  });
+})();
+
+fetch('fx-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  DATA=j; q('#m').innerHTML=monthOptions(); q('#m').value=curMonth(); load();
+  q('#m').addEventListener('change',load);
+  q('#go').addEventListener('click',openNum);
+  q('#num').addEventListener('keydown',function(e){if(e.key==='Enter')openNum();});
+});
+</script>
+
+<script>
+/* تنزيل Excel حقيقي (.xlsx): كل الطفايات الحقيقية + قرار الفحص والملاحظات + عمود رابط الصورة.
+   الأكواد التجريبية (D-…) مستبعدة تمامًا. */
+(function(){
+  function qq(s){return document.querySelector(s);}
+  function boot(){
+    var a=document.getElementById('xls'); if(!a) return;
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      if(!window.XLSXLITE){ alert('أداة الإكسل مش محمّلة. جرّب تحديث الصفحة.'); return; }
+      var m=(document.getElementById('m')||{}).value||curMonth();
+      a.textContent='بيجهّز الملف…';
+      Promise.all([
+        fetch('fxapi/rec?m='+m+'&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}),
+        fetch('fx-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}),
+        fetch('fxapi/demo?m='+m+'&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return {records:[]};})
+      ]).then(function(res){
+        var j=res[0]||{}, md=res[1]||{}, j2=res[2]||{records:[]};
+        var recs=(j.records||[]).filter(function(r){return (r.kind||'arrival')==='inspect';});
+        var byExt={};
+        recs.forEach(function(r){ if(!byExt[r.ext]||r.ts>byExt[r.ext].ts) byExt[r.ext]=r; });
+        var units=(md.extinguishers||[]).filter(function(u){return !/^D-/i.test(u.id);});
+        var H=function(x){return {t:x,b:true};};
+        var rows=[[H('الكود'),H('النوع'),H('السعة'),H('المنطقة'),H('الموقع'),H('المفتش'),H('تاريخ ووقت الفحص'),H('نتيجة الفحص / ملاحظات'),H('رابط الصورة')]];
+        units.forEach(function(u){
+          var r=byExt[u.id];
+          var when=r?new Date(r.ts).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true}):'';
+          var res2=r?((r.items==='issues')?('فيه مشاكل: '+(r.note||'')):(r.items==='ok'?'كل البنود مستوفاة':'')):'ما تمش الفحص';
+          rows.push([u.id, u.type||'', u.capacity||'', u.zone||'', u.location||'', r?r.inspector:'', when, res2, (r&&r.photo)?String(r.photo):'']);
+        });
+        var drecs=(j2.records||[]).filter(function(r){return (r.kind||'arrival')==='inspect';});
+        var drows=[[H('الكود'),H('النوع'),H('السعة'),H('المفتش'),H('تاريخ ووقت الفحص'),H('نتيجة الفحص / ملاحظات'),H('رابط الصورة'),H('كود تجريبي')]];
+        drecs.sort(function(x,y){return y.ts-x.ts;});
+        drecs.forEach(function(r){
+          var w2=new Date(r.ts).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true});
+          drows.push([r.ext, r.type||'', r.capacity||'', r.inspector||'', w2, (r.items==='issues'?('فيه مشاكل: '+(r.note||'')):(r.items==='ok'?'كل البنود مستوفاة':'')), r.photo?String(r.photo):'', 'نعم']);
+        });
+        var bytes=XLSXLITE.build([{name:'فحص '+m, cols:[12,10,10,26,26,14,20,34,18], rows:rows},{name:'بيانات تجريبية', cols:[12,10,10,14,20,34,34,10], rows:drows}]);
+        var blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+        var url=URL.createObjectURL(blob), el=document.createElement('a');
+        el.href=url; el.download='فحص-الطفايات-'+m+'.xlsx';
+        document.body.appendChild(el); el.click(); document.body.removeChild(el);
+        setTimeout(function(){URL.revokeObjectURL(url);},5000);
+        a.textContent='تنزيل Excel (.xlsx)';
+      }).catch(function(){ a.textContent='تنزيل Excel (.xlsx)'; alert('ما قدرناش نجهّز الملف. جرّب تاني.'); });
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<script>window.FXB="20261219-2003";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612192003" defer></script></body></html>

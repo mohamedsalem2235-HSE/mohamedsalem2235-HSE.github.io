@@ -1,0 +1,93 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>معاينة الافتتاحية | أدوات السلامة</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b2036;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+#frame{position:fixed;inset:0;border:0;width:100%;height:100%;background:#fff}
+#intro{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:linear-gradient(115deg,#fdf6e3 0%,#f9e3b0 55%,#dcf0d6 100%)}
+#intro.gone{display:none}
+#wrap{position:relative;width:min(78vw,420px);height:min(70vh,470px);display:flex;align-items:flex-end;justify-content:center}
+.arch{position:absolute;inset:0;border:10px solid #e6a52b;border-bottom:0;border-radius:50% 50% 0 0/38% 38% 0 0;
+  box-shadow:0 0 0 4px #0f2a47 inset,0 18px 50px rgba(15,42,71,.25);transform-origin:50% 100%}
+#wrap.in{animation:archIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes archIn{from{transform:scale(.72);opacity:0}to{transform:scale(1);opacity:1}}
+.doors{position:absolute;inset:10px 10px 0 10px;border-radius:50% 50% 0 0/38% 38% 0 0;overflow:hidden;display:flex}
+.door{flex:1;background:linear-gradient(100deg,#b3141c 0%,#9d1119 45%,#7d0e14 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),inset 0 0 34px rgba(0,0,0,.35);
+  background-image:linear-gradient(100deg,#b3141c 0%,#9d1119 45%,#7d0e14 100%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 14px)}
+.door.r{border-left:2px solid rgba(230,165,43,.55)}
+.door.l{border-right:2px solid rgba(230,165,43,.55)}
+.door::after{content:"";position:absolute;top:52%;width:7px;height:7px;border-radius:50%;background:#e6a52b;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.door.r::after{left:10px}.door.l::after{right:10px}
+.door.r{animation:doorR .72s .24s cubic-bezier(.22,.9,.24,1) both}
+.door.l{animation:doorL .72s .24s cubic-bezier(.22,.9,.24,1) both}
+@keyframes doorR{from{transform:translateX(0)}to{transform:translateX(102%)}}
+@keyframes doorL{from{transform:translateX(0)}to{transform:translateX(-102%)}}
+.inner{position:absolute;inset:10px 10px 0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:18px}
+.inner .t{font-size:clamp(17px,4.6vw,24px);font-weight:900;color:#0f2a47;opacity:0;animation:pop .42s .5s ease-out both}
+.inner .s{font-size:clamp(11px,3.2vw,13px);color:#5b6b73;font-weight:700;opacity:0;animation:pop .42s .64s ease-out both}
+.inner .n{font-size:clamp(13px,3.6vw,16px);color:#8f1016;font-weight:900;opacity:0;animation:pop .42s .78s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+#intro.out{animation:fadeOut .4s .1s ease-in both}
+@keyframes fadeOut{to{opacity:0;transform:scale(1.03)}}
+#bar{transition:opacity .35s ease;position:fixed;bottom:86px;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:8px;
+  background:rgba(15,42,71,.92);padding:6px 8px 6px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.28);max-width:94vw}
+#bar.dim{opacity:.35}
+#bar.dim:hover{opacity:1}
+#bar .hint{color:#fff;font-size:11px;font-weight:700;opacity:.9}
+#replay{z-index:11;background:#0f2a47;color:#fff;border:0;border-radius:10px;
+  padding:6px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;border-radius:999px}
+#hint{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);z-index:10;background:rgba(15,42,71,.85);color:#fff;
+  font-size:11.5px;padding:6px 12px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){#wrap,.arch,.door,.inner .t,.inner .s,.inner .n,#intro.out{animation:none!important;opacity:1!important;transform:none!important}}
+</style></head><body>
+<iframe id="frame" src="index.html" title="الصفحة الرئيسية"></iframe>
+<div id="intro">
+  <div class="archwrap" id="wrap">
+    <div class="arch" id="arch"></div>
+    <div class="doors"><div class="door r" id="dr"></div><div class="door l" id="dl"></div></div>
+    <div class="inner"><div class="t">أدوات السلامة والصحة المهنية</div><div class="s">إعداد</div><div class="n">Mohamed Nagib · HSE Manager</div></div>
+  </div>
+</div>
+<div id="bar"><span class="hint">دوس في أي مكان عشان تتخطى</span><button id="replay" type="button">إعادة المعاينة</button></div>
+<script>
+(function(){
+  var KEY='hse.intro.v1', intro=document.getElementById('intro');
+  var reduce=false; try{ reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  var t=[];
+  function done(){ intro.classList.add('gone'); }
+  function play(force,hold){
+    if(reduce&&!force){ done(); return; }
+    t.forEach(clearTimeout); t=[];
+    intro.classList.remove('gone','out');
+    var a=document.getElementById('wrap'); a.classList.remove('in');
+    var dr=document.getElementById('dr'), dl=document.getElementById('dl');
+    dr.style.animation='none'; dl.style.animation='none';
+    void a.offsetWidth; void dr.offsetWidth;
+    a.classList.add('in'); dr.style.animation=''; dl.style.animation='';
+    if(!hold){
+      t.push(setTimeout(function(){ intro.classList.add('out'); }, 1050));
+      t.push(setTimeout(done, 1450));
+    }
+  }
+  setTimeout(function(){ document.getElementById('bar').classList.add('dim'); }, 2600);
+  function skip(){ if(!intro.classList.contains('gone')){ t.forEach(clearTimeout); done(); } }
+  document.getElementById('replay').addEventListener('click', function(e){ e.stopPropagation(); play(true); });
+  intro.addEventListener('click', skip);
+  addEventListener('keydown', skip);
+  var f=null; try{ f=new URLSearchParams(location.search).get('f'); }catch(e){}
+  if(f!==null){
+    play(true,true);
+    var ms=parseInt(f,10)||0;
+    setTimeout(function(){
+      try{ document.getAnimations().forEach(function(a){ a.currentTime=ms; a.pause(); }); }catch(e){}
+    },60);
+  } else {
+    var seen=false; try{ seen=sessionStorage.getItem(KEY)==='1'; sessionStorage.setItem(KEY,'1'); }catch(e){}
+    if(seen) done(); else play(false);
+  }
+})();
+</script><script>window.FXB="20261219-2003";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612192003" defer></script></body></html>

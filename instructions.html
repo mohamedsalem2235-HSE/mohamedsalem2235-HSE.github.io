@@ -1,0 +1,83 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تعليمات النماذج الإحصائية | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612192003"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b3141c"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})</script>
+<style>
+#ins .sec{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;background:#fff;break-inside:avoid;page-break-inside:avoid}
+#ins .sec h2{margin:0 0 8px;font-size:19px;color:#8f1016;display:flex;gap:10px;align-items:baseline}
+#ins .sec h2 .num{background:#b3141c;color:#fff;border-radius:9px;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+#ins .sec p{margin:0;color:#22303a;line-height:1.9}
+#ins .sec .hint{color:#5b6b73;font-size:15px;margin:0 0 8px}
+#ins ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:6px 18px}
+#ins ol li{display:flex;gap:8px;line-height:1.85;font-size:16px;color:#0b1622}
+#ins ol li i{color:#8f1016;font-style:normal;min-width:26px;text-align:left;font-weight:700}
+#ins h3{margin:12px 0 6px;font-size:16.5px;color:#0f2a47}
+#ins h3:first-of-type{margin-top:4px}
+#ins .insbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+#ins .insbar button,#ins .insbar a{border:1px solid #d5dee3;background:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;font-family:inherit;font-size:15px;color:#0b1622;text-decoration:none}
+#ins .insbar .go{background:#b3141c;border-color:#b3141c;color:#fff}
+#ins .printh{display:none}
+@page{size:A4;margin:11mm}
+@media print{
+  body:before{display:none}
+  main{padding:0;max-width:none}
+  #ins{padding:0}
+  #ins .printh{display:block;text-align:center;margin:0 0 8px}
+  #ins .printh b{display:block;font-size:17px}
+  #ins .printh span{display:block;font-size:13px;color:#333;margin-top:2px}
+  #ins .sec{border:0;border-bottom:1px solid #cfd8dd;border-radius:0;padding:5px 0;margin:0}
+  #ins .sec h2{font-size:14.5px;margin:0 0 3px;color:#000}
+  #ins .sec h2 .num{background:#000;min-width:22px;height:22px;font-size:12px;border-radius:6px}
+  #ins .sec p,#ins .sec .hint{font-size:12px;line-height:1.6;margin:0 0 3px}
+  #ins ol{grid-template-columns:repeat(2,1fr);gap:0 14px}
+  #ins ol li{font-size:11.5px;line-height:1.55}
+  #ins h3{font-size:12.5px;margin:5px 0 2px}
+  #ins .printfoot{display:block!important;margin-top:8px;font-size:10.5px;color:#333;text-align:center}
+}
+#ins .printfoot{display:none}
+#ins ol.long{grid-template-columns:1fr}
+#ins .fn{margin:10px 0 0;padding:10px 14px;border-right:3px solid #b3141c;background:#fdf8f8;border-radius:10px;font-size:15px;color:#22303a;line-height:1.9}
+#ins .fn b{color:#8f1016;display:block;margin:0 0 4px}
+#ins .fn div{margin:2px 0}
+@media print{#ins ol.long{grid-template-columns:1fr}#ins .fn{font-size:11.5px;line-height:1.6;padding:5px 9px;background:none;border-right:2px solid #000}#ins .fn b{margin:0 0 2px}}
+</style></head><body>
+<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html">تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html" class=on>نماذج الاحصائيات</a><a href="training.html">ملف التدريب</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="records.html">سجلات الفحص</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav></div>
+<main>
+<div class="hdrf"><div class="eyebrow">قرار 248 لسنة 2026</div><h1>تعليمات النماذج الإحصائية. <em>التعريفات الرسمية قبل التعبئة.</em></h1><p class="lead">ملاحق التعليمات المرفقة بالنماذج ٣ إلى ٨: النشاط الاقتصادي، مكان وقوع الحادث، نوع الحادث، كيفية الإصابة، وسيلة الإصابة، العضو المصاب، وطبيعة الإصابة.</p><div class="box" style="background:var(--teal2)">📘 الصفحة دي مرجع سريع للقوايم والتعريفات الرسمية. النماذج نفسها في صفحة «نماذج الاحصائيات»، والطباعة من هنا تطلع على ورقة A4.</div></div>
+<div id="ins">
+<div class="printh"><b>الملاحق — التعليمات والنماذج</b><span>تعليمات</span></div>
+<div class="insbar noprint"><button class="go" onclick="window.print()">طباعة التعليمات (A4)</button><a href="forms.html">رجوع للنماذج</a><button id="resetskip" type="button">إظهار تنبيه التعليمات من جديد</button></div>
+
+<div class="sec"><h2><span class="num">١</span> النشاط الاقتصادي</h2><p>يستعان في ذلك بدليل التصنيف للنشاط الاقتصادي بالجهاز المركزي للتعبئة والإحصاء.</p></div>
+
+<div class="sec"><h2><span class="num">٢</span> مكان وقوع الحادث</h2><p>يقصد به العنبر أو القسم أو الجهة التي وقع بها الحادث.</p></div>
+
+<div class="sec"><h2><span class="num">٣</span> نوع الحادث</h2><p class="hint">تذكر إحدى الحالات الآتية:</p>
+<ol><li><i>١.</i>حريق</li><li><i>٢.</i>صعق</li><li><i>٣.</i>انهيار</li><li><i>٤.</i>انفجار</li><li><i>٥.</i>تسريب مواد خطرة</li><li><i>٦.</i>نقل العاملين أو المترددين</li><li><i>٧.</i>أخرى</li></ol></div>
+
+<div class="sec"><h2><span class="num">٤</span> كيفية الإصابة</h2><p class="hint">تذكر إحدى الحالات الآتية:</p>
+<ol><li><i>١.</i>سقوط أشخاص</li><li><i>٢.</i>سقوط أشياء</li><li><i>٣.</i>الخطأ أو التصادم بأشياء</li><li><i>٤.</i>انحصار بين أشياء</li><li><i>٥.</i>الإجهاد الزائد والحركة الخاطئة</li><li><i>٦.</i>التعرض أو ملامسة حرارة غير مناسبة</li><li><i>٧.</i>التعرض أو ملامسة التيار الكهربائي</li><li><i>٨.</i>التعرض أو ملامسة المواد الضارة</li><li><i>٩.</i>الانفجار</li><li><i>١٠.</i>كيفية أخرى</li></ol></div>
+
+<div class="sec"><h2><span class="num">٥</span> وسيلة الإصابة</h2><p class="hint">تذكر إحدى الحالات الآتية:</p>
+<ol><li><i>١.</i>آلات الحركة الميكانيكية</li><li><i>٢.</i>النقل ورفع الأشياء</li><li><i>٣.</i>الأجهزة والآلات الخطرة</li><li><i>٤.</i>المواد الخطرة والإشعاعات</li><li><i>٥.</i>بيئة العمل</li><li><i>٦.</i>ميكروبات ضارة</li><li><i>٧.</i>حوادث أخرى</li></ol></div>
+
+<div class="sec"><h2><span class="num">٦</span> العضو المصاب — الجزء الرئيسي من الجسم</h2>
+<h3>أولًا: الرأس</h3>
+<ol><li><i>١.</i>الجمجمة</li><li><i>٢.</i>العينين</li><li><i>٣.</i>الأذنين</li><li><i>٤.</i>فم</li><li><i>٥.</i>شفتان</li><li><i>٦.</i>لسان</li><li><i>٧.</i>أسنان</li><li><i>٨.</i>أنف</li><li><i>٩.</i>الوجه (مواقع متعددة)</li></ol>
+<h3>ثانيًا: الجذع</h3>
+<ol><li><i>١.</i>الظهر والعمود الفقرى</li><li><i>٢.</i>الصدر وأعضاؤه الداخلية</li><li><i>٣.</i>البطن وأعضاؤها الداخلية</li><li><i>٤.</i>الجوف</li><li><i>٥.</i>أعضاء متعددة</li></ol>
+<h3>ثالثًا: الأطراف العليا</h3>
+<ol><li><i>١.</i>الكتفين</li><li><i>٢.</i>الذراعين</li><li><i>٣.</i>المرفق</li><li><i>٤.</i>الساعدين</li><li><i>٥.</i>المعصم</li><li><i>٦.</i>اليد (عدا الأصابع)</li><li><i>٧.</i>الأصابع</li><li><i>٨.</i>مواضع مختلفة</li></ol>
+<h3>رابعًا: الأطراف السفلى</h3>
+<ol><li><i>١.</i>مفصل الورك</li><li><i>٢.</i>الفخذ</li><li><i>٣.</i>الركبة</li><li><i>٤.</i>الساق</li><li><i>٥.</i>الكعب / الكاحل</li><li><i>٦.</i>القدم (عدا الأصابع)</li><li><i>٧.</i>الأصابع</li><li><i>٨.</i>مواضع متعددة</li></ol>
+<h3>خامسًا: أماكن أخرى</h3>
+<p>أجهزة أو أعضاء متعددة (داخلية / خارجية).</p></div>
+
+<div class="sec"><h2><span class="num">٧</span> طبيعة الإصابة</h2>
+<ol><li><i>١.</i>كسور</li><li><i>٢.</i>خلوع</li><li><i>٣.</i>التواءات / توترات</li><li><i>٤.</i>تمزق بالأربطة أو الأعصاب</li><li><i>٥.</i>بتر / استئصال</li><li><i>٦.</i>صدمات وأضرار داخلية</li><li><i>٧.</i>جروح سطحية</li><li><i>٨.</i>رضوض أو سحجات</li><li><i>٩.</i>حروق / صعق</li><li><i>١٠.</i>جروح أخرى متعددة</li><li><i>١١.</i>تسمم حاد</li><li><i>١٢.</i>اختناق</li><li><i>١٣.</i>إشعاع</li><li><i>١٤.</i>دخول أجسام غريبة</li><li><i>١٥.</i>أخرى غير محددة / مواضع مختلفة</li></ol></div>
+
+<div class="sec"><h2><span class="num">٨</span> كيفية عمل الإحصائية السنوية</h2><p class="hint">الخطوات بالترتيب كما وردت في الدليل:</p><ol class="long"><li><i>١.</i>صافي أيام العمل = أيام الفترة − الجمع − العطلات</li><li><i>٢.</i>أيام العمل لكل العاملين = صافي أيام العمل × عدد العاملين</li><li><i>٣.</i>أيام العمل الفعلية = أيام العمل لكل العاملين − إجمالي الإجازات</li><li><i>٤.</i>متوسط أيام العمل للعامل الواحد = أيام العمل الفعلية ÷ عدد العاملين</li><li><i>٥.</i>متوسط ساعات العمل للعامل الواحد = متوسط أيامه × ساعات اليوم</li><li><i>٦.</i>إجمالي ساعات العمل الفعلية = أيام العمل الفعلية × ساعات اليوم</li><li><i>٧.</i>معدل التكرار = (عدد الإصابات × 200000) ÷ إجمالي ساعات العمل الفعلية</li><li><i>٨.</i>معدل الشدة = (أيام الانقطاع × 200000) ÷ إجمالي ساعات العمل الفعلية</li></ol><div class="fn"><b>كيفية حساب معامل 200000 (ملاحظة توضيحية)</b><div>40 ساعة في الأسبوع × 50 أسبوع عمل في السنة = 2000 ساعة عمل في العام</div><div>متوسط عدد العاملين بالمصانع في أمريكا هو 100 عامل عدد</div><div>ساعات العمل الفعلية 100 × 2000 = 200000</div><div>معدل التكرار الحوادث (عدد الحوادث التي يترتب عليها وقت ضائع × 200000) ÷ مجموع ساعات العمل الفعلية = (حادث / مليون ساعة)</div></div></div>
+
+<div class="printfoot">المرجع: ملاحق التعليمات والنماذج — قرار 248 لسنة 2026 · أداة استرشادية، والنص الرسمي المنشور هو المرجع.</div>
+<div class="note hdrf" style="margin-top:14px">المرجع الرسمي هو النص المنشور في الوقائع المصرية. الصفحة دي تسهيل للقراءة والطباعة فقط.</div>
+</div>
+</main><footer>إعداد: HSE Manager / Mohamed Nagib · أداة استرشادية، المرجع الرسمي هو النص المنشور في الوقائع المصرية · بياناتك تبقى على جهازك فقط</footer>
+<script>document.getElementById('resetskip').onclick=function(){try{localStorage.removeItem('sinco_ins_skip');}catch(e){}this.textContent='تم، التنبيه هيرجع يظهر';};</script>
+<script>window.FXB="20261219-2003";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612192003" defer></script><script src="shelf-theme.js?v=202612192003" defer></script></body></html>

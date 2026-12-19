@@ -1,0 +1,90 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2a47">
+<title>نماذج السلامة والتدريب</title>
+<style>
+:root{--navy:#0f2a47;--navy2:#16395c;--red:#b3141c;--amber:#f5a623}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#f3f7f9;font-family:"Segoe UI",Tahoma,Arial,sans-serif;display:flex;flex-direction:column;height:100%}
+header{flex:0 0 auto;background:var(--navy);color:#fff;padding:8px 10px 10px}
+.ttlrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px}
+.ttl{font-size:15px;font-weight:700;opacity:.95}
+.cp{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.10);color:#fff;font:inherit;font-size:13.5px;font-weight:700;border-radius:9px;padding:7px 11px;cursor:pointer;white-space:nowrap}
+.cp:active{background:rgba(255,255,255,.22)}
+.cp.done{background:#1f7a3d;border-color:#1f7a3d}
+.tabs{display:flex;gap:10px;background:var(--amber);border-top:3px solid #d98b00;border-bottom:3px solid #d98b00;padding:10px 8px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.tab{flex:1;border:2px solid rgba(15,42,71,.35);border-radius:11px;background:rgba(255,255,255,.32);color:#0f2a47;font:inherit;font-size:17px;font-weight:800;padding:12px 8px;cursor:pointer;letter-spacing:.2px}
+.tab:hover{background:rgba(255,255,255,.5)}
+.tab.on{background:#15803d;border-color:#0d5c2b;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.3);outline:3px solid rgba(21,128,61,.35)}
+.tab.on:hover{background:#15803d}
+main{flex:1 1 auto;min-height:0}
+iframe{width:100%;height:100%;border:0;display:block;background:#f3f7f9}
+iframe[hidden]{display:none}
+
+/* ===== patch 2026-12-17: compact four tabs on phones ===== */
+@media (max-width:639px){
+  header{padding:6px 8px 8px}
+  .ttlrow{margin:0 2px 6px}
+  .ttl{font-size:14px}
+  .tabs{gap:6px;padding:6px;border-top-width:2px;border-bottom-width:2px}
+  .tab{min-width:0;flex:1 1 0;font-size:12px;line-height:1.3;padding:9px 2px;border-radius:9px;border-width:1.5px;
+       white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+}
+.tab .sh{display:none}
+@media (max-width:639px){ .tab .lg{display:none} .tab .sh{display:inline} }
+</style></head><body>
+<header>
+  <div class="ttlrow"><div class="ttl">نماذج السلامة والتدريب</div><button class="cp" id="cp" type="button">🔗 نسخ رابط الصفحة</button></div>
+  <div class="tabs" role="tablist">
+    <button class="tab on" id="tObs" type="button" role="tab"><span class="lg">تسجيل ملاحظة</span><span class="sh">ملاحظة</span></button>
+    <button class="tab" id="tTbt" type="button" role="tab"><span class="lg">تسجيل التدريب</span><span class="sh">تدريب</span></button><button class="tab" id="tFx" type="button" role="tab"><span class="lg">تسجيل الفحص الشهري للطفايات</span><span class="sh">فحص الطفايات</span></button><button class="tab" id="tPerm" type="button" role="tab"><span class="lg">تسجيل تصاريح العمل</span><span class="sh">تصاريح</span></button>
+  </div>
+</header>
+<main>
+  <iframe id="fObs" src="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/obs-form-embed.html" allow="camera; microphone; fullscreen"></iframe>
+  <iframe id="fTbt" src="https://hse-tbt-form.mohamed-salem2235.workers.dev/" allow="camera; microphone; fullscreen" hidden></iframe>
+<iframe id="fFx" src="https://old-bread-f5ce.mohamed-salem2235.workers.dev/fxscan.html" allow="camera; microphone; fullscreen" hidden></iframe>
+<iframe id="fPerm" src="https://hse-permits.mohamed-salem2235.workers.dev/" allow="camera; microphone; fullscreen" hidden></iframe></main>
+<script>
+var CURT=null,PREVT=null;
+var OBS=document.getElementById('tObs'),TBT=document.getElementById('tTbt'),FX=document.getElementById('tFx'),fO=document.getElementById('fObs'),fT=document.getElementById('fTbt'),fX=document.getElementById('fFx');
+function pick(w){if(CURT&&CURT!==w){PREVT=CURT;}CURT=w;fO.hidden=(w!=='obs');fT.hidden=(w!=='tbt');if(fX){fX.hidden=(w!=='fx');}OBS.className='tab'+(w==='obs'?' on':'');TBT.className='tab'+(w==='tbt'?' on':'');if(FX){FX.className='tab'+(w==='fx'?' on':'');}OBS.setAttribute('aria-selected',w==='obs'?'true':'false');TBT.setAttribute('aria-selected',w==='tbt'?'true':'false');if(FX){FX.setAttribute('aria-selected',w==='fx'?'true':'false');}try{localStorage.setItem('hub_tab',w);}catch(e){}}
+OBS.onclick=function(){pick('obs');};TBT.onclick=function(){pick('tbt');};if(FX){FX.onclick=function(){pick('fx');};}
+try{var _t=location.hash==='#fx'?'fx':location.hash==='#tbt'?'tbt':localStorage.getItem('hub_tab');if(_t){pick(_t);}}catch(e){}
+if(!CURT){CURT=(document.getElementById('tFx')&&document.getElementById('tFx').className.indexOf('on')>-1)?'fx':(document.getElementById('tTbt').className.indexOf('on')>-1)?'tbt':'obs';}
+var CP=document.getElementById('cp');
+function cpDone(t){CP.textContent=t;CP.className='cp done';setTimeout(function(){CP.textContent='🔗 نسخ رابط الصفحة';CP.className='cp';},2200);}
+CP.onclick=function(){
+  var u=location.origin+'/';
+  function fallback(){
+    try{
+      var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';
+      document.body.appendChild(t);t.focus();t.select();
+      var ok=document.execCommand('copy');t.remove();
+      cpDone(ok?'تم نسخ الرابط ✅':'انسخ من هنا: '+u);
+    }catch(e){cpDone('انسخ من هنا: '+u);}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(u).then(function(){cpDone('تم نسخ الرابط ✅');},fallback);
+  } else fallback();
+};
+window.addEventListener('message',function(e){var d=e.data||{};if(d.fxAppBack){if(PREVT&&PREVT!==CURT){pick(PREVT);}else{location.href='https://old-bread-f5ce.mohamed-salem2235.workers.dev/index.html';}}});
+</script>
+<script>
+(function(){
+  var PERM=document.getElementById('tPerm'), fP=document.getElementById('fPerm');
+  if(!PERM||!fP) return;
+  var TABS={obs:document.getElementById('tObs'),tbt:document.getElementById('tTbt'),fx:document.getElementById('tFx'),perm:PERM};
+  var FR={obs:document.getElementById('fObs'),tbt:document.getElementById('fTbt'),fx:document.getElementById('fFx'),perm:fP};
+  function show(w){
+    for(var k in FR){ if(FR[k]) FR[k].hidden=(k!==w); }
+    for(var k2 in TABS){ if(TABS[k2]){ TABS[k2].className='tab'+(k2===w?' on':''); TABS[k2].setAttribute('aria-selected',k2===w?'true':'false'); } }
+    try{ localStorage.setItem('hub_tab',w); }catch(e){}
+  }
+  PERM.onclick=function(){ show('perm'); };
+  ['obs','tbt','fx'].forEach(function(k){ var b=TABS[k]; if(b){ var old=b.onclick; b.onclick=function(e){ if(old) old(e); show(k); }; } });
+  try{ if(localStorage.getItem('hub_tab')==='perm'){ show('perm'); } }catch(e){}
+})();
+</script>
+<script>window.FXB="20261219-2003";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612192003" defer></script></body></html>

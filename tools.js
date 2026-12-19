@@ -1,0 +1,2 @@
+var f="",q=document.getElementById('q');function ap(){document.querySelectorAll('#g .card').forEach(function(c){c.style.display=(!f||c.dataset.c==f)&&c.dataset.t.indexOf(q.value.trim())>-1?'':'none'})}q.oninput=ap;document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');f=b.dataset.f;ap()}})
+/* v45 */

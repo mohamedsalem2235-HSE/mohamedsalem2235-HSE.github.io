@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" role="img" aria-label="شكل ربطة العنق: تهديدات وحواجز وقائية ثم الحدث ثم عواقب وحواجز تخفيفية" font-family="'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8ba0b3"/>
+    </marker>
+  </defs>
+  <rect width="980" height="470" fill="#ffffff"/>
+
+  <!-- column captions -->
+  <text x="930" y="26" text-anchor="end" font-size="15" font-weight="700" fill="#0f2a47">التهديدات</text>
+  <text x="930" y="46" text-anchor="end" font-size="12" fill="#3d4f5e">+ الحواجز الوقائية</text>
+  <text x="490" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#b3141c">الحدث الأعلى</text>
+  <text x="490" y="46" text-anchor="middle" font-size="12" fill="#3d4f5e">Top Event</text>
+  <text x="60" y="26" text-anchor="start" font-size="15" font-weight="700" fill="#0f2a47">العواقب</text>
+  <text x="60" y="46" text-anchor="start" font-size="12" fill="#3d4f5e">+ الحواجز التخفيفية</text>
+
+  <!-- threats (right) with their preventive barriers -->
+  <g font-size="13">
+    <!-- threat 1 -->
+    <rect x="700" y="80" width="230" height="52" rx="10" fill="#eef4fa" stroke="#c9d9e8"/>
+    <text x="815" y="102" text-anchor="middle" fill="#0f2a47">خطأ في التركيبات</text>
+    <text x="815" y="120" text-anchor="middle" font-size="11" fill="#5b7285">تركيب غير مطابق</text>
+    <rect x="700" y="140" width="230" height="42" rx="9" fill="#ffffff" stroke="#b3141c" stroke-dasharray="4 3"/>
+    <text x="815" y="158" text-anchor="middle" font-size="12" fill="#b3141c">حاجز: تصميم وتركيب معتمد</text>
+    <text x="815" y="173" text-anchor="middle" font-size="11" fill="#5b7285">+ اختبار قبول موثق</text>
+
+    <!-- threat 2 -->
+    <rect x="700" y="200" width="230" height="52" rx="10" fill="#eef4fa" stroke="#c9d9e8"/>
+    <text x="815" y="222" text-anchor="middle" fill="#0f2a47">خطأ في التشغيل</text>
+    <text x="815" y="240" text-anchor="middle" font-size="11" fill="#5b7285">عدم اتباع التعليمات</text>
+    <rect x="700" y="260" width="230" height="42" rx="9" fill="#ffffff" stroke="#b3141c" stroke-dasharray="4 3"/>
+    <text x="815" y="278" text-anchor="middle" font-size="12" fill="#b3141c">حاجز: تعليمات تشغيل آمنة</text>
+    <text x="815" y="293" text-anchor="middle" font-size="11" fill="#5b7285">+ تدريب ورفع كفاءة المشغلين</text>
+
+    <!-- threat 3 -->
+    <rect x="700" y="320" width="230" height="52" rx="10" fill="#eef4fa" stroke="#c9d9e8"/>
+    <text x="815" y="342" text-anchor="middle" fill="#0f2a47">تحميل زائد على المحطة</text>
+    <text x="815" y="360" text-anchor="middle" font-size="11" fill="#5b7285">تجاوز سعة التصميم</text>
+    <rect x="700" y="380" width="230" height="42" rx="9" fill="#ffffff" stroke="#b3141c" stroke-dasharray="4 3"/>
+    <text x="815" y="398" text-anchor="middle" font-size="12" fill="#b3141c">حاجز: فحص دوري للتصميم</text>
+    <text x="815" y="413" text-anchor="middle" font-size="11" fill="#5b7285">+ حدود تشغيل معلنة</text>
+  </g>
+
+  <!-- arrows threats -> event -->
+  <g stroke="#8ba0b3" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <path d="M700 106 C620 106 600 200 566 218"/>
+    <path d="M700 226 C640 226 610 232 566 232"/>
+    <path d="M700 346 C620 346 600 260 566 246"/>
+  </g>
+
+  <!-- top event -->
+  <rect x="330" y="170" width="236" height="120" rx="16" fill="#fdecec" stroke="#b3141c" stroke-width="2"/>
+  <text x="448" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#b3141c">فشل نظام المكافحة بالغاز</text>
+  <text x="448" y="228" text-anchor="middle" font-size="14" fill="#0f2a47">عند نشوب حريق في الغرفة</text>
+  <text x="448" y="252" text-anchor="middle" font-size="11.5" fill="#5b7285">حدث له بداية ونتيجة — مش اسم نظام</text>
+  <text x="448" y="272" text-anchor="middle" font-size="11.5" fill="#5b7285">(صياغة معدّلة عن الملف الأصلي)</text>
+
+  <!-- arrows event -> consequences -->
+  <g stroke="#8ba0b3" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <path d="M330 200 C270 200 250 120 214 120"/>
+    <path d="M330 232 C270 232 250 232 214 232"/>
+    <path d="M330 264 C270 264 250 344 214 344"/>
+  </g>
+
+  <!-- consequences (left) with mitigative barriers -->
+  <g font-size="13">
+    <rect x="50" y="94" width="160" height="52" rx="10" fill="#eef4fa" stroke="#c9d9e8"/>
+    <text x="130" y="116" text-anchor="middle" fill="#0f2a47">تلف المعدات</text>
+    <text x="130" y="134" text-anchor="middle" font-size="11" fill="#5b7285">وإصابة العاملين</text>
+    <rect x="50" y="154" width="160" height="42" rx="9" fill="#ffffff" stroke="#b3141c" stroke-dasharray="4 3"/>
+    <text x="130" y="172" text-anchor="middle" font-size="12" fill="#b3141c">الإنذار والكشف</text>
+    <text x="130" y="187" text-anchor="middle" font-size="11" fill="#5b7285">+ الإخلاء وفرقة الطوارئ</text>
+
+    <rect x="50" y="206" width="160" height="52" rx="10" fill="#eef4fa" stroke="#c9d9e8"/>
+    <text x="130" y="228" text-anchor="middle" fill="#0f2a47">توقف الإنتاج</text>
+    <text x="130" y="246" text-anchor="middle" font-size="11" fill="#5b7285">خسارة تشغيلية</text>
+    <rect x="50" y="266" width="160" height="42" rx="9" fill="#ffffff" stroke="#b3141c" stroke-dasharray="4 3"/>
+    <text x="130" y="284" text-anchor="middle" font-size="12" fill="#b3141c">خطة بديلة للمكافحة</text>
+    <text x="130" y="299" text-anchor="middle" font-size="11" fill="#5b7285">+ الإطفاء البديل</text>
+
+    <rect x="50" y="318" width="160" height="52" rx="10" fill="#eef4fa" stroke="#c9d9e8"/>
+    <text x="130" y="340" text-anchor="middle" fill="#0f2a47">غرامات ومطالبات</text>
+    <text x="130" y="358" text-anchor="middle" font-size="11" fill="#5b7285">مخالفات تنظيمية</text>
+    <rect x="50" y="378" width="160" height="42" rx="9" fill="#ffffff" stroke="#b3141c" stroke-dasharray="4 3"/>
+    <text x="130" y="396" text-anchor="middle" font-size="12" fill="#b3141c">سجلات ومراجعة دورية</text>
+    <text x="130" y="411" text-anchor="middle" font-size="11" fill="#5b7285">+ تدقيق الامتثال</text>
+  </g>
+
+  <!-- escalation factors -->
+  <g font-size="11" fill="#8a5a00">
+    <rect x="700" y="432" width="230" height="26" rx="7" fill="#fff7e0" stroke="#f0d79a"/>
+    <text x="815" y="449" text-anchor="middle">عوامل تدهور: تدريب ناقص · صيانة مؤجلة</text>
+    <rect x="50" y="432" width="160" height="26" rx="7" fill="#fff7e0" stroke="#f0d79a"/>
+    <text x="130" y="449" text-anchor="middle">عوامل تدهور: جاهزية الفرقة</text>
+  </g>
+
+  <text x="490" y="452" text-anchor="middle" font-size="11.5" fill="#5b7285">الاتجاه من اليمين لليسار: تهديد ← حاجز وقائي ← الحدث ← عاقبة ← حاجز تخفيفي</text>
+</svg>
