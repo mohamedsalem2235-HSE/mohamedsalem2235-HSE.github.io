@@ -1,0 +1,31 @@
+تشغيل تحديث النسخة الاحتياطية (Standby sync)
+=============================================
+
+ده الريبو اللي بيخدم https://mohamedsalem2235-hse.github.io/
+
+المطلوب كل يوم مرة:
+1. توكن GitHub من الـvault (اسمه "GitHub token").
+2. نسخة من الريبو.
+3. تشغيل tools/sync.py وبعدها commit و push.
+
+الأوامر (المتغير T هو التوكن، من غير ما يتطبع):
+
+    T=$(cat /path/to/token-file)
+    rm -rf /tmp/sb && git clone -q "https://x-access-token:$T@github.com/mohamedsalem2235-HSE/mohamedsalem2235-HSE.github.io.git" /tmp/sb
+    cd /tmp/sb
+    python3 tools/sync.py
+    git config user.email "standby-sync@users.noreply.github.com"
+    git config user.name "standby-sync"
+    git add -A
+    git commit -m "standby sync $(date -u +%Y-%m-%dT%H:%MZ)" || true
+    git push origin main
+
+إيه اللي بيعمله sync.py:
+- بيقرا tools/manifest.json (قائمة ملفات الموقع) وبيكمّل أي صفحة جديدة ظاهرة في اللينكات.
+- بيحمّل كل ملف من الموقع الحي على Cloudflare.
+- لو أي ملف ما نزلش صح، بيوقف من غير ما يلمس الريبو (ok:false).
+- بيعيد تركيب الحارس standby-guard.js في كل صفحة، وبيستبدل beacon.js بنسخة ساكتة،
+  وبيحوّل روابط Apps Script لصفحة القراءة فقط.
+- مش بينزّل أي كود سيرفر: ملفات الموقع الثابتة بس.
+
+بعد الدفع، GitHub Pages بينشر لوحده في خلال دقيقة تقريبًا.
