@@ -268,6 +268,18 @@
     + '#fxDw .fxdw-it.on::after{content:"أنت هنا";flex:0 0 auto;font-size:10.5px;font-weight:800;color:#1a8f4c;'
     + 'background:#e8f5ec;border:1px solid #bfe3cb;border-radius:999px;padding:2px 7px}'
     + '@media print{#fxDw{display:none!important}}'
+    /* ---------- سهم على حرف الدرج: يفتح ويقفل القائمة بالماوس ---------- */
+    + '#fxDwTab{position:fixed;top:50%;right:0;z-index:100501;transform:translateY(-50%);display:none;align-items:center;'
+    + 'justify-content:center;width:32px;height:62px;padding:0;border:0;border-radius:15px 0 0 15px;background:#0f2a47;color:#fff;'
+    + 'box-shadow:-4px 0 14px rgba(8,20,34,.35);cursor:pointer;transition:right .22s ease,background .15s}'
+    + '#fxDwTab:hover{background:#173c63}'
+    + '#fxDwTab:active{opacity:.85}'
+    + '#fxDwTab:focus-visible{outline:2px solid #e6a52b;outline-offset:2px}'
+    + '#fxDwTab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s ease}'
+    + 'html.fxdw-on #fxDwTab svg{transform:rotate(180deg)}'
+    + '@media (min-width:768px){#fxDwTab{display:flex}}'
+    + '@media (min-width:900px){#fxDw .fxdw-panel{top:16px;bottom:16px;right:16px;width:300px;max-width:300px;border-radius:16px;'
+    + 'box-shadow:-14px 0 36px rgba(8,20,34,.32)}#fxDw .fxdw-scrim{background:rgba(8,20,34,.42)}}'
     + BDCSS;
 
   function get() {
@@ -618,6 +630,7 @@
     if (!d || dwOpen()) return;
     document.documentElement.classList.add('fxdw-on');
     d.classList.add('fxopen');
+    dwTabSync();
     d.setAttribute('aria-hidden', 'false');
     var m = document.getElementById('fxMenu');
     if (m) m.setAttribute('aria-expanded', 'true');
@@ -632,6 +645,7 @@
     if (!d || !dwOpen()) return;
     document.documentElement.classList.remove('fxdw-on');
     d.classList.remove('fxopen');
+    dwTabSync();
     d.setAttribute('aria-hidden', 'true');
     var m = document.getElementById('fxMenu');
     if (m) m.setAttribute('aria-expanded', 'false');
@@ -701,6 +715,38 @@
       if (dir === -1 && dx < -45) dwShow();
       else if (dir === 1 && dx > 45) dwHide();
     }, { passive: true });
+  }
+
+  /* سهم على حرف الدرج: يفتح ويقفل القائمة بالماوس */
+  function dwTab() {
+    var t = document.getElementById('fxDwTab');
+    if (!t) {
+      t = document.createElement('button');
+      t.id = 'fxDwTab';
+      t.type = 'button';
+      t.setAttribute('aria-expanded', 'false');
+      t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 4 7 12 15 20"/></svg>';
+      t.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (dwOpen()) dwHide(); else dwShow();
+      });
+      document.body.appendChild(t);
+    }
+    dwTabSync();
+  }
+  function dwTabSync() {
+    var t = document.getElementById('fxDwTab');
+    if (!t) return;
+    var open = dwOpen(), off = 0;
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    t.setAttribute('aria-label', open ? 'إغلاق قائمة الأدوات' : 'فتح قائمة الأدوات');
+    t.title = open ? 'إغلاق القائمة' : 'فتح القائمة';
+    if (open) {
+      var p = document.querySelector('#fxDw .fxdw-panel');
+      if (p) { var r = p.getBoundingClientRect(); off = Math.max(0, Math.round(document.documentElement.clientWidth - r.left)); }
+    }
+    t.style.right = off + 'px';
   }
 
   /* سحب يمين/شمال في نص الصفحة يبدّل بين الأشكال — مش من الأزرار ولا الشريط */
@@ -897,6 +943,7 @@
     placeButton();
     dwBuild();
     dwSwipe();
+    dwTab();
     swipeStart();
     [200, 800, 1600].forEach(function (ms) { setTimeout(placeButton, ms); });
     [300, 1000, 2200].forEach(function (ms) { setTimeout(syncPanel, ms); });
@@ -904,9 +951,10 @@
     window.addEventListener('scroll', fabGuard, { passive: true });
     window.addEventListener('resize', fabGuard);
     setTimeout(applyPanelState, 250);
+    window.addEventListener('resize', dwTabSync);
     window.addEventListener('resize', syncPanel);
     window.addEventListener('orientationchange', function () { setTimeout(syncPanel, 250); });
-    [400, 1200].forEach(function (ms) { setTimeout(dwBuild, ms); });
+    [400, 1200].forEach(function (ms) { setTimeout(dwBuild, ms); setTimeout(dwTabSync, ms + 50); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
