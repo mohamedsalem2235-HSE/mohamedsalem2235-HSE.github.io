@@ -80,9 +80,14 @@
       var cells = '';
       (row || []).forEach(function (cell, ci) {
         var txt, bold = false;
-        if (cell && typeof cell === 'object') { txt = cell.t; bold = !!cell.b; } else txt = cell;
+        if (cell instanceof Date) { txt = cell; } else if (cell && typeof cell === 'object') { txt = cell.t; bold = !!cell.b; } else txt = cell;
         if (txt == null || txt === '') return;
         var ref = colName(ci) + (ri + 1);
+        if (txt instanceof Date) {
+          var serial = (txt.getTime() - txt.getTimezoneOffset() * 60000) / 86400000 + 25569;
+          cells += '<c r="' + ref + '" s="2"><v>' + serial.toFixed(6) + '</v></c>';
+          return;
+        }
         cells += '<c r="' + ref + '" t="inlineStr"' + (bold ? ' s="1"' : '') + '><is><t xml:space="preserve">' + esc(txt) + '</t></is></c>';
       });
       rows += '<row r="' + (ri + 1) + '">' + cells + '</row>';
@@ -140,11 +145,12 @@
     files.push({
       name: 'xl/styles.xml', data: utf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
         '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+        '<numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/></numFmts>' +
         '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
         '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
         '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
         '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-        '<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>' +
+        '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs>' +
         '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
         '</styleSheet>')
     });

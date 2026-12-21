@@ -20,7 +20,7 @@
     tgl.setAttribute('aria-label', 'Tabs position');
 
     var bak = document.createElement('button');
-    bak.id = 'fxback';
+    bak.id = 'fxnavback';
     bak.type = 'button';
     bak.innerHTML = '\u2192';
     bak.title = '\u0631\u062C\u0648\u0639';
@@ -42,8 +42,8 @@
     document.body.appendChild(bar);
     var ctl = document.createElement('div');
     ctl.id = 'fxctl';
-    ctl.appendChild(bak);
     ctl.appendChild(tgl);
+    ctl.appendChild(bak);
 
     function here_file() { return (location.pathname.split('/').pop() || 'index.html').toLowerCase(); }
     function goBack() {
@@ -111,10 +111,13 @@
     + 'body>#fxtog{position:fixed;top:auto;bottom:62px;left:12px;padding:8px 14px;font-size:12.5px}'
     + '#fxctl{display:flex;align-items:center;gap:6px;position:relative;z-index:3}'
     + '@media (max-width:900px){#fxctl{order:7;margin-top:0;justify-content:flex-start}}'
-    + '#fxback{position:static;background:#fff;color:#0f2a47;border:1.5px solid #1a8f4c;border-radius:999px;width:26px;height:26px;'
+    + '#fxnavback{position:static;background:#fff;color:#0f2a47;border:1.5px solid #1a8f4c;border-radius:999px;width:26px;height:26px;'
     + 'font:inherit;font-size:15px;font-weight:900;line-height:1;padding:0;cursor:pointer;white-space:nowrap}'
-    + 'html.navbottom #fxback{background:#fff;color:#0f2a47}'
-    + '#fxback:focus{outline:2px solid #e6a52b;outline-offset:2px}'
+    + 'html.navbottom #fxnavback{background:#fff;color:#0f2a47}'
+    + '#fxnavback:focus{outline:2px solid #e6a52b;outline-offset:2px}'
+    /* زرار الرجوع بقى واحد بس (البيل الكحلي). الزرار ده بيتخفي بدل ما يتشال،
+       عشان ميبقاش في الصفحة زرارين رجوع. */
+    + '#fxctl #fxnavback{display:none!important}'
     + '#fxtog:focus{outline:2px solid #e6a52b;outline-offset:2px}'
     + '#fxtog:active{opacity:.85}'
     /* الزرار في وضع «تحت»: جوه الشريط نفسه، ملزوق فيه ومش عايم على المحتوى */

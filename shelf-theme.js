@@ -47,7 +47,7 @@
     { n: 'السجلات', i: 'folder', h: 'records.html', m: 'سجلات' },
     { n: 'الإجراءات', i: 'flow', h: 'proc-forms.html', m: 'الإجراءات' },
     { n: 'الجزاءات', i: 'gavel', h: 'la7a.html', m: 'الجزاءات' },
-    { n: 'الملاحظات', i: 'note', h: 'https://hidden-boat-18b3.mohamed-salem2235.workers.dev/', m: 'الملاحظات' },
+    { n: 'الملاحظات', i: 'note', h: 'https://hse-tools.mohamed-salem2235.workers.dev/', m: 'الملاحظات' },
     { n: 'واتساب', i: 'chat', h: 'whatsapp.html', m: 'واتساب' },
     { n: 'مهامي', i: 'tasks', h: 'tasks.html', m: 'مهامي' },
     { n: 'سجل الدخول', i: 'login', h: 'audit.html', m: 'سجل الدخول' }
@@ -165,13 +165,43 @@
     + '#fxRow #fxTheme{order:2;margin:0}'
     + '#fxRow>*{flex:0 0 auto;min-width:0}'
     /* زرار الرجوع الدائري: يتشال من صف الهيدر ويتحط فوق شمال تحت ☰ جنب العنوان */
-    + 'html:not(.fx-inner) #fxback{display:none!important}'
-    + 'html.fx-inner #fxback{display:inline-flex!important;position:absolute!important;left:8px!important;top:46px!important;margin:0!important;z-index:6}'
+    + '.top{position:sticky!important;top:0!important;z-index:60!important}'
+    /* overflow-x:hidden على html/body بيكسر sticky في الموبايل — clip بيقص زيها من غير ما يكسره */
+    + 'html,body{overflow-x:clip!important}'
+    /* وضع QR: من غير مبدّل الأشكال ولا التابات، والزرار جوه الهيدر جنب ☰ */
+    + 'html.fx-qr #fxTheme,html.fx-qr #fxtog{display:none!important}'
+    + 'html.fx-qr #fxbackSp{display:none!important;height:0!important}'
+    + 'html.fx-qr .bkbar{display:none!important}'
+    + 'html.fx-qr #fxback#fxback{top:15px!important;left:47px!important;right:auto!important;height:27px!important;'
+    + 'font-size:11px!important;padding:0 6px!important;gap:4px!important;z-index:61!important}'
+
+    + 'html.fx-qr .top{padding-bottom:6px!important}'
+    + '#fxback{display:inline-flex!important;align-items:center!important;gap:6px!important;position:fixed!important;'
+    + 'left:10px!important;right:auto!important;z-index:55!important;margin:0!important;padding:0 14px!important;'
+    + 'height:36px!important;border-radius:999px!important;background:#0f2a47!important;color:#fff!important;border:0!important;'
+    + 'font-size:13.5px!important;font-weight:800!important;font-family:inherit!important;cursor:pointer!important;width:auto!important;min-width:0!important;white-space:nowrap!important;'
+    + 'box-shadow:0 4px 12px rgba(15,42,71,.22)!important}'
+    + 'html.fx-inner #fxback{display:inline-flex!important;align-items:center!important;position:fixed!important;'
+    + 'left:10px!important;right:auto!important;margin:0!important;padding:0 14px!important;height:36px!important;'
+    + 'border-radius:999px!important;background:#0f2a47!important;color:#fff!important;border:0!important;z-index:55!important;'
+    + 'font-size:13.5px!important;font-weight:800!important;font-family:inherit!important;cursor:pointer!important;'
+    + 'box-shadow:0 4px 12px rgba(15,42,71,.22)!important}'
     /* الشكل الرابع: غرفة التحكم */
     + 'html.dk-on,html.dk-on body{background:#0b1420!important;color:#dfe9f3}'
     + 'html.dk-on .top{background:linear-gradient(180deg,#0f1d2e,#0b1420)!important;border-bottom:1px solid #1e3a55}'
     + 'html.dk-on .brand b,html.dk-on .brand small{color:#dfe9f3!important}'
     + 'html.dk-on main{background:#0b1420}'
+    /* الليلي: الكروت الفاتحة كانت بتفضل فاتحة والنص بيبقى فاتح فمش بيتشاف */
+    + 'html.dk-on main .box,html.dk-on main .card,html.dk-on main .fstat,html.dk-on main .fine,'
+    + 'html.dk-on main .note,html.dk-on main .fnote,html.dk-on main .big3 a,html.dk-on main .rg-c,'
+    + 'html.dk-on main .fwrap,html.dk-on main .sec,html.dk-on main .fic,html.dk-on main .hdrf'
+    + '{background:#111f31!important;color:#e6eef7!important;border-color:#1e3a55!important}'
+    + 'html.dk-on main .box *,html.dk-on main .card *,html.dk-on main .fstat *,html.dk-on main .rg-c *,'
+    + 'html.dk-on main .fwrap *{color:#e6eef7!important}'
+    + 'html.dk-on main input,html.dk-on main textarea,html.dk-on main select'
+    + '{background:#0f1d2e!important;color:#eaf3fb!important;border-color:#1e3a55!important}'
+    + 'html.dk-on main h1,html.dk-on main h2,html.dk-on main h3,html.dk-on main label,html.dk-on main b'
+    + '{color:#eaf3fb!important}'
     /* الشكل الرابع «الليلي»: غرفة تحكم كاملة زي المعاينة — التابات بتتشال من الهيدر
        وبتتحوّل لشبكة أدوات بأيقونات، والصفحة كلها بتاخد الشكل الغامق */
     + 'html.dk-on:not(.fx-inner) .top nav{display:none!important}'
@@ -203,6 +233,8 @@
     + 'html.fx-inner .bkbar{max-width:100%;padding:8px 14px 0;display:flex;justify-content:flex-start}'
     + 'html.fx-inner .bkbar .bk{background:#b3141c!important;color:#fff!important;border:0!important;border-radius:10px!important;padding:8px 14px!important;font:800 13px/1 inherit!important;display:inline-flex;align-items:center;gap:6px}'
     + '@media (max-width:340px){#fxback{top:42px!important}}'
+    + '#fxbackSp{display:block!important;height:46px!important;margin:0!important;padding:0!important;border:0!important}'
+    + 'html.fx-frame .bkbar{display:none!important}'
     + '#fxTheme{align-items:center}'
     + '#fxTheme .fxt-b{line-height:26px;height:26px;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center;justify-content:center}'
     + 'html.navbottom #fxRow{flex-wrap:nowrap!important}'
@@ -229,8 +261,10 @@
     + '#fxTheme .fxt-b.on{background:#1a8f4c;color:#fff}'
     + '#fxTheme .fxt-b:focus-visible{outline:2px solid #e6a52b;outline-offset:1px}'
     /* ---------- الديسكتوب: عرض واحد موحّد للأشكال الأربعة ---------- */
-    + '@media (min-width:900px){main{max-width:560px;margin-left:auto;margin-right:auto}'
-    + '.top nav{max-width:560px;margin-left:auto;margin-right:auto}'
+    + '@media (min-width:900px){html.sh-on main,html.bd-on main{max-width:560px;margin-left:auto;margin-right:auto}'
+    + 'html.sh-on .top nav,html.bd-on .top nav{max-width:560px;margin-left:auto;margin-right:auto}'
+    + 'html:not(.sh-on):not(.bd-on) main{max-width:1060px;margin-left:auto;margin-right:auto}'
+    + 'html:not(.sh-on):not(.bd-on) .top nav{max-width:1060px;margin-left:auto;margin-right:auto}'
     + '#fxDark{max-width:560px;margin-left:auto;margin-right:auto}'
     + '#fxShelf{max-width:560px;margin-left:auto;margin-right:auto}'
     + '.sh-case{max-width:560px}.bd-wrap{max-width:560px}'
@@ -252,9 +286,28 @@
     + 'background:#fff;box-shadow:-10px 0 28px rgba(8,20,34,.28);display:flex;flex-direction:column;'
     + 'transform:translateX(101%);transition:transform .22s ease;outline:none}'
     + '#fxDw.fxopen .fxdw-panel{transform:translateX(0)}'
+    /* عرض القائمة جانبية ربع الشاشة تقريباً، والصفحة تفضل باينة وراها */
+    + '#fxDw .fxdw-panel{width:27vw!important;min-width:104px!important;max-width:360px!important}'
+    + '#fxDw .fxdw-hd{padding:9px 8px!important;gap:6px!important}'
+    + '#fxDw .fxdw-hd b{font-size:12px!important;line-height:1.2}'
+    + '#fxDw .fxdw-x{width:26px!important;height:26px!important;font-size:13px!important}'
+    + '#fxDw .fxdw-it{padding:8px 5px!important;gap:6px!important;font-size:11.5px!important;line-height:1.25!important}'
+    + '#fxDw .fxdw-it svg{width:18px!important;height:18px!important}'
+    + '#fxDw .fxdw-it span{white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important}'
+    + '#fxDw .fxdw-it.on::after{display:none!important}'
     + '#fxDw .fxdw-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;'
     + 'background:#0f2a47;color:#fff;border-bottom:2px solid #e6a52b}'
     + '#fxDw .fxdw-hd b{font-size:15px}'
+    /* سهم حرف القائمة الجانبية: بره لما القائمة مقفولة، وعلى حرفها لما مفتوحة */
+    + '#fxDwTab{position:fixed;right:0;top:52%;transform:translateY(-50%);width:22px;height:52px;border:1.5px solid #0f2a47;'
+    + 'border-right:0;border-radius:11px 0 0 11px;background:#fff;color:#0f2a47;z-index:100400;display:flex;align-items:center;'
+    + 'justify-content:center;padding:0;cursor:pointer;box-shadow:-2px 0 8px rgba(8,20,34,.18)}'
+    + '#fxDwTab:active{opacity:.85}'
+    + 'html.fxdw-on #fxDwTab{display:none!important}'
+    + '#fxDwTab svg,#fxDw .fxdw-tab svg{width:15px;height:15px;display:block;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}'
+    + '#fxDw .fxdw-tab{position:absolute;left:-22px;top:52%;transform:translateY(-50%);width:22px;height:52px;border:1.5px solid #0f2a47;'
+    + 'border-left:0;border-radius:0 11px 11px 0;background:#fff;color:#0f2a47;z-index:2;display:flex;align-items:center;'
+    + 'justify-content:center;padding:0;cursor:pointer;box-shadow:-2px 0 8px rgba(8,20,34,.18)}'
     + '#fxDw .fxdw-x{background:#ffffff1f;color:#fff;border:1px solid #ffffff3d;border-radius:8px;width:30px;height:30px;'
     + 'font:inherit;font-size:15px;line-height:1;padding:0;cursor:pointer}'
     + '#fxDw .fxdw-list{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;'
@@ -268,18 +321,6 @@
     + '#fxDw .fxdw-it.on::after{content:"أنت هنا";flex:0 0 auto;font-size:10.5px;font-weight:800;color:#1a8f4c;'
     + 'background:#e8f5ec;border:1px solid #bfe3cb;border-radius:999px;padding:2px 7px}'
     + '@media print{#fxDw{display:none!important}}'
-    /* ---------- سهم على حرف الدرج: يفتح ويقفل القائمة بالماوس ---------- */
-    + '#fxDwTab{position:fixed;top:50%;right:0;z-index:100501;transform:translateY(-50%);display:none;align-items:center;'
-    + 'justify-content:center;width:32px;height:62px;padding:0;border:0;border-radius:15px 0 0 15px;background:#0f2a47;color:#fff;'
-    + 'box-shadow:-4px 0 14px rgba(8,20,34,.35);cursor:pointer;transition:right .22s ease,background .15s}'
-    + '#fxDwTab:hover{background:#173c63}'
-    + '#fxDwTab:active{opacity:.85}'
-    + '#fxDwTab:focus-visible{outline:2px solid #e6a52b;outline-offset:2px}'
-    + '#fxDwTab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s ease}'
-    + 'html.fxdw-on #fxDwTab svg{transform:rotate(180deg)}'
-    + '@media (min-width:768px){#fxDwTab{display:flex}}'
-    + '@media (min-width:900px){#fxDw .fxdw-panel{top:16px;bottom:16px;right:16px;width:300px;max-width:300px;border-radius:16px;'
-    + 'box-shadow:-14px 0 36px rgba(8,20,34,.32)}#fxDw .fxdw-scrim{background:rgba(8,20,34,.42)}}'
     + BDCSS;
 
   function get() {
@@ -630,7 +671,6 @@
     if (!d || dwOpen()) return;
     document.documentElement.classList.add('fxdw-on');
     d.classList.add('fxopen');
-    dwTabSync();
     d.setAttribute('aria-hidden', 'false');
     var m = document.getElementById('fxMenu');
     if (m) m.setAttribute('aria-expanded', 'true');
@@ -645,7 +685,6 @@
     if (!d || !dwOpen()) return;
     document.documentElement.classList.remove('fxdw-on');
     d.classList.remove('fxopen');
-    dwTabSync();
     d.setAttribute('aria-hidden', 'true');
     var m = document.getElementById('fxMenu');
     if (m) m.setAttribute('aria-expanded', 'false');
@@ -676,10 +715,22 @@
     d.setAttribute('aria-hidden', 'true');
     d.innerHTML = '<div class="fxdw-scrim"></div>'
       + '<aside class="fxdw-panel" tabindex="-1" role="dialog" aria-modal="true" aria-label="قائمة الأدوات">'
+      + '<button type="button" class="fxdw-tab" aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'
       + '<div class="fxdw-hd"><b>كل الأدوات</b>'
       + '<button type="button" class="fxdw-x" aria-label="إغلاق القائمة">✕</button></div>'
       + '<div class="fxdw-list">' + html + '</div></aside>';
     document.body.appendChild(d);
+    d.querySelector('.fxdw-tab').addEventListener('click', function () { dwHide(); });
+    var tab = document.getElementById('fxDwTab');
+    if (!tab) {
+      tab = document.createElement('button');
+      tab.id = 'fxDwTab';
+      tab.type = 'button';
+      tab.setAttribute('aria-label', 'فتح قائمة الأدوات');
+      tab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+      tab.addEventListener('click', function () { dwShow(); });
+      document.body.appendChild(tab);
+    }
     d.querySelector('.fxdw-scrim').addEventListener('click', function () { dwHide(); });
     d.querySelector('.fxdw-x').addEventListener('click', function () { dwHide(); });
     var its = d.querySelectorAll('.fxdw-it');
@@ -715,38 +766,6 @@
       if (dir === -1 && dx < -45) dwShow();
       else if (dir === 1 && dx > 45) dwHide();
     }, { passive: true });
-  }
-
-  /* سهم على حرف الدرج: يفتح ويقفل القائمة بالماوس */
-  function dwTab() {
-    var t = document.getElementById('fxDwTab');
-    if (!t) {
-      t = document.createElement('button');
-      t.id = 'fxDwTab';
-      t.type = 'button';
-      t.setAttribute('aria-expanded', 'false');
-      t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 4 7 12 15 20"/></svg>';
-      t.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (dwOpen()) dwHide(); else dwShow();
-      });
-      document.body.appendChild(t);
-    }
-    dwTabSync();
-  }
-  function dwTabSync() {
-    var t = document.getElementById('fxDwTab');
-    if (!t) return;
-    var open = dwOpen(), off = 0;
-    t.setAttribute('aria-expanded', open ? 'true' : 'false');
-    t.setAttribute('aria-label', open ? 'إغلاق قائمة الأدوات' : 'فتح قائمة الأدوات');
-    t.title = open ? 'إغلاق القائمة' : 'فتح القائمة';
-    if (open) {
-      var p = document.querySelector('#fxDw .fxdw-panel');
-      if (p) { var r = p.getBoundingClientRect(); off = Math.max(0, Math.round(document.documentElement.clientWidth - r.left)); }
-    }
-    t.style.right = off + 'px';
   }
 
   /* سحب يمين/شمال في نص الصفحة يبدّل بين الأشكال — مش من الأزرار ولا الشريط */
@@ -909,7 +928,63 @@
     return !(p === '/' || p === '' || /\/index\.html$/.test(p) || /\/$/.test(p));
   }
 
+  function ensureChrome() {
+    /* جوه الهَب: مفيش هيدر مكرر، بس زرار الرجوع بيفضل موجود ويرجّع للهَب */
+    var inFrame = !!(window.parent && window.parent !== window);
+    /* صفحة الطفايات اللي بتتفتح من كارت QR: من غير مبدّل الأشكال ولا زرار التابات */
+    var isQR = /fxreg\.html$/i.test(location.pathname) && /[?&]c=/.test(location.search);
+    if (isQR) document.documentElement.classList.add('fx-qr');
+    if (inFrame) document.documentElement.classList.add('fx-frame');
+    var SUB = '\u0625\u0639\u062f\u0627\u062f \u0625\u062a\u0634 \u0625\u0633 \u0625\u064a \u0645\u062d\u0645\u062f \u0646\u062c\u064a\u0628 \u00b7 \u0625\u062a\u0634 \u0625\u0633 \u0625\u064a \u0645\u0627\u0646\u062c\u0631';
+    var top = document.querySelector('.top');
+    if (!top && !inFrame) {
+      top = document.createElement('div');
+      top.className = 'top';
+      top.innerHTML = '<a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="\u0645\u062d\u0645\u062f \u0646\u062c\u064a\u0628"></span>'
+        + '<span><b>\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0627\u0644\u0645\u0647\u0646\u064a\u0629</b><small>' + SUB + '</small></span></a>';
+      document.body.insertBefore(top, document.body.firstChild);
+    }
+    var exBack = document.getElementById('fxback');
+    if (exBack) exBack.textContent = '\u2192 \u0631\u062c\u0648\u0639';
+    var sm = document.querySelector('.brand small');
+    if (sm && !sm.textContent.trim()) sm.textContent = SUB;
+    function placeBack() {
+      var b = document.getElementById('fxback'), t = document.querySelector('.top');
+      if (!b) return;
+      if (isQR) { b.style.top = '13px'; b.style.left = '52px'; return; }
+      if (!t) { b.style.top = '8px'; return; }
+      b.style.top = Math.round(t.getBoundingClientRect().bottom + 8) + 'px';
+    }
+    placeBack();
+    [60, 150, 300, 600, 1000, 1600, 2400, 3500].forEach(function (ms) { setTimeout(placeBack, ms); });
+    addEventListener('resize', placeBack);
+    try { if (window.ResizeObserver) { new ResizeObserver(placeBack).observe(document.querySelector('.top')); } } catch (e) {}
+    addEventListener('load', placeBack);
+    addEventListener('scroll', function () { /* stays fixed; header height may change on theme switch */ }, { passive: true });
+
+    if (!document.getElementById('fxbackSp')) {
+      var sp = document.createElement('div'); sp.id = 'fxbackSp'; sp.setAttribute('aria-hidden','true');
+      if (inFrame && document.body) document.body.insertBefore(sp, document.body.firstChild);
+      else if (top && top.parentNode) top.parentNode.insertBefore(sp, top.nextSibling);
+      else if (document.body) document.body.insertBefore(sp, document.body.firstChild);
+    }
+    /* زرار رجوع واحد بس في الصفحة: نشيل أي زرار قديم مكتوب عليه «→ رجوع» */
+    try {
+      [].slice.call(document.querySelectorAll('.bkbar .bk')).forEach(function (b) {
+        if (/^\s*\u2192/.test(b.textContent || '')) { b.parentNode.style.display = 'none'; }
+      });
+    } catch (e) {}
+    if (!document.getElementById('fxback')) {
+      var a = document.createElement('button');
+      a.type = 'button'; a.id = 'fxback'; a.className = 'bk';
+      a.setAttribute('aria-label', '\u0631\u062c\u0648\u0639');
+      a.textContent = '\u2192 \u0631\u062c\u0648\u0639';
+      a.addEventListener('click', function () { if (window.parent && window.parent !== window) { try { window.parent.postMessage({fxAppBack:true},'*'); } catch(e) {} return; } if (history.length > 1) history.back(); else location.href = 'index.html'; });
+      (top || document.body).appendChild(a);
+    }
+  }
   function start() {
+    ensureChrome();
     fxDatePh();
     [300,900,1800,3000].forEach(function(ms){setTimeout(fxDatePh,ms)});
     document.addEventListener('hashchange',function(){setTimeout(fxDatePh,120)});
@@ -943,7 +1018,6 @@
     placeButton();
     dwBuild();
     dwSwipe();
-    dwTab();
     swipeStart();
     [200, 800, 1600].forEach(function (ms) { setTimeout(placeButton, ms); });
     [300, 1000, 2200].forEach(function (ms) { setTimeout(syncPanel, ms); });
@@ -951,10 +1025,9 @@
     window.addEventListener('scroll', fabGuard, { passive: true });
     window.addEventListener('resize', fabGuard);
     setTimeout(applyPanelState, 250);
-    window.addEventListener('resize', dwTabSync);
     window.addEventListener('resize', syncPanel);
     window.addEventListener('orientationchange', function () { setTimeout(syncPanel, 250); });
-    [400, 1200].forEach(function (ms) { setTimeout(dwBuild, ms); setTimeout(dwTabSync, ms + 50); });
+    [400, 1200].forEach(function (ms) { setTimeout(dwBuild, ms); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -28,13 +28,34 @@ var FORMS=[
  f:ORG.slice(0,10).concat([P('avg','متوسط ساعات العمل الفعلية للعامل الواحد','number'),P('s1','الورديات: من'),P('s2','إلى')]).concat(PER).concat(WK),
  tables:[tb('t7','المصابون',['الفترة','اسم المصاب','الرقم التأميني','النوع','السن','المهنة الحالية','مدة مزاولة المهنة','تاريخ الحادث','ساعة الحادث','نوع الحادث','مكان وقوع الحادث','كيفية الإصابة','وسيلة الإصابة','العضو المصاب','طبيعة الإصابة','تاريخ انتهاء العلاج','مدة الانقطاع باليوم','النتيجة'],6,{grp:[['بيانات المصاب',7],['بيانات الحادث',4],['الإصابة',4],['العلاج والنتيجة',3]],sel:{0:['أ: مصابون خلال الفترة','ب: مصابون خلال الفترة السابقة'],17:['تحت العلاج','شفاء بدون عجز','وفاة']}})],wide:true,calc:true}
 ];
-var cur=+(localStorage.getItem('f_cur')||1),ALL=JSON.parse(localStorage.getItem('f_data')||'{}'),S={};
+var LSOK=(function(){try{localStorage.setItem('__ls_t','1');localStorage.removeItem('__ls_t');return true}catch(e){return false}})(),MEM={},CORRUPT=null;
+function lget(k){if(LSOK){try{return localStorage.getItem(k)}catch(e){LSOK=false}}return MEM[k]==null?null:MEM[k]}
+function lset(k,v){v=String(v);MEM[k]=v;if(!LSOK)return;try{localStorage.setItem(k,v)}catch(e){LSOK=false}}
+function ldel(k){delete MEM[k];if(!LSOK)return;try{localStorage.removeItem(k)}catch(e){LSOK=false}}
+var _c=parseInt(lget('f_cur'),10),cur=(_c>=1&&_c<=8)?_c:1,ALL={},S={};
+(function(){var raw=lget('f_data');if(raw==null||raw==='')return;var v=null;
+try{v=JSON.parse(raw)}catch(e){v=null}
+if(v&&typeof v==='object'&&!Array.isArray(v)){ALL=v;return}
+CORRUPT=String(raw);
+try{var d=new Date(),p=function(x){return (x<10?'0':'')+x};
+var bk='f_data_corrupt_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds());
+lset(bk,CORRUPT)}catch(e){}
+ldel('f_data');ALL={}})();
+function corruptNotice(){if(!CORRUPT)return;
+var host=document.querySelector('main')||document.body,old=document.getElementById('corruptNote');
+if(old)old.remove();
+var d=document.createElement('div');
+d.id='corruptNote';d.setAttribute('role','status');
+d.style.cssText='background:#fff7e6;border:1px solid #f0c9a8;color:#7a4a12;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:14px;line-height:1.7;display:flex;gap:10px;align-items:flex-start';
+d.innerHTML='<span style="flex:1">البيانات المحفوظة على الجهاز كانت تالفة، فتحنا الصفحة من جديد. النسخة القديمة محفوظة على الجهاز.</span><button type="button" aria-label="إغلاق التنبيه" style="background:none;border:0;font-size:18px;line-height:1;color:#7a4a12;cursor:pointer;padding:0 2px">✕</button>';
+d.querySelector('button').onclick=function(){d.remove()};
+host.insertBefore(d,host.firstChild)}
 var TK=/^t\w+_\d+_\d+$/;
 function fkeys(F){var ks=F.f.map(function(x){return x.k});(F.g||[]).forEach(function(g){g.f.forEach(function(x){ks.push(x.k)})});if(F.calc)ks=ks.concat(['c_n','c_d','c_w','c_h','c_x']);return ks}
-(function(){var ch=false;Object.keys(ALL).forEach(function(k){if(k.indexOf('@')<0&&!TK.test(k)){FORMS.forEach(function(F){if(fkeys(F).indexOf(k)>-1&&ALL[k+'@'+F.id]==null)ALL[k+'@'+F.id]=ALL[k]});delete ALL[k];ch=true}});if(ch)localStorage.setItem('f_data',JSON.stringify(ALL))})();
+(function(){var ch=false;Object.keys(ALL).forEach(function(k){if(k.indexOf('@')<0&&!TK.test(k)){FORMS.forEach(function(F){if(fkeys(F).indexOf(k)>-1&&ALL[k+'@'+F.id]==null)ALL[k+'@'+F.id]=ALL[k]});delete ALL[k];ch=true}});if(ch)lset('f_data',JSON.stringify(ALL))})();
 function loadView(){S={};Object.keys(ALL).forEach(function(k){var i=k.indexOf('@');if(i<0)S[k]=ALL[k];else if(k.slice(i+1)==cur)S[k.slice(0,i)]=ALL[k]})}
-function commit(){Object.keys(ALL).forEach(function(k){var i=k.indexOf('@');if(i<0||k.slice(i+1)==cur)delete ALL[k]});Object.keys(S).forEach(function(k){if(S[k]==null)return;if(TK.test(k))ALL[k]=S[k];else ALL[k+'@'+cur]=S[k]});localStorage.setItem('f_data',JSON.stringify(ALL))}
-function propagate(k,old,v){FORMS.forEach(function(F){if(F.id==cur||fkeys(F).indexOf(k)<0)return;var sk=k+'@'+F.id,c=ALL[sk];if(c==null||c===''||c===old){if(v===''||v==null)delete ALL[sk];else ALL[sk]=v}});localStorage.setItem('f_data',JSON.stringify(ALL))}
+function commit(){Object.keys(ALL).forEach(function(k){var i=k.indexOf('@');if(i<0||k.slice(i+1)==cur)delete ALL[k]});Object.keys(S).forEach(function(k){if(S[k]==null)return;if(TK.test(k))ALL[k]=S[k];else ALL[k+'@'+cur]=S[k]});lset('f_data',JSON.stringify(ALL))}
+function propagate(k,old,v){FORMS.forEach(function(F){if(F.id==cur||fkeys(F).indexOf(k)<0)return;var sk=k+'@'+F.id,c=ALL[sk];if(c==null||c===''||c===old){if(v===''||v==null)delete ALL[sk];else ALL[sk]=v}});lset('f_data',JSON.stringify(ALL))}
 loadView();
 function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function toAr(s){return String(s==null?'':s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
@@ -54,7 +75,8 @@ if(o.sel&&o.sel[ci])return '<td><select data-k="'+k+'" style="min-width:90px"><o
 return '<td><input data-k="'+k+'" value="'+E(v)+'" style="min-width:'+(T.cols.length>8?70:90)+'px"></td>'}).join('')+'</tr>'}
 return {html:'<div style="overflow-x:auto"><table>'+h+body+'</table></div>'}}
 var BTN='<div class="noprint ftb"><button onclick="openPrev()">طباعة</button><button class="alt danger" onclick="clrForm()">مسح بيانات هذا النموذج</button></div>';
-function build(){var F=FORMS.filter(function(x){return x.id==cur})[0],h='';
+function curForm(){var F=FORMS.filter(function(x){return x.id==cur})[0];if(!F){F=FORMS[0];if(F){cur=F.id;lset('f_cur',cur)}}return F}
+function build(){var F=curForm(),h='';
 h+='<div class="sec"><h4>بيانات المنشأة</h4><div class="in"><div class="row">'+F.f.map(fld).join('')+'</div></div></div>';
 (F.g||[]).forEach(function(g){h+='<div class="sec"><h4>'+g.h+'</h4><div class="in"><div class="row">'+g.f.map(fld).join('')+'</div></div></div>'});
 (F.tables||[]).forEach(function(T){h+='<div class="sec"><h4>'+T.title+'</h4><div class="in">'+tbl(T).html+'</div></div>'});
@@ -62,17 +84,17 @@ if(F.calc)h+='<div class="sec"><h4>حساب المعدلات (قرار 248، م�
 document.getElementById('formcol').innerHTML='<div class="box" style="background:var(--bg)"><b>'+F.t+'</b> <small style="color:var(--teal)">'+F.n+'</small><p style="margin:4px 0;color:var(--mut);font-size:13px">'+F.sub+'</p></div>'+BTN+h+BTN;
 document.getElementById('formcol').querySelectorAll('[data-k]').forEach(function(e){e.oninput=e.onchange=function(){var k=e.dataset.k,old=S[k];S[k]=e.value;sv();if(!TK.test(k))propagate(k,old,e.value)}});
 document.getElementById('menu').innerHTML=FORMS.map(function(x){return '<button class="'+(x.id==cur?'on':'')+'" onclick="pick('+x.id+')"><span>0'+x.id+'</span>'+x.t+'</button>'}).join('');paper()}
-function pick(i){cur=i;localStorage.setItem('f_cur',i);loadView();build()}
-function clrForm(){var F=FORMS.filter(function(x){return x.id==cur})[0];if(!confirm('مسح كل البيانات المدخلة في نموذج «'+F.t+'» فقط؟ (باقي النماذج لن تتأثر)'))return;
+function pick(i){cur=i;lset('f_cur',i);loadView();build()}
+function clrForm(){var F=curForm();if(!confirm('مسح كل البيانات المدخلة في نموذج «'+F.t+'» فقط؟ (باقي النماذج لن تتأثر)'))return;
 fkeys(F).forEach(function(k){delete S[k]});
 (F.tables||[]).forEach(function(T){Object.keys(S).forEach(function(k){if(k.indexOf(T.id+'_')==0)delete S[k]})});
 sv();build()}
 function openPrev(){paper();document.getElementById('pv').classList.add('on');document.body.classList.add('pvopen')}
 function closePrev(){document.getElementById('pv').classList.remove('on');document.body.classList.remove('pvopen')}
 addEventListener('keydown',function(e){if(e.key==='Escape')closePrev()});
-function clr(){if(confirm('مسح كل البيانات المحفوظة في كل النماذج على هذا الجهاز؟')){S={};ALL={};localStorage.removeItem('f_data');build()}}
+function clr(){if(confirm('مسح كل البيانات المحفوظة في كل النماذج على هذا الجهاز؟')){S={};ALL={};ldel('f_data');build()}}
 function V(k){return E(S[k]||'')}
-function paper(){var F=FORMS.filter(function(x){return x.id==cur})[0],wide=!!F.wide;
+function paper(){var F=curForm(),wide=!!F.wide;
 var pg=document.getElementById('pgst');if(!pg){pg=document.createElement('style');pg.id='pgst';document.head.appendChild(pg)}
 pg.textContent='@media print{@page{size:A4 '+(wide?'landscape':'portrait')+';margin:0}}';
 var P=document.getElementById('paper');P.className='pp'+(wide?' land':'');
@@ -101,7 +123,8 @@ if(F.calc){var nn=+S.c_n||0,d=+S.c_d||0,h=(+S.c_w||0)*(+S.c_h||0)*(+S.c_x||0);o+
 if(F.foot)o+='<p class="cl2">'+F.foot+'</p>';
 o+='<p class="pl2"><b>أتعهد أنا الموقع أدناه بأن جميع البيانات المذكورة في هذا النموذج صحيحة</b></p><div class="sg"><span>'+(F.id>=7?'يعتمد صاحب العمل أو المدير المسئول':'يعتمد صاحب العمل / المدير المسئول')+'</span><span>ختم المنشأة</span></div>';
 P.innerHTML=o}
-build();
+/* build() الأول اتشال: كان بيبني بقائمة FORMS الناقصة (1..7) قبل ما بلوك النماذج 3-8 يضيف 8،
+   فلو f_cur=8 كان بيقع. البلوك تحت بينادي build() بعد ما القائمة تبقى كاملة. */
 /* v45 */
 
 /* ==== النماذج الرسمية 3-8: تستبدل 3-7 وتضيف 8 ==== */
@@ -212,14 +235,18 @@ build();
 
   FORMS = FORMS.filter(function (f) { return f.id <= 2; }).concat(OF);
   if (cur > 8) cur = 3;
+  /* cur لازم يكون من ضمن النماذج الموجودة فعلاً، وإلا الصفحة تقع في أول build */
+  var _ids = FORMS.map(function (f) { return f.id; });
+  if (_ids.indexOf(cur) < 0) { cur = _ids[0]; lset('f_cur', cur); }
   build();
+  corruptNotice();
 })();
 
 /* ==== تنبيه التعليمات عند فتح أي نموذج إحصائي (3-8) ==== */
 (function () {
   var KEY = 'sinco_ins_skip';
-  function skipped() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
-  function remember(cb) { if (cb && cb.checked) { try { localStorage.setItem(KEY, '1'); } catch (e) {} } }
+  function skipped() { try { return lget(KEY) === '1'; } catch (e) { return false; } }
+  function remember(cb) { if (cb && cb.checked) { try { lset(KEY, '1'); } catch (e) {} } }
 
   var m = document.createElement('div');
   m.className = 'insm';

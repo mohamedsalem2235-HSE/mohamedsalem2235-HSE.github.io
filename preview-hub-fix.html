@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f2a47">
+<meta name="theme-color" content="#f9e3b0">
 <title>نماذج السلامة والتدريب</title>
 <style>
 :root{--navy:#0f2a47;--navy2:#16395c;--red:#b3141c;--amber:#f5a623}
@@ -33,7 +33,7 @@ iframe[hidden]{display:none}
 }
 .tab .sh{display:none}
 @media (max-width:639px){ .tab .lg{display:none} .tab .sh{display:inline} }
-</style></head><body>
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"></head><body>
 <header>
   <div class="ttlrow"><div class="ttl">نماذج السلامة والتدريب</div><button class="cp" id="cp" type="button">🔗 نسخ رابط الصفحة</button></div>
   <div class="tabs" role="tablist">
@@ -42,10 +42,10 @@ iframe[hidden]{display:none}
   </div>
 </header>
 <main>
-  <iframe id="fObs" src="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/obs-form-embed.html" allow="camera; microphone; fullscreen"></iframe>
-  <iframe id="fTbt" src="https://hse-tbt-form.mohamed-salem2235.workers.dev/" allow="camera; microphone; fullscreen" hidden></iframe>
-<iframe id="fFx" src="https://old-bread-f5ce.mohamed-salem2235.workers.dev/fxscan.html" allow="camera; microphone; fullscreen" hidden></iframe>
-<iframe id="fPerm" src="https://hse-permits.mohamed-salem2235.workers.dev/" allow="camera; microphone; fullscreen" hidden></iframe></main>
+  <iframe id="fObs" src="https://hse-tools.mohamed-salem2235.workers.dev/obs-form-embed.html" allow="camera *; microphone *; fullscreen"></iframe>
+  <iframe id="fTbt" src="https://hse-tbt-form.mohamed-salem2235.workers.dev/" allow="camera *; microphone *; fullscreen" hidden></iframe>
+<iframe id="fFx" src="https://hse.mohamed-salem2235.workers.dev/fxscan.html" allow="camera *; microphone *; fullscreen" hidden></iframe>
+<iframe id="fPerm" src="https://hse-permits.mohamed-salem2235.workers.dev/" allow="camera *; microphone *; fullscreen" hidden></iframe></main>
 <script>
 var CURT=null,PREVT=null;
 var OBS=document.getElementById('tObs'),TBT=document.getElementById('tTbt'),FX=document.getElementById('tFx'),fO=document.getElementById('fObs'),fT=document.getElementById('fTbt'),fX=document.getElementById('fFx');
@@ -69,7 +69,7 @@ CP.onclick=function(){
     navigator.clipboard.writeText(u).then(function(){cpDone('تم نسخ الرابط ✅');},fallback);
   } else fallback();
 };
-window.addEventListener('message',function(e){var d=e.data||{};if(d.fxAppBack){if(PREVT&&PREVT!==CURT){pick(PREVT);}else{location.href='https://old-bread-f5ce.mohamed-salem2235.workers.dev/index.html';}}});
+window.addEventListener('message',function(e){var d=e.data||{};if(d.fxAppBack){if(PREVT&&PREVT!==CURT){pick(PREVT);}else{location.href='https://hse-management-site-mohamed-nagib.mohamed-salem2235.workers.dev/index.html';}}});
 </script>
 <script>
 (function(){
@@ -87,4 +87,4 @@ window.addEventListener('message',function(e){var d=e.data||{};if(d.fxAppBack){i
   try{ if(localStorage.getItem('hub_tab')==='perm'){ show('perm'); } }catch(e){}
 })();
 </script>
-<script>window.FXB="20261219-2003";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612200835" defer></script></body></html>
+<script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script></body></html>

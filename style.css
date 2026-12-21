@@ -128,7 +128,7 @@ td,th{font-size:15px;color:#0b1622}
 
 /* SINCO brand: red + navy from the logo */
 :root{--red:#b3141c;--red2:#8f1016}
-body:before{content:"";display:block;height:5px;background:linear-gradient(90deg,#b3141c,#8f1016 60%,#0f2a47)}
+body:before{content:none!important;display:none!important}
 .top{border-bottom:3px solid #b3141c}
 .top .btn{background:#b3141c}.top .btn:hover{background:#8f1016}
 nav a:hover{background:#fdecec;color:#8f1016}nav a.on{background:#b3141c;color:#fff}
@@ -138,7 +138,7 @@ nav a:hover{background:#fdecec;color:#8f1016}nav a.on{background:#b3141c;color:#
 .act:not(.main):hover{border-color:#b3141c;box-shadow:0 8px 20px #b3141c1f}
 .act:not(.main) .ic{color:#b3141c}
 .owner{border-bottom:6px solid #b3141c}
-footer{border-top:3px solid #b3141c}
+footer{border-top:1px solid var(--line)}
 
 #annex{overflow-x:auto;max-width:100%}main{min-width:0;max-width:100%}
 
@@ -368,3 +368,112 @@ body.home .owner .av img{image-rendering:auto;-webkit-backface-visibility:hidden
 @media (min-width:901px){.top nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{height:0}}
 /* NARROW-PILL */
 @media (max-width:345px){#fxtog{font-size:9px!important;padding:2px 5px!important}#fxback{width:22px!important;height:22px!important;font-size:13px!important}}
+
+
+/* ================= DARK MODE (palette C) ================= */
+/* ================= الوضع الليلي — لوحة C (أبيض مائل للأزرق) =================
+   بيشتغل على html.dk-on بس، والوضع النهاري ما بيتأثرش خالص. */
+html.dk-on{
+  --dkh:#E8F1F8; --dkb:#D7E4EF; --dkm:#A8BCCD; --dkr:#FF9AA2;
+  --dkcard:#111f31; --dkcard2:#16283a; --dkline:#22384f; --dkacc:#27c07a;
+  --navy:#E8F1F8; --ink:#D7E4EF; --mut:#A8BCCD; --line:#22384f;
+  --bg:#111f31; --teal:#FF9AA2; --teal2:#16283a; --red:#FF9AA2; --red2:#FFB9BE;
+}
+html.dk-on body,html.dk-on :is(main,.wrap,.foot){background:#0b1420!important;color:var(--dkb)!important}
+
+/* ---- الأسطح الفاتحة تبقى كروت غامقة ---- */
+html.dk-on :is(main,.wrap,.foot) .box,html.dk-on :is(main,.wrap,.foot) .card,html.dk-on :is(main,.wrap,.foot) .dc,
+html.dk-on :is(main,.wrap,.foot) .it,html.dk-on :is(main,.wrap,.foot) .cc,html.dk-on :is(main,.wrap,.foot) .ib,
+html.dk-on :is(main,.wrap,.foot) .tbl,html.dk-on :is(main,.wrap,.foot) .chip,html.dk-on :is(main,.wrap,.foot) .dt,
+html.dk-on :is(main,.wrap,.foot) .side,html.dk-on :is(main,.wrap,.foot) .fbbox,html.dk-on :is(main,.wrap,.foot) .insbox,
+html.dk-on :is(main,.wrap,.foot) .clogo,html.dk-on :is(main,.wrap,.foot) .xg,html.dk-on :is(main,.wrap,.foot) .ic,
+html.dk-on :is(main,.wrap,.foot) .paperwrap,html.dk-on :is(main,.wrap,.foot) #sheet,html.dk-on :is(main,.wrap,.foot) .sec,
+html.dk-on :is(main,.wrap,.foot) .fn,html.dk-on :is(main,.wrap,.foot) .prov,html.dk-on :is(main,.wrap,.foot) .p,
+html.dk-on :is(main,.wrap,.foot) .asof,html.dk-on :is(main,.wrap,.foot) .kc,html.dk-on :is(main,.wrap,.foot) .fcard,
+html.dk-on :is(main,.wrap,.foot) .aiwarn,html.dk-on :is(main,.wrap,.foot) .fbar,html.dk-on :is(main,.wrap,.foot) .ic-card,
+html.dk-on :is(main,.wrap,.foot) .ic-hint,html.dk-on :is(main,.wrap,.foot) .ar-card,html.dk-on :is(main,.wrap,.foot) .ar-note,
+html.dk-on :is(main,.wrap,.foot) .ftabs,html.dk-on :is(main,.wrap,.foot) .hubh,html.dk-on :is(main,.wrap,.foot) .itx,
+html.dk-on :is(main,.wrap,.foot) .fwrap,html.dk-on :is(main,.wrap,.foot) .sheet,html.dk-on :is(main,.wrap,.foot) .note,
+html.dk-on :is(main,.wrap,.foot) .ic-tb,html.dk-on :is(main,.wrap,.foot) .askb,html.dk-on :is(main,.wrap,.foot) .fchip,
+html.dk-on :is(main,.wrap,.foot) .cbtn,html.dk-on :is(main,.wrap,.foot) .tgb,html.dk-on :is(main,.wrap,.foot) .ar-btn,
+html.dk-on :is(main,.wrap,.foot) .noprint,html.dk-on :is(main,.wrap,.foot) .lb,html.dk-on :is(main,.wrap,.foot) .ref,
+html.dk-on :is(main,.wrap,.foot) .cad,html.dk-on :is(main,.wrap,.foot) .ia-soon,html.dk-on :is(main,.wrap,.foot) .stat,
+html.dk-on :is(main,.wrap,.foot) .kpi,html.dk-on :is(main,.wrap,.foot) .tile,html.dk-on :is(main,.wrap,.foot) .tk-card,
+html.dk-on :is(main,.wrap,.foot) .insbar,html.dk-on :is(main,.wrap,.foot) .subtabs,
+html.dk-on :is(main,.wrap,.foot) #fA,html.dk-on :is(main,.wrap,.foot) .fchart,html.dk-on :is(main,.wrap,.foot) .fprog,
+html.dk-on :is(main,.wrap,.foot) .fnote,html.dk-on :is(main,.wrap,.foot) .legend,html.dk-on :is(main,.wrap,.foot) #tbl,
+html.dk-on :is(main,.wrap,.foot) .xd,html.dk-on :is(main,.wrap,.foot) .xsh,html.dk-on :is(main,.wrap,.foot) .xl,
+html.dk-on :is(main,.wrap,.foot) div:not([class]):not([id]){
+  background:var(--dkcard)!important;border-color:var(--dkline)!important;color:var(--dkb)!important}
+html.dk-on :is(main,.wrap,.foot) .sec h4,html.dk-on :is(main,.wrap,.foot) .note,html.dk-on :is(main,.wrap,.foot) .xsh,
+html.dk-on :is(main,.wrap,.foot) .subtabs{background:var(--dkcard2)!important}
+html.dk-on :is(main,.wrap,.foot) .xd{background:#1d4e7a!important;color:#fff!important}
+html.dk-on :is(main,.wrap,.foot) .fnote{background:#2a2213!important;color:var(--dkb)!important}
+html.dk-on :is(main,.wrap,.foot) .xs{background:#14603a!important;color:#E4F3EA!important;border-color:#1f7a4c!important}
+html.dk-on :is(main,.wrap,.foot) .subtabs a{background:var(--dkcard2)!important;color:var(--dkb)!important;border-color:var(--dkline)!important}
+html.dk-on :is(main,.wrap,.foot) .subtabs a.on{background:#b3141c!important;color:#fff!important;border-color:#b3141c!important}
+html.dk-on :is(main,.wrap,.foot) .au-card{background:var(--dkcard)!important;border-color:var(--dkline)!important}
+html.dk-on :is(main,.wrap,.foot) .insbar a{background:var(--dkcard2)!important;color:var(--dkb)!important;border-color:var(--dkline)!important}
+html.dk-on :is(main,.wrap,.foot) .insbar .go{background:#b3141c!important;color:#fff!important;border-color:#b3141c!important}
+/* شيبس لائحة الجزاءات */
+html.dk-on{--redbg:#3a1a1c;--amberbg:#33280f;--greybg:#1b2733;--handbg:#12302a;--amber:#F0C46A;--grey:#B9C6D2;--hand:#8FE0C0}
+html.dk-on :is(main,.wrap,.foot) .c-red{background:#3a1a1c!important;color:#FF9AA2!important;border-color:#5c2a2e!important}
+html.dk-on :is(main,.wrap,.foot) .c-merge{background:#1b2733!important;color:#A8BCCD!important;border-color:#2a3d4f!important}
+html.dk-on :is(main,.wrap,.foot) .c-amber{background:#33280f!important;color:#F0C46A!important;border-color:#4d3c17!important}
+html.dk-on :is(main,.wrap,.foot) .c-grey{background:#1b2733!important;color:#B9C6D2!important;border-color:#2a3d4f!important}
+html.dk-on :is(main,.wrap,.foot) .c-hand{background:#12302a!important;color:#8FE0C0!important;border-color:#1f4a3f!important}
+
+/* ---- الجداول ---- */
+html.dk-on :is(main,.wrap,.foot) table{background:var(--dkcard)!important}
+html.dk-on :is(main,.wrap,.foot) table th,html.dk-on :is(main,.wrap,.foot) table td,
+html.dk-on :is(main,.wrap,.foot) th.numcol,html.dk-on :is(main,.wrap,.foot) td.vtext.sticky{
+  background:transparent!important;color:var(--dkb)!important;border-color:var(--dkline)!important}
+html.dk-on :is(main,.wrap,.foot) table th{color:var(--dkh)!important}
+
+/* ---- النصوص ---- */
+html.dk-on :is(main,.wrap,.foot) p,html.dk-on :is(main,.wrap,.foot) li,html.dk-on :is(main,.wrap,.foot) span,
+html.dk-on :is(main,.wrap,.foot) div,html.dk-on :is(main,.wrap,.foot) td,html.dk-on :is(main,.wrap,.foot) th,
+html.dk-on :is(main,.wrap,.foot) label,html.dk-on :is(main,.wrap,.foot) i,html.dk-on :is(main,.wrap,.foot) em,
+html.dk-on :is(main,.wrap,.foot) dt,html.dk-on :is(main,.wrap,.foot) dd,html.dk-on :is(main,.wrap,.foot) a,
+html.dk-on :is(main,.wrap,.foot) b,html.dk-on :is(main,.wrap,.foot) strong{color:var(--dkb)!important}
+html.dk-on :is(main,.wrap,.foot) h1,html.dk-on :is(main,.wrap,.foot) h2,html.dk-on :is(main,.wrap,.foot) h3,
+html.dk-on :is(main,.wrap,.foot) h4,html.dk-on :is(main,.wrap,.foot) h5,html.dk-on :is(main,.wrap,.foot) b,
+html.dk-on :is(main,.wrap,.foot) strong,html.dk-on :is(main,.wrap,.foot) summary{color:var(--dkh)!important}
+html.dk-on :is(main,.wrap,.foot) .lead,html.dk-on :is(main,.wrap,.foot) .sub,html.dk-on :is(main,.wrap,.foot) .muted,
+html.dk-on :is(main,.wrap,.foot) .src,html.dk-on :is(main,.wrap,.foot) small,
+html.dk-on :is(main,.wrap,.foot) .hint,html.dk-on :is(main,.wrap,.foot) .meta,html.dk-on :is(main,.wrap,.foot) .kl,
+html.dk-on :is(main,.wrap,.foot) .kt,html.dk-on :is(main,.wrap,.foot) .ic-sub,html.dk-on :is(main,.wrap,.foot) .ar-sub,
+html.dk-on :is(main,.wrap,.foot) .ar-empty,html.dk-on :is(main,.wrap,.foot) .note{color:var(--dkm)!important}
+html.dk-on :is(main,.wrap,.foot) .eyebrow,html.dk-on :is(main,.wrap,.foot) .back,html.dk-on :is(main,.wrap,.foot) i{color:var(--dkr)!important}
+
+/* ---- الأزرار والحقول ---- */
+html.dk-on :is(main,.wrap,.foot) button{background:var(--dkcard2)!important;color:var(--dkb)!important;border-color:var(--dkline)!important}
+html.dk-on :is(main,.wrap,.foot) button.btn,html.dk-on :is(main,.wrap,.foot) a.btn{background:#b3141c!important;color:#fff!important;border-color:#b3141c!important}
+html.dk-on :is(main,.wrap,.foot) .danger,html.dk-on :is(main,.wrap,.foot) button.alt{background:var(--dkcard2)!important;color:var(--dkr)!important;border-color:var(--dkline)!important}
+html.dk-on :is(main,.wrap,.foot) #menu button.on,html.dk-on :is(main,.wrap,.foot) .side button.on{background:#12351f!important;color:#8FE8B2!important;border-color:var(--dkacc)!important}
+html.dk-on input,html.dk-on select,html.dk-on textarea{background:#fff!important;color:#0b1622!important;border-color:#cfd9e1!important}
+
+/* ---- شريط الأشكال + الفوتر ---- */
+html.dk-on #fxTheme,html.dk-on #fxTheme .fxt-b{background:var(--dkcard2)!important;color:var(--dkb)!important;border-color:var(--dkline)!important}
+html.dk-on #fxTheme .fxt-b.on,html.dk-on #fxtog{background:#146b39!important;color:#fff!important;border-color:#27c07a!important}
+html.dk-on :is(main,.wrap,.foot) .ubtn,html.dk-on :is(main,.wrap,.foot) button.ubtn{background:#146b39!important;color:#fff!important}
+html.dk-on footer{color:var(--dkm)!important}
+
+/* ---- المعاينة والورقة: أبيض بنص أسود ---- */
+html.dk-on #pv .pvbar,html.dk-on #pv .pzbar{background:#fff!important;color:#0b1622!important}
+html.dk-on #pv .pvbar b{color:#0b1622!important}
+html.dk-on #paper{background:#fff!important;color:#000!important}
+/* شيبس برة الحاويات (لائحة الجزاءات: الشكل التوضيحي فوق الجدول) */
+html.dk-on .chip.c-merge{background:#1b2733!important;color:#A8BCCD!important;border-color:#2a3d4f!important}
+html.dk-on .chip.c-red{background:#3a1a1c!important;color:#FF9AA2!important;border-color:#5c2a2e!important}
+html.dk-on .chip.c-amber{background:#33280f!important;color:#F0C46A!important;border-color:#4d3c17!important}
+html.dk-on .chip.c-grey{background:#1b2733!important;color:#B9C6D2!important;border-color:#2a3d4f!important}
+html.dk-on .chip.c-hand{background:#12302a!important;color:#8FE0C0!important;border-color:#1f4a3f!important}
+/* لائحة الجزاءات: صفوف العناوين والعمود الثابت لازم يبقوا معتمين */
+html.dk-on :is(main,.wrap,.foot) tr.sec td{background:var(--dkcard2)!important;color:var(--dkh)!important;border-color:var(--dkline)!important}
+html.dk-on :is(main,.wrap,.foot) thead th{background:var(--dkcard)!important;color:var(--dkh)!important;border-color:var(--dkline)!important}
+html.dk-on :is(main,.wrap,.foot) td.vtext.sticky{background:var(--dkcard)!important}
+html.dk-on :is(main,.wrap,.foot) tr.vrow.flag td.vtext.sticky{background:#2a2213!important}
+html.dk-on :is(main,.wrap,.foot) thead th{position:sticky;z-index:9}
+html.dk-on :is(main,.wrap,.foot) td.vtext.sticky{z-index:8}
+html.dk-on body footer,html.dk-on body footer *{color:#A8BCCD!important}

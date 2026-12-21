@@ -43,7 +43,7 @@ html,body{margin:0;height:100%;background:#0b2036;font-family:"Segoe UI",Tahoma,
 #hint{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);z-index:10;background:rgba(15,42,71,.85);color:#fff;
   font-size:11.5px;padding:6px 12px;border-radius:999px}
 @media (prefers-reduced-motion:reduce){#wrap,.arch,.door,.inner .t,.inner .s,.inner .n,#intro.out{animation:none!important;opacity:1!important;transform:none!important}}
-</style></head><body>
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f9e3b0"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"></head><body>
 <iframe id="frame" src="index.html" title="الصفحة الرئيسية"></iframe>
 <div id="intro">
   <div class="archwrap" id="wrap">
@@ -90,4 +90,4 @@ html,body{margin:0;height:100%;background:#0b2036;font-family:"Segoe UI",Tahoma,
     if(seen) done(); else play(false);
   }
 })();
-</script><script>window.FXB="20261219-2003";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612200835" defer></script></body></html>
+</script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script></body></html>
