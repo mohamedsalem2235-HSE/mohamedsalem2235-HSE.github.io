@@ -170,6 +170,9 @@
     + 'html,body{overflow-x:clip!important}'
     /* وضع QR: من غير مبدّل الأشكال ولا التابات، والزرار جوه الهيدر جنب ☰ */
     + 'html.fx-qr #fxTheme,html.fx-qr #fxtog{display:none!important}'
+    + 'html.fx-qr #fxMenu,html.fx-qr .bkbar{display:none!important;visibility:hidden!important}'
+    + 'html.fx-qr #fxback#fxback#fxback,html.fx-qr.fx-inner #fxback#fxback#fxback{display:none!important;visibility:hidden!important}'
+    + 'html.fx-qr .top .brand{pointer-events:none}'
     + 'html.fx-qr #fxbackSp{display:none!important;height:0!important}'
     + 'html.fx-qr .bkbar{display:none!important}'
     + 'html.fx-qr #fxback#fxback{top:15px!important;left:47px!important;right:auto!important;height:27px!important;'
