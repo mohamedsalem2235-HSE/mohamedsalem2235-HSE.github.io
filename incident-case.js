@@ -138,22 +138,22 @@
       '.ic-sub{font-size:13px;color:#5B7285;margin:0 0 12px}' +
       '.ic-ta{width:100%;box-sizing:border-box;border:1px solid #cfd9e1;border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;line-height:1.7;min-height:96px;resize:vertical;direction:rtl}' +
       '.ic-lbl{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}' +
-      '.ic-types{display:flex;flex-wrap:wrap;gap:7px}' +
-      '.ic-tb{border:1px solid #d5dee3;background:#fff;color:#0b1622;border-radius:9px;padding:8px 12px;font:inherit;font-size:13.5px;cursor:pointer}' +
-      '.ic-tb.on{background:#b3141c;border-color:#b3141c;color:#fff;font-weight:600}' +
+      '.ic-types{display:block}' +
+      '.ic-tb{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;box-sizing:border-box;min-height:58px;padding:8px 6px;border:1.5px solid #cfd9e1;border-radius:10px;background:#fff;color:#0b1622;font:inherit;font-size:12.5px;font-weight:600;line-height:1.3;cursor:pointer}' +
+      '.ic-tb.on{background:#b3141c;border-color:#b3141c;color:#fff;font-weight:700}@media(min-width:601px){.ic-tb{font-size:13px;padding:8px 10px;min-height:54px}}' +
       '.ic-qs{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}' +
       '@media(max-width:760px){.ic-qs{grid-template-columns:1fr}}' +
       '.ic-q{border:1px solid #e6eef4;border-radius:11px;padding:10px 11px;margin:0 0 9px;background:#fbfdfe}' +
       '.ic-qt{font-size:14px;margin:0 0 8px;color:#22303a}' +
       '.ic-qrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}' +
-      '.ic-qa{display:flex;gap:6px}' +
-      '.ic-ab{border:1px solid #d5dee3;background:#fff;color:#3b4d5a;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}' +
+      '.ic-qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}' +
+      '.ic-ab{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;box-sizing:border-box;min-height:42px;border:1.5px solid #cfd9e1;background:#fff;color:#3b4d5a;border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;line-height:1.3;cursor:pointer}' +
       '.ic-ab.on.yes{background:#e8f6ee;border-color:#8ecfaa;color:#1a7f45;font-weight:600}' +
       '.ic-ab.on.no{background:#fdeceb;border-color:#eeb3ae;color:#b3141c;font-weight:600}' +
       '.ic-ab.on.unclear{background:#fff6e5;border-color:#f0d9a8;color:#8a6d3b;font-weight:600}' +
       '.ic-row2{display:grid;grid-template-columns:2fr 1fr;gap:10px}@media(max-width:600px){.ic-row2{grid-template-columns:1fr}}' +
-      '.ic-cls{margin:0 0 10px}' +
-      '.ic-sel{width:100%;box-sizing:border-box;border:1px solid #d5dee3;border-radius:8px;padding:8px 10px;font:inherit;font-size:13.5px;background:#fff;direction:rtl}' +
+      '.ic-cls{grid-template-columns:1fr 1fr;margin:0 0 10px}' +
+      '.ic-sel{width:100%;box-sizing:border-box;min-height:46px;border:1.5px solid #cfd9e1;border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px;background:#fff;direction:rtl}' +
       '.ic-in{width:100%;box-sizing:border-box;border:1px solid #cfd9e1;border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;direction:rtl}' +
       '.ic-qrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%;box-sizing:border-box}' +
       '.ic-note-in{flex:1 1 160px!important;width:auto!important;min-width:0;box-sizing:border-box;border:1px solid #d5dee3;border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;direction:rtl}' +
@@ -214,7 +214,48 @@
     h += '<div class="ic-hint">إجابة «مش واضح» مش بتتحول لسبب في أي موديل — بتتسجل كحاجة محتاجة تسأل عنها في التحقيق.</div>';
     h += '</div>';
     host.innerHTML = h;
+    packTypes(host);
   }
+
+  /* توزيع أزرار «نوع الحادثة»: عدد ثابت في السطر حسب عرض الشاشة،
+     والأزرار في السطر الواحد بعرض واحد متساوي، وآخر سطر بيتملي لآخره. */
+  function packBox(box) {
+    if (!box) return;
+    var btns = [].slice.call(box.querySelectorAll('.ic-tb'));
+    if (!btns.length) return;
+    var olds = [].slice.call(box.querySelectorAll('.ic-trow'));
+    if (olds.length) {
+      btns.forEach(function (b) { box.appendChild(b); });
+      olds.forEach(function (r) { if (r.parentNode) r.parentNode.removeChild(r); });
+    }
+    btns.forEach(function (b) { b.style.width = ''; b.style.flex = ''; });
+    var cs = getComputedStyle(box);
+    var gap = parseFloat(cs.columnGap || cs.gap || '8') || 8;
+    var W = Math.round(box.clientWidth);
+    if (!W) return;
+    var per = W <= 600 ? 3 : (W <= 900 ? 4 : 5);
+    var rows = [];
+    for (var i = 0; i < btns.length; i += per) rows.push(btns.slice(i, i + per));
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (r, ri) {
+      var d = document.createElement('div');
+      d.className = 'ic-trow';
+      d.style.cssText = 'display:flex;gap:' + gap + 'px;margin:0 0 ' + (ri === rows.length - 1 ? 0 : gap) + 'px';
+      var w = Math.floor((W - gap * (r.length - 1)) / r.length);
+      r.forEach(function (b) { b.style.flex = '0 0 auto'; b.style.width = w + 'px'; d.appendChild(b); });
+      frag.appendChild(d);
+    });
+    box.innerHTML = '';
+    box.appendChild(frag);
+  }
+  function packTypes(host) { if (host) packBox(host.querySelector('.ic-types')); }
+  var _packT = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(_packT);
+    _packT = setTimeout(function () {
+      [].slice.call(document.querySelectorAll('.ic-types')).forEach(packBox);
+    }, 150);
+  });
 
   function onInput(e) {
     var t = e.target;

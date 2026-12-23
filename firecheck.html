@@ -261,6 +261,17 @@ document.querySelectorAll('.acts .sh').forEach(function(b){
     <div class="sec">مسح سجل الشهر كله</div>
     <div class="dmnote">بيمسح كل فحوصات الشهر المختار من السجل (حقيقي وتجريبي). الحصر نفسه وأكواد الطفايات مش بيتأثروا. مفيش رجوع بعد المسح.</div>
     <div class="dmbtn"><button type="button" class="dm-b danger" id="wipeBtn">مسح سجل الشهر المختار</button></div>
+    <div id="wipeConfirm" hidden style="margin-top:12px;border:1.5px solid #e7b4b4;background:#fdecec;border-radius:12px;padding:12px">
+      <div style="font-weight:800;font-size:13.5px;color:#9b1c1c;margin-bottom:6px">تأكيد المسح</div>
+      <div id="wipeWarn" style="font-size:13px;line-height:1.75;color:#4a2a2a;margin-bottom:8px"></div>
+      <label for="wipeCode" style="display:block;font-size:12.5px;font-weight:700;color:#5b6b73;margin-bottom:4px">كود المسح</label>
+      <input id="wipeCode" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="••••" style="width:100%;max-width:200px;padding:10px 12px;font-size:16px;border:1px solid #b9c4cf;border-radius:10px;font-family:inherit;background:#fff">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button type="button" class="dm-b danger" id="wipeGo">تأكيد المسح نهائيًا</button>
+        <button type="button" class="dm-b" id="wipeCancel">إلغاء</button>
+      </div>
+      <div class="dmmsg" id="wipeMsg2"></div>
+    </div>
     <div class="dmmsg" id="wipeMsg"></div>
   </div>
   <div class="box" id="dmc">
@@ -580,17 +591,43 @@ draw();
       });
     });
     if (pm) pm.addEventListener('change', loadRecs);
-    var wb = el('wipeBtn'), wm = el('wipeMsg');
+    var wb = el('wipeBtn'), wm = el('wipeMsg'), wc = el('wipeConfirm'), ww = el('wipeWarn'),
+        wcd = el('wipeCode'), wg = el('wipeGo'), wx = el('wipeCancel'), wm2 = el('wipeMsg2');
+    function wipeClose() { if (wc) wc.hidden = true; if (wcd) wcd.value = ''; if (wm2) wm2.textContent = ''; }
     if (wb) wb.addEventListener('click', function () {
-      if (!confirm('مسح كل فحوصات الشهر ' + mon() + ' من السجل؟ مفيش رجوع.')) return;
-      if (!confirm('تأكيد أخير: هيتحذف كل سجل الشهر ' + mon() + ' (حقيقي وتجريبي). متأكد؟')) return;
-      wb.disabled = true; wb.textContent = 'بيمسح…';
-      fetch('fxapi/wipe?m=' + encodeURIComponent(mon()), { method: 'POST' }).then(function (r) { return r.json(); }).then(function (j) {
-        wb.disabled = false; wb.textContent = 'مسح سجل الشهر المختار';
-        if (wm) wm.textContent = 'اتمسح ' + ((j && j.deleted) || 0) + ' فحص من سجل ' + mon() + '.';
-        loadRecs();
-        if (typeof loadStats === 'function') loadStats();
-      }).catch(function () { wb.disabled = false; wb.textContent = 'مسح سجل الشهر المختار'; if (wm) wm.textContent = 'ما قدرناش نمسح. جرّب تاني.'; });
+      if (!wc) return;
+      if (ww) ww.textContent = 'هيتحذف كل سجل شهر ' + mon() + ' (حقيقي وتجريبي). مفيش رجوع بعد التأكيد. اكتب كود المسح عشان تكمل.';
+      if (wm2) wm2.textContent = '';
+      if (wcd) wcd.value = '';
+      wc.hidden = false;
+      if (wcd) setTimeout(function () { try { wcd.focus(); } catch (e) {} }, 60);
+    });
+    if (wx) wx.addEventListener('click', wipeClose);
+    if (wg) wg.addEventListener('click', function () {
+      var code = ((wcd && wcd.value) || '').trim();
+      if (!code) { if (wm2) wm2.textContent = 'اكتب كود المسح الأول.'; return; }
+      wg.disabled = true; var oldTxt = wg.textContent; wg.textContent = 'بيمسح…';
+      if (wm2) wm2.textContent = '';
+      fetch('fxapi/wipe?m=' + encodeURIComponent(mon()) + '&c=' + encodeURIComponent(code), { method: 'POST' })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          wg.disabled = false; wg.textContent = oldTxt;
+          if (res.ok && res.j && res.j.ok) {
+            if (wcd) wcd.value = '';
+            if (wc) wc.hidden = true;
+            if (wm2) wm2.textContent = '';
+            if (wm) wm.textContent = 'اتمسح ' + ((res.j.deleted) || 0) + ' فحص من سجل ' + mon() + '.';
+            loadRecs();
+            if (typeof loadStats === 'function') loadStats();
+          } else {
+            if (wm2) wm2.textContent = (res.j && res.j.error) || 'الكود غلط. مفيش أي حاجة اتحذفت.';
+            if (wcd) wcd.value = '';
+          }
+        })
+        .catch(function () {
+          wg.disabled = false; wg.textContent = oldTxt;
+          if (wm2) wm2.textContent = 'ما قدرناش نوصل للسيرفر. مفيش أي حاجة اتحذفت.';
+        });
     });
     var xb = el('pxls'), xs = el('pxlsSt');
     if (xb) xb.addEventListener('click', function () {

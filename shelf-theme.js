@@ -46,7 +46,7 @@
     { n: 'الطفايات', i: 'extinguisher', h: 'firecheck.html', m: 'الطفايات' },
     { n: 'السجلات', i: 'folder', h: 'records.html', m: 'سجلات' },
     { n: 'الإجراءات', i: 'flow', h: 'proc-forms.html', m: 'الإجراءات' },
-    { n: 'الجزاءات', i: 'gavel', h: 'la7a.html', m: 'الجزاءات' },
+    { n: 'لائحة الجزاءات', i: 'gavel', h: 'la7a.html', m: 'لائحة الجزاءات' },
     { n: 'الملاحظات', i: 'note', h: 'https://hse-tools.mohamed-salem2235.workers.dev/', m: 'الملاحظات' },
     { n: 'واتساب', i: 'chat', h: 'whatsapp.html', m: 'واتساب' },
     { n: 'مهامي', i: 'tasks', h: 'tasks.html', m: 'مهامي' },
@@ -864,7 +864,7 @@
     'dashboard.html': '\u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062a', 'forms.html': '\u0627\u0644\u0646\u0645\u0627\u0630\u062c',
     'training.html': '\u0627\u0644\u062a\u062f\u0631\u064a\u0628', 'firecheck.html': '\u0627\u0644\u0637\u0641\u0627\u064a\u0627\u062a',
     'records.html': '\u0627\u0644\u0633\u062c\u0644\u0627\u062a', 'proc-forms.html': '\u0627\u0644\u0625\u062c\u0631\u0627\u0621\u0627\u062a',
-    'la7a.html': '\u0627\u0644\u062c\u0632\u0627\u0621\u0627\u062a', 'whatsapp.html': '\u0648\u0627\u062a\u0633\u0627\u0628',
+    'la7a.html': '\u0644\u0627\u0626\u062d\u0629 \u0627\u0644\u062c\u0632\u0627\u0621\u0627\u062a', 'whatsapp.html': '\u0648\u0627\u062a\u0633\u0627\u0628',
     'tasks.html': '\u0645\u0647\u0627\u0645\u064a', 'audit.html': '\u0633\u062c\u0644 \u0627\u0644\u062f\u062e\u0648\u0644',
     'checklist.html': '\u0627\u0644\u0642\u0627\u0646\u0648\u0646'
   };
