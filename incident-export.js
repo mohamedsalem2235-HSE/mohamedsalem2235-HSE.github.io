@@ -88,20 +88,28 @@
     /* 1) الحادثة */
     var typeLabel = '';
     (TX().incidentTypes || []).forEach(function (x) { if (x.id === c.type) typeLabel = x.ar; });
+    var TXX = TX();
+    var isInj = c.cls === 'injury';
+    var clsKnown = false;
+    (TXX.classifications || []).forEach(function (x) { if (x.id === c.cls) clsKnown = true; });
+    var clsLbl = c.cls ? (clsKnown ? label(TXX.classifications, c.cls) : 'غير محدد') : '';
+    var sevLbl = isInj ? label(TXX.severities, c.sev || c.injury) : 'N/A';
+    var natLbl = isInj ? label(TXX.injuryTypes, c.nature) : 'N/A';
+    var bodyLbl = isInj ? label(TXX.bodyParts, c.body) : 'N/A';
     var rows = [
       [H('تقرير حادثة — تحليل كامل')],
       [],
       [H('العنوان'), c.title || ''],
       [H('التاريخ'), c.date || ''],
       [H('نوع الحادثة'), typeLabel],
-      [H('تصنيف الحادث'), label(TX().classifications, c.cls)],
-      [H('نوع الإصابة'), label(TX().injuryTypes, c.injury)],
-      [H('العضو المصاب'), label(TX().bodyParts, c.body)],
-      [H('طبيعة الإصابة'), label(TX().injuryTypes, c.nature)],
-      [],
-      [H('تفاصيل الحادثة')],
-      [c.details || '']
+      [H('تصنيف الحادث'), clsLbl],
+      [H('نوع الإصابة'), sevLbl],
+      [H('العضو المصاب'), bodyLbl],
+      [H('طبيعة الإصابة'), natLbl]
     ];
+    if (c.cls === 'damage_only') rows.push([H('نوع الضرر'), label(TXX.damageTypes, c.dmg)]);
+    if (c.cls === 'environmental') rows.push([H('نوع الحادث البيئي'), label(TXX.envTypes, c.env)]);
+    rows.push([], [H('تفاصيل الحادثة')], [c.details || '']);
     sheets.push({ name: 'الحادثة', cols: [24, 90], rows: rows });
 
     /* 2) أسئلة النوع */

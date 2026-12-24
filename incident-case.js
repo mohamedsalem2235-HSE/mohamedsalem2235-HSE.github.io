@@ -64,7 +64,7 @@
 
   var S = null, host = null, listeners = [];
 
-  function blank() { return { title: '', date: '', details: '', type: '', qa: {}, cls: '', injury: '', body: '', nature: '' }; }
+  function blank() { return { title: '', date: '', details: '', type: '', qa: {}, cls: '', sev: '', dmg: '', env: '', injury: '', body: '', nature: '' }; }
   /* قايمة الأنواع المدمجة (الأداة + تطبيق التصنيف + قانون العمل) من ملف التصنيف، مع أسئلة كل نوع */
   var LIST = null;
   function typesList() {
@@ -75,7 +75,7 @@
     TYPES.forEach(function (t) { byId[t.id] = t; });
     LIST = TX.incidentTypes.map(function (x) {
       var base = byId[x.tool] || byId.other || TYPES[TYPES.length - 1];
-      return { id: x.id, label: x.ar, qs: base.qs };
+      return { id: x.id, label: x.ar, en: x.en, ar: x.ar, qs: base.qs };
     });
     return LIST;
   }
@@ -139,8 +139,9 @@
       '.ic-ta{width:100%;box-sizing:border-box;border:1px solid #cfd9e1;border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;line-height:1.7;min-height:96px;resize:vertical;direction:rtl}' +
       '.ic-lbl{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}' +
       '.ic-types{display:block}' +
-      '.ic-tb{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;box-sizing:border-box;min-height:58px;padding:8px 6px;border:1.5px solid #cfd9e1;border-radius:10px;background:#fff;color:#0b1622;font:inherit;font-size:12.5px;font-weight:600;line-height:1.3;cursor:pointer}' +
-      '.ic-tb.on{background:#b3141c;border-color:#b3141c;color:#fff;font-weight:700}@media(min-width:601px){.ic-tb{font-size:13px;padding:8px 10px;min-height:54px}}' +
+      '.ic-tb{display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:center;text-align:center;width:100%;box-sizing:border-box;min-height:58px;padding:8px 6px;border:1.5px solid #cfd9e1;border-radius:10px;background:#fff;color:#0b1622;font:inherit;font-size:12.5px;font-weight:600;line-height:1.3;cursor:pointer}' +
+      '.ic-en{white-space:nowrap;font-size:11px}.ic-enb{display:block;font-size:11px;font-weight:600;opacity:.92;margin-top:2px;direction:ltr;unicode-bidi:isolate;text-align:center}' +
+      '.ic-tb.on{background:#15803d;border-color:#0d5c2b;color:#fff;font-weight:700}.ic-tb.on:hover{background:#0d5c2b}@media(min-width:601px){.ic-tb{font-size:13px;padding:8px 10px;min-height:54px}}' +
       '.ic-qs{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}' +
       '@media(max-width:760px){.ic-qs{grid-template-columns:1fr}}' +
       '.ic-q{border:1px solid #e6eef4;border-radius:11px;padding:10px 11px;margin:0 0 9px;background:#fbfdfe}' +
@@ -166,6 +167,14 @@
   function paint() {
     style();
     var t = typeById(S.type);
+    function btnInner(ar, en) {
+      if (!en) return esc(ar);
+      return esc(ar) + ' <span class="ic-en">\u2014 ' + esc(String(en).replace(/-/g, '\u2011')) + '</span>';
+    }
+    function btnInnerWrap(ar, en) {
+      if (!en) return esc(ar);
+      return esc(ar) + '<span class="ic-enb">\u2014 ' + esc(String(en).replace(/-/g, '\u2011')) + '</span>';
+    }
     var h = '';
     h += '<div class="ic-card"><h3>الحادثة</h3>';
     h += '<p class="ic-sub">تكتب هنا مرة واحدة. نفس التفاصيل والنوع والإجابات بيستخدموها كل الموديلات (عظمة السمكة، لماذا-لماذا، شجرة الأعطال، ربطة العنق).</p>';
@@ -177,7 +186,7 @@
     h += '<textarea class="ic-ta" id="ic-details" placeholder="اكتب الحادثة بالتفصيل: إيه اللي حصل، إمتى وفين، مين كان موجود، وإيه اللي كان شغال قبلها وإيه اللي اتغير.">' + esc(S.details) + '</textarea>';
     h += '<span class="ic-lbl">نوع الحادثة</span><div class="ic-types">';
     typesList().forEach(function (x) {
-      h += '<button type="button" class="ic-tb' + (S.type === x.id ? ' on' : '') + '" data-type="' + x.id + '">' + esc(x.label) + '</button>';
+      h += '<button type="button" class="ic-tb' + (S.type === x.id ? ' on' : '') + '" data-type="' + x.id + '">' + btnInnerWrap(x.label, x.en) + '</button>';
     });
     h += '</div>';
     if (t) {
@@ -190,14 +199,43 @@
         });
         return o;
       }
-      h += '<div class="ic-row2 ic-cls">' +
-        '<div><span class="ic-lbl">تصنيف الحادث</span><select class="ic-sel" data-f="cls">' + opts(TX.classifications, S.cls) + '</select></div>' +
-        '<div><span class="ic-lbl">طبيعة الإصابة</span><select class="ic-sel" data-f="nature">' + opts(TX.injuryTypes, S.nature) + '</select></div>' +
-        '</div>' +
-        '<div class="ic-row2 ic-cls">' +
-        '<div><span class="ic-lbl">نوع الإصابة</span><select class="ic-sel" data-f="injury">' + opts(TX.injuryTypes, S.injury) + '</select></div>' +
-        '<div><span class="ic-lbl">العضو المصاب</span><select class="ic-sel" data-f="body">' + opts(TX.bodyParts, S.body) + '</select></div>' +
-        '</div>';
+      function btn(attr, id, cur, label, en) {
+        return '<button type="button" class="ic-tb' + (cur === id ? ' on' : '') + '" ' + attr + '="' + id + '">' + btnInner(label, en) + '</button>';
+      }
+      function btnList(list, attr, cur) {
+        var o = '';
+        (list || []).forEach(function (x) { o += btn(attr, x.id, cur, x.ar, x.en); });
+        return o;
+      }
+      /* ١) تصنيف الحادث */
+      h += '<span class="ic-lbl">تصنيف الحادث</span><div class="ic-types" data-per="4" data-per-m="2">' +
+        btnList(TX.classifications, 'data-cls', S.cls) + '</div>';
+      /* ٢) الحقول اللي بتظهر بالتبعية */
+      if (S.cls === 'injury') {
+        h += '<span class="ic-lbl">نوع الإصابة</span><div class="ic-types" data-per="2">' +
+          btnList(TX.severities, 'data-sev', S.sev) + '</div>';
+        if (S.sev) {
+          var natList = TX.injuryTypes || [];
+          if (S.sev === 'fac') {
+            natList = (TX.facNature || []).map(function (id) {
+              for (var k = 0; k < natList.length; k++) if (natList[k].id === id) return natList[k];
+              return null;
+            }).filter(Boolean);
+          }
+          h += '<div class="ic-row2 ic-cls">' +
+            '<div><span class="ic-lbl">طبيعة الإصابة</span><select class="ic-sel" data-f="nature">' + opts(natList, S.nature) + '</select></div>' +
+            '<div><span class="ic-lbl">الجزء المصاب</span><select class="ic-sel" data-f="body">' + opts(TX.bodyParts, S.body) + '</select></div>' +
+            '</div>';
+        }
+      } else if (S.cls === 'damage_only') {
+        h += '<span class="ic-lbl">نوع الضرر</span><div class="ic-types" data-per="2">' +
+          btnList(TX.damageTypes, 'data-dmg', S.dmg) + '</div>';
+      } else if (S.cls === 'environmental') {
+        h += '<span class="ic-lbl">نوع الحادث البيئي</span><div class="ic-types" data-per="2">' +
+          btnList(TX.envTypes, 'data-env', S.env) + '</div>';
+      } else if (S.cls === 'near_miss') {
+        h += '<div class="ic-hint">حادث وشيك: مفيش إصابة ولا ضرر، فمش هيظهر أي حقل تاني.</div>';
+      }
       h += '<span class="ic-lbl">أسئلة النوع ده</span><div class="ic-qs">';
       t.qs.forEach(function (q, i) {
         var a = qa.ans[i] || '';
@@ -233,7 +271,10 @@
     var gap = parseFloat(cs.columnGap || cs.gap || '8') || 8;
     var W = Math.round(box.clientWidth);
     if (!W) return;
-    var per = W <= 600 ? 3 : (W <= 900 ? 4 : 5);
+    var perAttr = parseInt(box.getAttribute('data-per') || '0', 10);
+    var perM = parseInt(box.getAttribute('data-per-m') || '0', 10);
+    var per = perAttr > 0 ? perAttr : (W <= 600 ? 3 : (W <= 900 ? 4 : 5));
+    if (perM > 0 && W <= 600) per = perM;
     var rows = [];
     for (var i = 0; i < btns.length; i += per) rows.push(btns.slice(i, i + per));
     var frag = document.createDocumentFragment();
@@ -241,14 +282,21 @@
       var d = document.createElement('div');
       d.className = 'ic-trow';
       d.style.cssText = 'display:flex;gap:' + gap + 'px;margin:0 0 ' + (ri === rows.length - 1 ? 0 : gap) + 'px';
-      var w = Math.floor((W - gap * (r.length - 1)) / r.length);
-      r.forEach(function (b) { b.style.flex = '0 0 auto'; b.style.width = w + 'px'; d.appendChild(b); });
+      r.forEach(function (b) { b.style.flex = '1 1 0'; b.style.width = 'auto'; b.style.minWidth = '0'; d.appendChild(b); });
+      for (var sp = r.length; sp < per; sp++) {
+        var ph = document.createElement('div');
+        ph.className = 'ic-ph';
+        ph.setAttribute('aria-hidden', 'true');
+        ph.style.cssText = 'flex:1 1 0;min-width:0;visibility:hidden';
+        d.appendChild(ph);
+      }
       frag.appendChild(d);
     });
     box.innerHTML = '';
     box.appendChild(frag);
   }
-  function packTypes(host) { if (host) packBox(host.querySelector('.ic-types')); }
+  function packTypes(host) { if (host) [].slice.call(host.querySelectorAll('.ic-types')).forEach(packBox); }
+  window.addEventListener('resize', function () { packTypes(document); }, { passive: true });
   var _packT = null;
   window.addEventListener('resize', function () {
     clearTimeout(_packT);
@@ -284,6 +332,25 @@
       S.type = ty;
       save(); paint(); fire(); return;
     }
+    var cl = b.getAttribute('data-cls');
+    if (cl) {
+      if (S.cls !== cl) {
+        /* أي اختيارات قديمة تحت التصنيف تتشال */
+        S.sev = ''; S.dmg = ''; S.env = ''; S.nature = ''; S.body = '';
+      }
+      S.cls = cl;
+      save(); paint(); fire(); return;
+    }
+    var sv = b.getAttribute('data-sev');
+    if (sv) {
+      if (S.sev !== sv) S.nature = '';
+      S.sev = sv; S.injury = sv;
+      save(); paint(); fire(); return;
+    }
+    var dm = b.getAttribute('data-dmg');
+    if (dm) { S.dmg = dm; save(); paint(); fire(); return; }
+    var ev = b.getAttribute('data-env');
+    if (ev) { S.env = ev; save(); paint(); fire(); return; }
     var v = b.getAttribute('data-ans');
     if (v) {
       var t = typeById(S.type);
@@ -327,15 +394,25 @@
         return '';
       }
       var meta = [];
-      if (S.cls) meta.push('تصنيف الحادث: ' + lab(TX.classifications, S.cls));
-      if (S.injury) meta.push('نوع الإصابة: ' + lab(TX.injuryTypes, S.injury));
-      if (S.body) meta.push('العضو المصاب: ' + lab(TX.bodyParts, S.body));
-      if (S.nature) meta.push('طبيعة الإصابة: ' + lab(TX.injuryTypes, S.nature));
+      if (S.cls) meta.push('تصنيف الحادث: ' + (lab(TX.classifications, S.cls) || 'غير محدد'));
+      if (S.cls === 'injury') {
+        if (S.sev) meta.push('نوع الإصابة: ' + lab(TX.severities, S.sev));
+        if (S.nature) meta.push('طبيعة الإصابة: ' + lab(TX.injuryTypes, S.nature));
+        if (S.body) meta.push('الجزء المصاب: ' + lab(TX.bodyParts, S.body));
+      } else if (S.cls === 'damage_only') {
+        if (S.dmg) meta.push('نوع الضرر: ' + lab(TX.damageTypes, S.dmg));
+        meta.push('طبيعة الإصابة: N/A | الجزء المصاب: N/A');
+      } else if (S.cls === 'environmental') {
+        if (S.env) meta.push('نوع الحادث البيئي: ' + lab(TX.envTypes, S.env));
+        meta.push('طبيعة الإصابة: N/A | الجزء المصاب: N/A');
+      } else if (S.cls === 'near_miss') {
+        meta.push('طبيعة الإصابة: N/A | الجزء المصاب: N/A');
+      }
       var details = S.details || '';
       if (meta.length) details += (details ? '\n\n' : '') + '[' + meta.join(' | ') + ']';
       return {
         details: details, type: S.type || '', typeLabel: t ? t.label : '', answers: answers,
-        cls: S.cls || '', injury: S.injury || '', body: S.body || '', nature: S.nature || '',
+        cls: S.cls || '', sev: S.sev || '', dmg: S.dmg || '', env: S.env || '', injury: S.sev || '', body: S.body || '', nature: S.nature || '',
         clsLabel: lab(TX.classifications, S.cls), injuryLabel: lab(TX.injuryTypes, S.injury),
         bodyLabel: lab(TX.bodyParts, S.body), natureLabel: lab(TX.injuryTypes, S.nature)
       };

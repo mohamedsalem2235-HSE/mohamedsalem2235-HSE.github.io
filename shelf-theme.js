@@ -601,7 +601,13 @@
     }
     var bkEl = document.getElementById('fxback');
     if (bkEl) {
-      if (bkEl.parentNode !== host) host.appendChild(bkEl);
+      var bkHome = host;
+      try {
+        if (document.documentElement.classList.contains('fx-hub') && innerWidth >= 601) {
+          bkHome = document.getElementById('fxctl') || row || host;
+        }
+      } catch (e) {}
+      if (bkEl.parentNode !== bkHome) bkHome.appendChild(bkEl);
       bkEl.style.position = 'absolute';
       bkEl.style.left = '8px';
       bkEl.style.top = '46px';
@@ -954,6 +960,7 @@
     function placeBack() {
       var b = document.getElementById('fxback'), t = document.querySelector('.top');
       if (!b) return;
+      if (document.documentElement.classList.contains('fx-hub')) return;
       if (isQR) { b.style.top = '13px'; b.style.left = '52px'; return; }
       if (!t) { b.style.top = '8px'; return; }
       b.style.top = Math.round(t.getBoundingClientRect().bottom + 8) + 'px';
@@ -979,11 +986,12 @@
     } catch (e) {}
     if (!document.getElementById('fxback')) {
       var a = document.createElement('button');
-      a.type = 'button'; a.id = 'fxback'; a.className = 'bk';
+      a.type = 'button'; a.id = 'fxback'; a.className = 'bk fx-bk-hdr';
       a.setAttribute('aria-label', '\u0631\u062c\u0648\u0639');
       a.textContent = '\u2192 \u0631\u062c\u0648\u0639';
       a.addEventListener('click', function () { if (window.parent && window.parent !== window) { try { window.parent.postMessage({fxAppBack:true},'*'); } catch(e) {} return; } if (history.length > 1) history.back(); else location.href = 'index.html'; });
       (top || document.body).appendChild(a);
+
     }
   }
   function start() {
@@ -1011,9 +1019,42 @@
         }, true);
       }
     }
+    try {
+      if (document.querySelector('main .owner')) {
+        document.documentElement.classList.add('fx-hub');
+        var ctlHub = document.getElementById('fxctl'), bkHub = document.getElementById('fxback');
+        if (innerWidth >= 601 && ctlHub && bkHub && bkHub.parentNode !== ctlHub) ctlHub.appendChild(bkHub);
+      }
+    } catch (e) {}
+    /* زرار «⌂ الرئيسية» بيتحط جوه الهيدر جنب «رجوع»، مش شريط فوق الهيدر */
+    try {
+      var homeBk = document.querySelector('.bkbar .bk'), backBk = document.getElementById('fxback');
+      if (homeBk && backBk && backBk.parentNode) {
+        homeBk.classList.add('fx-home-bk');
+        if (homeBk.parentNode !== backBk.parentNode || homeBk.previousSibling !== backBk) {
+          backBk.parentNode.insertBefore(homeBk, backBk.nextSibling);
+        }
+        var emptyBar = document.querySelector('.bkbar');
+        if (emptyBar) emptyBar.style.setProperty('display', 'none', 'important');
+      }
+    } catch (e) {}
+    var BKCSS = '#fxback.fx-bk-hdr#fxback.fx-bk-hdr{position:static!important;left:auto!important;right:auto!important;top:auto!important;'
+      + 'margin:2px auto 0 0!important;align-self:flex-start!important;box-shadow:none!important;'
+      + 'width:auto!important;min-width:0!important;height:36px!important;font-size:13.5px!important;line-height:1!important;'
+      + 'padding:0 14px!important;border-radius:999px!important;overflow:visible!important;white-space:nowrap!important}'
+      + '#fxback.fx-bk-hdr#fxback.fx-bk-hdr::before{content:none!important;display:none!important}'
+      + '#fxbackSp{display:none!important;height:0!important;margin:0!important;padding:0!important}'
+      + '@media print{#fxback{display:none!important}}'
+      /* الرئيسية: شبكة التابات تبقى على نفس محور الكروت */
+      + 'html.fx-hub .top{position:relative!important}'
+      + 'html.fx-hub .top nav{margin-left:auto!important;margin-right:auto!important;max-width:1060px!important}'
+      + 'html.fx-hub #fxctl{max-width:none!important}'
+      + '.fx-home-bk{background:#b3141c!important;color:#fff!important;border:0!important;border-radius:10px!important;'
+      + 'padding:0 14px!important;font:800 13px/1 inherit!important;height:36px!important;display:inline-flex!important;'
+      + 'align-items:center!important;gap:6px!important;white-space:nowrap!important;cursor:pointer!important;margin:0!important}';
     var st = document.createElement('style');
     st.id = 'fxThemeCss';
-    st.textContent = CSS;
+    st.textContent = CSS + BKCSS;
     document.head.appendChild(st);
     orderNav();
     if (get() === 'shelf') buildShelf();

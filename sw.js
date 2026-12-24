@@ -5,7 +5,7 @@
    - if the new cache is incomplete, the previous version's cache is kept and used as a fallback
    - a page that fails offline is looked up in every cache, by "page.html" and "/page"
    - an online page load tops up an incomplete cache in the background */
-var C = 'sinco-v20261221-1600';
+var C = 'sinco-v20261224-1536';
 
 var PAGES = ['/', '/index.html','/dashboard.html','/tools.html','/forms.html','/checklist.html',
   '/heat.html','/tasks.html','/risk.html','/records.html','/hazards.html','/observations.html',

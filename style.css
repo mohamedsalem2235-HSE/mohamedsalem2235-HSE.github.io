@@ -477,3 +477,18 @@ html.dk-on :is(main,.wrap,.foot) tr.vrow.flag td.vtext.sticky{background:#2a2213
 html.dk-on :is(main,.wrap,.foot) thead th{position:sticky;z-index:9}
 html.dk-on :is(main,.wrap,.foot) td.vtext.sticky{z-index:8}
 html.dk-on body footer,html.dk-on body footer *{color:#A8BCCD!important}
+
+/* ===== المحدد أخضر: اللون الأخضر معناه «ده اللي أنا اخترته»، والأحمر باقي لأزرار الإجراءات والعناوين ===== */
+:root{--sel:#15803d;--sel-d:#0d5c2b}
+.chip.on,#tabs .chip.on,.dt.on,.ib.on,.subtabs a.on,.stabs button.on,.rtabs button.on,
+.ia-tools a.on,.tk-t.on,.fchip.on,.lwt-b.on,.ic-tb.on{
+  background:var(--sel)!important;border-color:var(--sel-d)!important;color:#fff!important}
+.chip.on:hover,#tabs .chip.on:hover,.dt.on:hover,.subtabs a.on:hover,.stabs button.on:hover,
+.rtabs button.on:hover,.ia-tools a.on:hover,.tk-t.on:hover,.fchip.on:hover,.lwt-b.on:hover,.ic-tb.on:hover{
+  background:var(--sel-d)!important}
+html.dk-on .chip.on,html.dk-on #tabs .chip.on,html.dk-on .subtabs a.on,html.dk-on .stabs button.on,
+html.dk-on .rtabs button.on,html.dk-on .ia-tools a.on,html.dk-on .tk-t.on,html.dk-on .fchip.on,
+html.dk-on .lwt-b.on,html.dk-on .ic-tb.on,html.dk-on .dt.on,html.dk-on .ib.on{
+  background:#146b39!important;border-color:#27c07a!important;color:#fff!important}
+.chip{color:#0b1622}
+html.dk-on .chip{color:#dfe9f3}

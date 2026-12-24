@@ -43,61 +43,77 @@
 
   var CLASSIFICATIONS = [
     { id: 'injury', ar: 'إصابة', en: 'Injury' },
-    { id: 'damage_only', ar: 'ضرر بالممتلكات فقط', en: 'Damage-Only' },
+    { id: 'damage_only', ar: 'ضرر ممتلكات', en: 'Damage-Only' },
     { id: 'environmental', ar: 'حادث بيئي', en: 'Environmental' },
-    { id: 'near_miss', ar: 'حادث وشيك بدون إصابة', en: 'Near Miss' },
-    { id: 'lti', ar: 'إصابة غياب عن العمل (LTI)', en: 'LTI' },
-    { id: 'rwc', ar: 'إصابة عمل بديل (RWC)', en: 'RWC' },
-    { id: 'fac', ar: 'إسعافات أولية (FAC)', en: 'FAC' },
-    { id: 'mtc', ar: 'علاج طبي (MTC)', en: 'MTC' },
-    { id: 'asset', ar: 'تلف أصول (Assd)', en: 'Asset damage' }
+    { id: 'near_miss', ar: 'حادث وشيك', en: 'Near Miss' }
+  ];
+  /* نوع الإصابة (شدة الإصابة) — الأكواد الإنجليزية ثابتة للتصدير */
+  var SEVERITIES = [
+    { id: 'fac', ar: 'اصابة تتطلب عمل اسعافات اولية', en: 'FAC' },
+    { id: 'mtc', ar: 'اصابة تتطلب تدخل طبي وعلاج', en: 'MTC' },
+    { id: 'lti', ar: 'اصابة تتطلب وقت للتعافي', en: 'LTI' },
+    { id: 'rwc', ar: 'اصابة مقيدة للقيام بنفس العمل مرة اخري', en: 'RWC' }
+  ];
+  /* ضرر الممتلكات */
+  var DAMAGE_TYPES = [
+    { id: 'material', ar: 'فقد المواد', en: 'Material' },
+    { id: 'product', ar: 'فقد المنتجات', en: 'Product' },
+    { id: 'asset', ar: 'فقد (الاصول)المباني', en: 'Asset' },
+    { id: 'fire', ar: 'حريق', en: 'Fire' }
+  ];
+  /* الحادث البيئي */
+  var ENV_TYPES = [
+    { id: 'oil_spill', ar: 'انسكاب زيوت', en: 'Oil spillage' },
+    { id: 'chem_spill', ar: 'انسكاب مواد كيميائية', en: 'Chemical spillage' },
+    { id: 'sewage_spill', ar: 'انسكاب في الصرف', en: 'Sewage spillage' },
+    { id: 'air_pollution', ar: 'تلوث هواء', en: 'Air pollution' }
   ];
   var INJURY_TYPES = [
     { id: 'amputation', ar: 'بتر', en: 'Amputations' },
     { id: 'bruises', ar: 'كدمات', en: 'Bruises' },
-    { id: 'chem_burn', ar: 'حروق أو تآكل كيميائي', en: 'Chemical burns/corrosions' },
-    { id: 'cuts', ar: 'جروح قطعية', en: 'Cuts' },
-    { id: 'disability', ar: 'إعاقة', en: 'Disability' },
-    { id: 'fatality', ar: 'وفاة', en: 'Fatality' },
-    { id: 'fractures', ar: 'كسور', en: 'Fractures' },
-    { id: 'occupational', ar: 'أمراض مهنية', en: 'Occupational diseases' },
-    { id: 'soreness', ar: 'ألم أو وجع', en: 'Soreness, pain' },
-    { id: 'sprains', ar: 'التواء أو شد', en: 'Sprains/strains' },
-    { id: 'thermal', ar: 'حروق حرارية', en: 'Thermal burns' },
-    { id: 'asphyxiation', ar: 'اختناق', en: 'Asphyxiation' },
-    { id: 'electric', ar: 'صعق كهربائي', en: 'Electric Shock' },
-    { id: 'foreign', ar: 'جسم غريب', en: 'Foreign Body' },
-    { id: 'hearing', ar: 'فقد أو ضعف السمع', en: 'Hearing loss or impairment' },
-    { id: 'inflammation', ar: 'التهاب', en: 'Inflammation' },
-    { id: 'laceration', ar: 'تمزق جرحي', en: 'Laceration' },
-    { id: 'eye_loss', ar: 'فقد إحدى العينين', en: 'Loss of an eye' },
-    { id: 'stress', ar: 'إجهاد نفسي', en: 'Mental Stress' },
-    { id: 'multiple_phys', ar: 'إصابات جسدية متعددة فقط', en: 'Multiple Physical Injuries Only' },
-    { id: 'no_injury', ar: 'بدون إصابة جسدية', en: 'No Physical Injury' },
+    { id: 'chem_burn', ar: 'حروق كيميائية / التآكلات', en: 'Chemical burns/corrosions' },
+    { id: 'cuts', ar: 'الجروح الصغيرة', en: 'Cuts' },
+    { id: 'disability', ar: 'الاعاقة', en: 'Disability' },
+    { id: 'fatality', ar: 'الوفاة', en: 'Fatality' },
+    { id: 'fractures', ar: 'الكسور', en: 'Fractures' },
+    { id: 'occupational', ar: 'الأمراض المهنية', en: 'Occupational diseases' },
+    { id: 'soreness', ar: 'الوجع, الألم', en: 'Soreness, pain' },
+    { id: 'sprains', ar: 'الألتواءات', en: 'Sprains' },
+    { id: 'thermal', ar: 'الحروق بالحرارة', en: 'Thermal burns' },
+    { id: 'asphyxiation', ar: 'الاختناق', en: 'Asphyxiation' },
+    { id: 'electric', ar: 'الصدمة الكهربية', en: 'Electric Shock' },
+    { id: 'foreign', ar: 'دخول جسم غريب', en: 'Foreign Body' },
+    { id: 'hearing', ar: 'ضعف السمع او فقدانه', en: 'Hearing Loss or Impairment' },
+    { id: 'inflammation', ar: 'الالتهابات', en: 'Inflammation' },
+    { id: 'laceration', ar: 'التمزقات الجلدية', en: 'Laceration' },
+    { id: 'eye_loss', ar: 'فقد احدي العينين', en: 'Loss of an Eye' },
+    { id: 'stress', ar: 'الاجهاد العقلي', en: 'Mental Stress' },
+    { id: 'multiple_phys', ar: 'اصابات جسدية متعددة فقط', en: 'Multiple Physical Injuries Only' },
+    { id: 'no_injury', ar: 'بدون اصابات جسدية', en: 'No Physical Injury' },
     { id: 'mental_disorder', ar: 'اضطراب عقلي', en: 'Mental Disorder' }
   ];
+  /* القائمة القصيرة لطبيعة الإصابة لما نوع الإصابة «إسعافات أولية» */
+  var FAC_NATURE = ['bruises', 'thermal', 'cuts', 'soreness', 'sprains', 'inflammation', 'laceration'];
   var BODY_PARTS = [
-    { id: 'head', ar: 'الرأس', en: 'Head' },
-    { id: 'face', ar: 'الوجه', en: 'Face' },
-    { id: 'eye', ar: 'العين', en: 'Eye' },
-    { id: 'nose', ar: 'الأنف', en: 'Nose' },
-    { id: 'neck', ar: 'الرقبة', en: 'Neck' },
-    { id: 'shoulder', ar: 'الكتف', en: 'Shoulder' },
+    { id: 'ankle', ar: 'الكاحل', en: 'Ankle' },
     { id: 'arm', ar: 'الذراع', en: 'Arm' },
-    { id: 'wrist', ar: 'الرسغ', en: 'Wrist' },
-    { id: 'hand', ar: 'اليد', en: 'Hand' },
     { id: 'back', ar: 'الظهر', en: 'Back' },
-    { id: 'trunk', ar: 'الجذع', en: 'Trunk' },
-    { id: 'chest', ar: 'الصدر', en: 'Chest' },
-    { id: 'pelvis', ar: 'الحوض', en: 'Pelvis' },
-    { id: 'thigh', ar: 'الفخذ', en: 'Thigh' },
+    { id: 'body_systems', ar: 'اجهزة الجسم', en: 'Body systems' },
+    { id: 'eye', ar: 'العين', en: 'Eye' },
+    { id: 'face', ar: 'الوجه', en: 'Face' },
+    { id: 'foot', ar: 'القدم', en: 'Foot' },
+    { id: 'hand', ar: 'اليد', en: 'Hand' },
+    { id: 'head', ar: 'الرأس', en: 'Head' },
     { id: 'knee', ar: 'الركبة', en: 'Knee' },
     { id: 'leg', ar: 'الساق', en: 'Leg' },
-    { id: 'ankle', ar: 'الكاحل', en: 'Ankle' },
-    { id: 'foot', ar: 'القدم', en: 'Foot' },
-    { id: 'toe', ar: 'أصابع القدم', en: 'Toe, toenail' },
-    { id: 'body_systems', ar: 'أجهزة الجسم', en: 'Body systems' },
-    { id: 'multiple', ar: 'أماكن متعددة', en: 'Multiple' }
+    { id: 'multiple', ar: 'اماكن متعددة', en: 'Multiple' },
+    { id: 'neck', ar: 'الرقبة', en: 'Neck' },
+    { id: 'nose', ar: 'الأنف', en: 'Nose' },
+    { id: 'pelvis', ar: 'الحوض', en: 'Pelvis' },
+    { id: 'shoulder', ar: 'الكتف', en: 'Shoulder' },
+    { id: 'toe', ar: 'اصابع,اظافر القدم', en: 'Toe, toenail' },
+    { id: 'trunk', ar: 'الجذع', en: 'Trunk' },
+    { id: 'wrist', ar: 'الرسغ', en: 'Wrist' }
   ];
   /* نوع الحادث: دمج قايمة الأداة + قايمة تطبيق التصنيف + قايمة قانون العمل، بدون تكرار */
   var INCIDENT_TYPES = [
@@ -120,7 +136,11 @@
   window.INCIDENT_TAXONOMY = {
     rootCauses: RC,
     classifications: CLASSIFICATIONS,
+    severities: SEVERITIES,
+    damageTypes: DAMAGE_TYPES,
+    envTypes: ENV_TYPES,
     injuryTypes: INJURY_TYPES,
+    facNature: FAC_NATURE,
     bodyParts: BODY_PARTS,
     incidentTypes: INCIDENT_TYPES,
     rc: function (id) { return byId[id] || null; },
