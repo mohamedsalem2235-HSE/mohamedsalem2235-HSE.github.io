@@ -70,8 +70,9 @@
             if(match && match.pending && !unit.pending && raw && parseInt(raw,10)===wanted) match=unit;
           });
           var unit=exact||match;
-          if(!unit) return;
-          var values=[['النوع',unit.type],['السعة',unit.capacity],['المكان',unit.location],['الدور',unit.floor],['المنطقة',unit.zone]];
+          if(!unit){document.getElementById('state').textContent='الكود مش موجود في بيانات الحصر المحفوظة في النسخة دي.';return;}
+          var values=[['النوع',unit.type],['السعة',unit.capacity],['المكان',unit.location],['الدور',unit.floor],['المنطقة',unit.zone]].filter(function(pair){return pair[1]!=null&&pair[1]!=='';});
+          if(unit.pending||!values.length){document.getElementById('state').textContent='الكود موجود في الحصر، لكن النوع والسعة والمكان لسه مش مسجلين في بيانات النسخة الاحتياطية.';return;}
           var facts=document.getElementById('facts');
           values.forEach(function(pair){
             if(pair[1]==null || pair[1]==='') return;
