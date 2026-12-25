@@ -7,6 +7,7 @@
   repo is left exactly as it was (ok:false guard).
 - Never fetches or writes server code: only static site files.
 """
+import hashlib
 import json
 import os
 import re
@@ -103,7 +104,9 @@ def add_standby_overrides(blobs):
     ).encode('utf-8')
 
     with open(os.path.join(TOOLS, 'standby-fxreg.html'), 'rb') as f:
-        blobs['fxreg.html'] = f.read()
+        fxreg_template = f.read()
+    blobs['fxreg.html'] = fxreg_template
+    reg_version = hashlib.sha256(fxreg_template).hexdigest()[:12]
 
     firecheck = blobs.get('firecheck.html')
     if firecheck is None:
@@ -154,8 +157,10 @@ def add_standby_overrides(blobs):
         raise RuntimeError('لا توجد أكواد طفايات رقمية لروابط QR')
     for code in sorted(codes, key=lambda x: (int(x), len(x), x)):
         route = 'q/%s/index.html' % code
-        page = q_template.replace('__CODE_JSON__', json.dumps(code, ensure_ascii=False)).replace('__CODE__', code)
-        if '__CODE_JSON__' in page or '__CODE__' in page:
+        page = (q_template.replace('__CODE_JSON__', json.dumps(code, ensure_ascii=False))
+                .replace('__CODE__', code)
+                .replace('__VERSION__', reg_version))
+        if '__CODE_JSON__' in page or '__CODE__' in page or '__VERSION__' in page:
             raise RuntimeError('قالب مسار QR غير مكتمل')
         blobs[route] = page.encode('utf-8')
 
