@@ -78,6 +78,88 @@ def patch_html(data, name):
     return s.encode('utf-8')
 
 
+def add_standby_overrides(blobs):
+    """Add Pages-only fallbacks without calling Cloudflare server endpoints."""
+    try:
+        source = json.loads(blobs['fx-data.json'].decode('utf-8'))
+    except Exception as e:  # noqa: BLE001
+        raise RuntimeError('بيانات الطفايات الثابتة غير صالحة (%s)' % e)
+
+    inspectors = source.get('inspectors')
+    if not isinstance(inspectors, list) or not inspectors:
+        raise RuntimeError('قائمة المفتشين غير موجودة في fx-data.json')
+    clean_inspectors = []
+    for item in inspectors:
+        if not isinstance(item, dict):
+            continue
+        ident = item.get('id')
+        name = item.get('name')
+        if isinstance(ident, str) and isinstance(name, str) and name.strip():
+            clean_inspectors.append({'id': ident, 'name': name})
+    if not clean_inspectors:
+        raise RuntimeError('قائمة المفتشين الثابتة فارغة')
+    blobs['fx-register.json'] = json.dumps(
+        {'inspectors': clean_inspectors}, ensure_ascii=False, separators=(',', ':')
+    ).encode('utf-8')
+
+    with open(os.path.join(TOOLS, 'standby-fxreg.html'), 'rb') as f:
+        blobs['fxreg.html'] = f.read()
+
+    firecheck = blobs.get('firecheck.html')
+    if firecheck is None:
+        raise RuntimeError('صفحة الفحص الشهري غير موجودة')
+    firecheck = firecheck.decode('utf-8', 'replace')
+    iframe_panel = re.compile(
+        r'<div id="panel-perm" hidden>.*?<iframe id="permFrame"[^>]*></iframe>.*?</div>',
+        re.I | re.S,
+    )
+    permits_panel = (
+        '<div id="panel-perm" hidden>'
+        '<div class="fnote"><strong>تسجيل تصاريح العمل يحتاج إلى السيرفر.</strong> '
+        'النسخة الاحتياطية صفحات فقط، لذلك افتح سجل التصاريح على الموقع الأساسي.</div>'
+        '<a class="fu" href="https://hse-permits.mohamed-salem2235.workers.dev/" '
+        'target="_blank" rel="noopener">'
+        '<span class="t"><b>سجل تصاريح العمل</b><small>يفتح على الموقع الأساسي</small></span>'
+        '<span class="tag ok">افتح ↗</span></a></div>'
+    )
+    firecheck, count = iframe_panel.subn(permits_panel, firecheck, count=1)
+    if count == 0:
+        already_safe = (
+            '<div id="panel-perm"' in firecheck
+            and 'https://hse-permits.mohamed-salem2235.workers.dev/' in firecheck
+            and not re.search(r'<iframe[^>]*id="permFrame"', firecheck, re.I)
+        )
+        if not already_safe:
+            raise RuntimeError('لم أقدر أستبدل إطار التصاريح برابط آمن')
+    elif count != 1:
+        raise RuntimeError('ظهر أكثر من إطار للتصاريح')
+    if re.search(r'<iframe[^>]*id="permFrame"', firecheck, re.I):
+        raise RuntimeError('بقي إطار التصاريح في صفحة النسخة الاحتياطية')
+    blobs['firecheck.html'] = firecheck.encode('utf-8')
+
+    with open(os.path.join(TOOLS, 'standby-q.html'), 'rb') as f:
+        q_template = f.read().decode('utf-8')
+    codes = set()
+    for unit in source.get('extinguishers', []):
+        if not isinstance(unit, dict):
+            continue
+        raw = str(unit.get('id') or '').strip()
+        if not raw.isdigit():
+            continue
+        number = int(raw)
+        if number <= 0:
+            continue
+        codes.update((raw, str(number), str(number).zfill(3), str(number).zfill(4)))
+    if not codes:
+        raise RuntimeError('لا توجد أكواد طفايات رقمية لروابط QR')
+    for code in sorted(codes, key=lambda x: (int(x), len(x), x)):
+        route = 'q/%s/index.html' % code
+        page = q_template.replace('__CODE_JSON__', json.dumps(code, ensure_ascii=False)).replace('__CODE__', code)
+        if '__CODE_JSON__' in page or '__CODE__' in page:
+            raise RuntimeError('قالب مسار QR غير مكتمل')
+        blobs[route] = page.encode('utf-8')
+
+
 def main():
     manifest = json.load(open(os.path.join(TOOLS, 'manifest.json'), encoding='utf-8'))
     wanted = [p for p in manifest['files']]
@@ -122,6 +204,12 @@ def main():
         return 1
     if 'أدوات السلامة' not in blobs['index.html'].decode('utf-8', 'replace'):
         log('ok:false — الصفحة الرئيسية مش شكلها صفحة الموقع')
+        return 1
+
+    try:
+        add_standby_overrides(blobs)
+    except Exception as e:  # noqa: BLE001
+        log('ok:false — فشل تجهيز المسارات الثابتة للنسخة (%s)' % e)
         return 1
 
     # managed files that are not part of the live site

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f9e3b0">
+  <title>قائمة المفتشين | النسخة الاحتياطية</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#17324a;background:#f6f8fa}
+    body{margin:0;padding:20px;line-height:1.7}
+    main{max-width:560px;margin:6vh auto;background:#fff;border:1px solid #dfe6ec;border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(15,42,71,.1)}
+    h1{font-size:21px;margin:0 0 8px;color:#0f2a47}
+    h2{font-size:16px;margin:0 0 8px;color:#0f2a47}
+    p{margin:8px 0;font-size:14px}
+    .notice{background:#fff6df;border:1px solid #ead7a1;border-radius:12px;padding:12px;margin:14px 0}
+    ul{list-style:none;margin:8px 0 16px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    li{background:#f7fafb;border:1px solid #dfe6ec;border-radius:10px;padding:8px 10px;font-weight:700}
+    .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+    .fact{background:#f7fafb;border:1px solid #dfe6ec;border-radius:10px;padding:8px}
+    .fact span{display:block;color:#5b6b7a;font-size:11px}
+    #qr-code{font-size:24px;font-weight:900;color:#b3141c;direction:ltr;text-align:center;margin:8px 0}
+    a{display:block;text-align:center;text-decoration:none;background:#b3141c;color:white;padding:12px 16px;border-radius:11px;font-weight:800}
+    .back{margin-top:10px;background:#0f2a47}
+    .muted{color:#5b6b7a;font-size:12px}
+    @media(max-width:430px){body{padding:12px}main{margin:3vh auto;padding:16px}ul{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>فحص الطفاية</h1>
+    <p id="qr-code" hidden></p>
+    <section id="unit-details" hidden>
+      <h2>بيانات الحصر المحفوظة في النسخة الاحتياطية</h2>
+      <div class="facts" id="facts"></div>
+    </section>
+    <section id="inspector-section">
+      <h2>قائمة المفتشين</h2>
+      <ul id="inspectors"><li>جاري تحميل القائمة…</li></ul>
+    </section>
+    <div class="notice">
+      <strong>التسجيل يحتاج إلى السيرفر.</strong>
+      <p>النسخة الاحتياطية تعرض بيانات ثابتة للقراءة فقط. افتح الموقع الأساسي لإتمام تسجيل الفحص، من غير محاولة الاتصال بخدمات السيرفر من هنا.</p>
+    </div>
+    <a id="primary-link" href="https://old-bread-f5ce.mohamed-salem2235.workers.dev/fxreg.html" target="_blank" rel="noopener">افتح تسجيل الفحص على الموقع الأساسي ↗</a>
+    <a class="back" href="/">رجوع للنسخة الاحتياطية</a>
+    <p class="muted">قائمة المفتشين وبيانات الطفاية نسخة ثابتة وقت آخر مزامنة.</p>
+  </main>
+  <script>
+    (function(){
+      var params=new URLSearchParams(location.search), code=params.get('c');
+      var primary='https://old-bread-f5ce.mohamed-salem2235.workers.dev/fxreg.html';
+      var link=document.getElementById('primary-link');
+      if(code){
+        document.getElementById('qr-code').textContent='كود الطفاية '+code;
+        document.getElementById('qr-code').hidden=false;
+        link.href=primary+'?c='+encodeURIComponent(code);
+        fetch('/fx-data.json',{cache:'force-cache'}).then(function(r){
+          if(!r.ok) throw new Error('data');
+          return r.json();
+        }).then(function(data){
+          var digits=String(code).replace(/\D/g,'');
+          var wanted=digits?parseInt(digits,10):NaN;
+          var units=data.extinguishers||[], exact=null, match=null;
+          units.forEach(function(unit){
+            var id=String(unit.id||'');
+            if(id.toUpperCase()===String(code).toUpperCase()) exact=unit;
+            var raw=id.replace(/\D/g,'');
+            if(!match && raw && parseInt(raw,10)===wanted) match=unit;
+            if(match && match.pending && !unit.pending && raw && parseInt(raw,10)===wanted) match=unit;
+          });
+          var unit=exact||match;
+          if(!unit) return;
+          var values=[['النوع',unit.type],['السعة',unit.capacity],['المكان',unit.location],['الدور',unit.floor],['المنطقة',unit.zone]];
+          var facts=document.getElementById('facts');
+          values.forEach(function(pair){
+            if(pair[1]==null || pair[1]==='') return;
+            var box=document.createElement('div');box.className='fact';
+            var label=document.createElement('span');label.textContent=pair[0];
+            var value=document.createElement('strong');value.textContent=String(pair[1]);
+            box.appendChild(label);box.appendChild(value);facts.appendChild(box);
+          });
+          document.getElementById('unit-details').hidden=false;
+        }).catch(function(){});
+      }
+      fetch('/fx-register.json',{cache:'force-cache'}).then(function(r){
+        if(!r.ok) throw new Error('list');
+        return r.json();
+      }).then(function(data){
+        var list=document.getElementById('inspectors');
+        list.textContent='';
+        (data.inspectors||[]).forEach(function(item){
+          if(!item || typeof item.name!=='string') return;
+          var li=document.createElement('li');
+          li.textContent=item.name;
+          list.appendChild(li);
+        });
+        if(!list.children.length) throw new Error('empty');
+      }).catch(function(){
+        document.getElementById('inspectors').textContent='القائمة غير متاحة في النسخة دي.';
+      });
+    })();
+  </script>
+</body>
+</html>
