@@ -250,14 +250,8 @@
   function paint() {
     style();
     var h = '<div class="bt-wrap">';
-    h += '<div class="bt-card"><h3>الحدث الأعلى</h3>' +
+    h += '<div class="bt-card"><h3>الحدث الأعلى <button type="button" class="ia-view" onclick="iaDiagram(\'bt-svg\')">شوف الرسمة</button></h3>' +
       '<input class="bt-ta" id="bt-top" placeholder="مثال: فشل نظام المكافحة بالغاز عند نشوب حريق في الغرفة" value="' + esc(S.top) + '"></div>';
-
-    h += '<div class="bt-card"><h3>الرسمة</h3><div class="bt-svg" id="bt-svg"></div>' +
-      '<div class="bt-bar"><button class="pri" id="bt-png" type="button">تنزيل صورة PNG</button>' +
-      '<button id="bt-csv" type="button">تنزيل CSV</button><button id="bt-print" type="button">طباعة / PDF</button>' +
-      '<button id="bt-clear" type="button">مسح الكل</button></div>' +
-      '<div class="bt-note">الحواجز بتظهر على الخطوط نفسها: الوقاية بين التهديد والحدث، والتخفيف بين الحدث والعاقبة.</div></div>';
 
     h += '<div class="bt-card bt-panel"><h3>التهديدات والحواجز الوقائية</h3>';
     for (var i = 0; i < T; i++) {
@@ -289,6 +283,12 @@
         '<textarea class="bt-ta" data-k="esc" data-i="' + k + '" rows="2">' + esc(S.esc[k]) + '</textarea></div>';
     }
     h += '</div><div class="bt-note">عامل التصعيد = ظرف بيقلل فعالية الحاجز (زي: ظروف تشغيل مختلفة، تدريب ناقص، معدات قديمة).</div></div>';
+
+    h += '<div class="bt-card"><h3>الرسمة</h3><div class="bt-svg" id="bt-svg"></div>' +
+      '<div class="bt-bar"><button class="pri" id="bt-png" type="button">تنزيل صورة PNG</button>' +
+      '<button id="bt-csv" type="button">تنزيل CSV</button><button id="bt-print" type="button">طباعة / PDF</button>' +
+      '<button id="bt-clear" type="button">مسح الكل</button></div>' +
+      '<div class="bt-note">الحواجز بتظهر على الخطوط نفسها: الوقاية بين التهديد والحدث، والتخفيف بين الحدث والعاقبة.</div></div>';
 
     h += '<div class="bt-card"><h3>التحليل بالـAI</h3>' +
       '<div class="bt-sum" id="bt-sum">' + esc(caseLine()) + '</div>' +

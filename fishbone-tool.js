@@ -453,7 +453,15 @@
       '.fb-chk span{color:#3b4d5a}' +
       '.fb-chk.unclear{background:#fff8e8;border-color:#f0e0b8}.fb-chk.unclear span{color:#8a6d3b}' +
       '.fb-aist.ok{color:#1a7f45}.fb-aist.bad{color:#b3141c}' +
-      '@media print{.fb-bar,.fb-hint,#fb-cats,#fb-effect,.fb-cat,.fb-cascard,.fb-effcard,.fb-catcard,.fb-qcard{display:none!important}' +
+      '.fb-tabs{display:flex;gap:6px;flex-wrap:nowrap;margin:0 0 10px}' +
+      '.fb-tab{flex:1 1 0;min-width:0;padding:9px 4px;border:1.5px solid #cfd9e1;border-radius:10px;background:#fff;color:#0b1622;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.fb-tab.on{background:#15803d;border-color:#0d5c2b;color:#fff}' +
+      '.fb-cat{display:none}.fb-cat.on{display:block}' +
+      '@media(max-width:600px){.fb-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.fb-tab{width:auto;font-size:11.5px;padding:8px 1px}'
+      + '.fb-wrap{padding-bottom:84px}.fb-catcard{padding-bottom:74px}'
+      + '.fb-card{padding:11px 12px}.fb-wrap{gap:10px}.fb-catcard>h3{display:none}'
+      + '.fb-effcard h3{font-size:12.5px;margin:0 0 5px}}' +
+      '@media print{.fb-bar,.fb-hint,#fb-cats,#fb-effect,.fb-tabs,.fb-cat,.fb-cascard,.fb-effcard,.fb-catcard,.fb-qcard{display:none!important}' +
       '.fb-printsum{display:block!important}.fb-printsum h3{font-size:15px;margin:12px 0 6px}.fb-printsum ul{margin:0;padding-inline-start:20px;font-size:13px}' +
       '.fb-card{border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}' +
       '.fb-card h3{display:none!important}' +
@@ -470,8 +478,33 @@
     var html = '';
     html += '<div class="fb-wrap">';
     var cs = caseGet();
-    html += '<div class="fb-card fb-effcard"><h3>المشكلة (Effect)</h3>' +
+    var catsHtml = '';
+    var openCat = S.open || CATS[0].id;
+    catsHtml += '<div class="fb-card fb-catcard"><h3>التصنيفات والأسباب</h3><div class="fb-tabs" id="fb-tabs">';
+    CATS.forEach(function (c) {
+      catsHtml += '<button type="button" class="fb-tab' + (c.id === openCat ? ' on' : '') + '" data-tab="' + c.id + '">' + esc(c.ar) + '</button>';
+    });
+    catsHtml += '</div><div id="fb-cats">';
+    CATS.forEach(function (c, ci) {
+      catsHtml += '<div class="fb-cat' + (c.id === openCat ? ' on' : '') + '" data-cat="' + c.id + '">';
+      catsHtml += '<div class="fb-head"><b>' + esc(c.en + ' — ' + c.ar) + '</b><span id="st-' + c.id + '">' + statusOf(c.id) + '</span></div>';
+      for (var i = 0; i < SLOTS; i++) {
+        catsHtml += '<div class="fb-slot"><span class="fb-sl">Cause ' + (ci + 1) + '.' + (i + 1) + '</span>' +
+          '<textarea class="fb-ta fb-c" data-cat="' + c.id + '" data-i="' + i + '" rows="1">' + esc(S.cats[c.id][i]) + '</textarea>' +
+          (rcForCause(c.id, S.cats[c.id][i]) ? '<div class="fb-rc">السبب الجذري: ' + esc(rcLabel(rcForCause(c.id, S.cats[c.id][i]))) + '</div>' : '') +
+          '</div>';
+      }
+      (S.extra[c.id] || []).forEach(function (t, j) {
+        catsHtml += '<div class="fb-x"><textarea class="fb-ta fb-xc" data-cat="' + c.id + '" data-j="' + j + '" rows="1">' + esc(t) + '</textarea>' +
+          '<button type="button" class="fb-del" data-cat="' + c.id + '" data-j="' + j + '" title="حذف">✕</button></div>';
+      });
+      catsHtml += '<button type="button" class="fb-add" data-cat="' + c.id + '">أضف سبب تاني (مش هيظهر في الرسمة)</button>';
+      catsHtml += '</div>';
+    });
+    catsHtml += '</div></div>';
+    html += '<div class="fb-card fb-effcard"><h3>المشكلة (Effect) <button type="button" class="ia-view" onclick="iaDiagram(\'fb-svg\')">شوف الرسمة</button></h3>' +
       '<textarea class="fb-ta" id="fb-effect" rows="2" placeholder="مثال: عامل وقع من سقالة أثناء تركيب مواسير">' + esc(S.effect) + '</textarea></div>';
+    html += catsHtml;
 
     html += checksCard();
 
@@ -506,24 +539,6 @@
       '<button id="fb-clear" type="button">مسح الكل</button>' +
       '</div></div>';
 
-    html += '<div class="fb-card fb-catcard"><h3>التصنيفات والأسباب</h3><div id="fb-cats">';
-    CATS.forEach(function (c, ci) {
-      html += '<div class="fb-cat" data-cat="' + c.id + '">';
-      html += '<div class="fb-head"><b>' + esc(c.en + ' — ' + c.ar) + '</b><span id="st-' + c.id + '">' + statusOf(c.id) + '</span></div>';
-      for (var i = 0; i < SLOTS; i++) {
-        html += '<div class="fb-slot"><span class="fb-sl">Cause ' + (ci + 1) + '.' + (i + 1) + '</span>' +
-          '<textarea class="fb-ta fb-c" data-cat="' + c.id + '" data-i="' + i + '" rows="1">' + esc(S.cats[c.id][i]) + '</textarea>' +
-          (rcForCause(c.id, S.cats[c.id][i]) ? '<div class="fb-rc">السبب الجذري: ' + esc(rcLabel(rcForCause(c.id, S.cats[c.id][i]))) + '</div>' : '') +
-          '</div>';
-      }
-      (S.extra[c.id] || []).forEach(function (t, j) {
-        html += '<div class="fb-x"><textarea class="fb-ta fb-xc" data-cat="' + c.id + '" data-j="' + j + '" rows="1">' + esc(t) + '</textarea>' +
-          '<button type="button" class="fb-del" data-cat="' + c.id + '" data-j="' + j + '" title="حذف">✕</button></div>';
-      });
-      html += '<button type="button" class="fb-add" data-cat="' + c.id + '">أضف سبب تاني (مش هيظهر في الرسمة)</button>';
-      html += '</div>';
-    });
-    html += '</div></div>';
     html += '<div class="fb-card fb-cascard"><h3>التحليل بالـAI</h3>' +
       '<div class="fb-sum">' + (cs.details.trim()
         ? 'الحادثة: ' + esc(cs.details.trim().slice(0, 150)) + (cs.details.trim().length > 150 ? '…' : '') +
@@ -591,6 +606,9 @@
     if (b.classList.contains('fb-qbtn')) {
       setAnswer(b.getAttribute('data-q'), b.getAttribute('data-a'));
       return;
+    }
+    if (b.classList.contains('fb-tab')) {
+      S.open = b.getAttribute('data-tab') || CATS[0].id; save(); paint(); return;
     }
     if (b.classList.contains('fb-add')) {
       var cid = b.getAttribute('data-cat');

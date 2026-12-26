@@ -155,9 +155,23 @@
     document.head.appendChild(st);
   }
 
+  function ensureCompact(){
+    if (document.getElementById('ww-compact')) return;
+    var st = document.createElement('style'); st.id = 'ww-compact';
+    st.textContent = '@media(max-width:600px){'
+      + '.tw-tool{padding:12px 12px 14px;border-radius:14px}'
+      + '.tw-tool>h3{font-size:15px;margin:0 0 8px}'
+      + '.tw-sub{display:none}'
+      + '.tw-row3{display:grid;grid-template-columns:1fr 1fr;gap:8px}'
+      + '.tw-row3>div:nth-child(3){grid-column:1/-1}'
+      + '.tw-field textarea{min-height:64px}'
+      + '}';
+    document.head.appendChild(st);
+  }
+
   function paint() {
     if (!host) return;
-    ensureStyle();
+    ensureStyle(); ensureCompact();
     var h = '';
     h += '<div class="tw-tool"><h3>أداة لماذا – لماذا</h3>'
       + '<p class="tw-sub">خطوة واحدة في المرة. اكتب المشكلة، وبعدها كل «ليه» في خطوة لوحدها، والتقييم بيمشي معاك — وبيستخدم نوع الحادثة وإجابات الأسئلة من بلوك «الحادثة» اللي فوق.</p>';
@@ -174,8 +188,6 @@
       h += '<button class="tw-btn" id="ww-start">ابدأ التحليل</button>';
     }
     h += '</div>';
-
-    h += aiCard();
 
     if (S.started) {
       h += '<div class="tw-tool"><h3>سلسلة «ليه؟»</h3>';
@@ -220,6 +232,7 @@
         + '<p class="tw-note">التقييم بيتبعت كنص الخطوة بس للـworker على موقعك. التحليل نفسه متخزن في المتصفح بتاعك.</p>'
         + '</div>';
     }
+    h += aiCard();
     host.innerHTML = h;
     bind();
   }

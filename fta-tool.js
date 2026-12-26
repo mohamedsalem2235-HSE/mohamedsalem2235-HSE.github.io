@@ -295,12 +295,7 @@
     style();
     var h = '<div class="fta-wrap">';
 
-    h += '<div class="fta-card"><h3>الرسمة</h3><div class="fta-svg" id="fta-svg"></div>' +
-      '<div class="fta-bar"><button class="pri" id="fta-png" type="button">تنزيل صورة PNG</button>' +
-      '<button id="fta-csv" type="button">تنزيل CSV</button><button id="fta-print" type="button">طباعة / PDF</button>' +
-      '<button id="fta-clear" type="button">مسح الكل</button></div></div>';
-
-    h += '<div class="fta-card" id="fta-inputs"><h3>الحدث الأعلى والفروع</h3>';
+    h += '<div class="fta-card" id="fta-inputs"><h3>الحدث الأعلى والفروع <button type="button" class="ia-view" onclick="iaDiagram(\'fta-svg\')">شوف الرسمة</button></h3>';
     h += '<div class="fta-lab">الحدث الأعلى (Top Event) — الحد غير المرغوب</div>' +
       '<textarea class="fta-ta" id="fta-top" rows="2" placeholder="مثال: انطلاق بخار ساخن من فلانجة خط البخار أثناء الفك">' + esc(S.top) + '</textarea>';
     h += '<div class="fta-lab" style="margin-top:8px">بوابة الحدث الأعلى</div><div class="fta-g" data-g="top">' +
@@ -321,6 +316,11 @@
       h += '</div>';
     });
     h += '</div></div>';
+
+    h += '<div class="fta-card"><h3>الرسمة</h3><div class="fta-svg" id="fta-svg"></div>' +
+      '<div class="fta-bar"><button class="pri" id="fta-png" type="button">تنزيل صورة PNG</button>' +
+      '<button id="fta-csv" type="button">تنزيل CSV</button><button id="fta-print" type="button">طباعة / PDF</button>' +
+      '<button id="fta-clear" type="button">مسح الكل</button></div></div>';
 
     h += '<div class="fta-card"><h3>التحليل بالـAI</h3>' +
       '<div class="ia-sum" id="fta-sum">' + esc(caseLine()) + '</div>' +

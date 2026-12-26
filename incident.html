@@ -90,9 +90,45 @@
  html.dk-on .ia-fold-hd{background:#16283c;border-color:#1e3a55;color:#e6eef6}
  html.sh-on .ia-fold-hd{background:#fffaf0;border-color:#d9c193;color:#3d2a13}
  html.bd-on .ia-fold-hd{background:#fff;border-color:#111;color:#111;border-radius:0}
-</style></head><body>
+body.ia-detail .ai-fab{display:none!important}
+
+/* ===== صفحة تحليل الحوادث: هيدر نحيف بلا كارت ===== */
+body.ia-page .top{min-height:40px;padding:5px 10px 3px 50px;display:flex;align-items:center;gap:8px}
+body.ia-page .top .brand{display:none!important}
+body.ia-page #fxRow{display:none!important}
+body.ia-page .ia-wrap{padding-top:0}
+.ia-bar{display:flex;align-items:center;gap:8px;margin:2px 0 6px;height:30px}
+.ia-bar .ia-hm,.ia-bar .ia-bk{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:9px;
+ border:1px solid #dbe4ec;background:#fff;color:var(--navy);font:700 12.5px/1 inherit;text-decoration:none;cursor:pointer}
+.ia-bar .ia-bk{background:#b3141c;border-color:#b3141c;color:#fff}
+.ia-bar .ia-hm:active,.ia-bar .ia-bk:active{transform:translateY(1px)}
+html.dk-on .ia-bar .ia-hm{background:#16283c;border-color:#1e3a55;color:#e6eef6}
+html.sh-on .ia-bar .ia-hm{background:#fffaf0;border-color:#d9c193;color:#3d2a13}
+html.bd-on .ia-bar .ia-hm{background:#fff;border-color:#111;color:#111;border-radius:0}
+body.ia-page .ia-fold-hd{margin:4px 0 0;padding:6px 10px;font-size:12.5px;border-radius:10px}
+
+/* ===== شوف الرسمة ===== */
+.ia-view{margin-inline-start:8px;border:1px solid #cfd9e1;background:#f4f8fb;color:#0b1622;border-radius:20px;padding:4px 10px;font:700 11.5px/1.2 inherit;cursor:pointer;vertical-align:2px}
+.ia-view:active{transform:translateY(1px)}
+#iaDg{position:fixed;inset:0;background:#0b1622cc;display:none;z-index:99999;padding:10px}
+#iaDg.on{display:flex;align-items:center;justify-content:center}
+#iaDgBox{background:#fff;border-radius:14px;width:100%;height:auto;max-width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px #0006}
+#iaDgBox:not(.fit){height:100%}
+
+#iaDgZ{border:1px solid #cfd9e1;background:#f4f8fb;color:#0b1622;border-radius:8px;height:30px;padding:0 10px;font:700 12px/1 inherit;cursor:pointer;font-family:inherit}
+#iaDgHd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid #e2e8ee;font:800 13px/1 inherit;color:#8f1016}
+#iaDgX{border:1px solid #e6d2d2;background:#fff5f5;color:#8f1016;border-radius:8px;width:30px;height:30px;font-size:14px;cursor:pointer;font-family:inherit}
+#iaDgBd{overflow:auto;padding:6px;width:100%;box-sizing:border-box;flex:1}
+#iaDgBox.fit #iaDgBd{display:flex;align-items:center;justify-content:center;overflow:hidden}
+#iaDgBox.fit #iaDgBd svg{display:block}
+#iaDgBox:not(.fit) #iaDgBd svg{display:block;margin:0}
+#iaDgHd small{font-weight:600;color:#5B7285;font-size:11px}
+html.dk-on #iaDgBox{background:#16283c}
+html.dk-on #iaDgHd{color:#ffd54a;border-color:#1e3a55}
+</style></head><body class="ia-page">
 <div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html" class=on>تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html">النماذج الرسمية</a><a href="training.html">ملف التدريب</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="records.html">سجلات الفحص</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="https://hse-tools.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
 <main class="ia-wrap">
+
 <div class="ia-ph" id="iaPh"><div class="ia-tools" id="iaTools" aria-label="أدوات التحليل">
  <a href="#/fishbone"><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5c-4.2 0-7.7 2.3-10 5.5 2.3 3.2 5.8 5.5 10 5.5 3.3 0 6-2.5 6-5.5s-2.7-5.5-6-5.5z"/><path d="M4.5 12L2 8.5v7L4.5 12z"/><circle cx="16.5" cy="11" r=".9" fill="currentColor" stroke="none"/></svg></span><span class="t-nm">عظمة السمكة</span></a>
  <a href="#/whywhy"><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.6a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.1 1-1.1 1.9"/><circle cx="12" cy="17" r=".95" fill="currentColor" stroke="none"/></svg></span><span class="t-nm">لماذا – لماذا</span></a>
@@ -144,8 +180,8 @@
   }
 
   function renderModel(m){
-    var h = '<a class="back" href="#/">← كل الموديلات</a>'
-      + '<div class="ia-head"><div class="eyebrow">'+esc(m.en||'')+'</div><h1>'+esc(m.name)+'</h1>'
+    var h = m.tool ? '' : '<a class="back" href="#/">← كل الموديلات</a>';
+    if (!m.tool) h += '<div class="ia-head"><div class="eyebrow">'+esc(m.en||'')+'</div><h1>'+esc(m.name)+'</h1>'
       + '<p class="lead">'+esc(m.short||'')+'</p></div>';
     if (m.tool) h += '<div id="tool-slot"></div>';
     if (m.diagram) h += '<figure class="ia-fig"><img src="'+esc(m.diagram)+'" alt="'+esc(m.name)+'" loading="lazy">'
@@ -192,12 +228,14 @@
     var l = document.getElementById('list'), det = document.getElementById('detail');
     if (m){
       det.innerHTML = renderModel(m); det.hidden=false; l.hidden=true; window.scrollTo(0,0);
+      document.body.classList.add('ia-detail');
       document.title = m.name+' | تحليل الحوادث';
       if (m.tool && window.WHYWHY && m.tool==='whywhy'){ WHYWHY.mount(document.getElementById('tool-slot'), m); }
       if (m.tool && window.FISHBONE && m.tool==='fishbone'){ FISHBONE.mount(document.getElementById('tool-slot')); }
       if (m.tool && window.BOWTIE && m.tool==='bowtie'){ BOWTIE.mount(document.getElementById('tool-slot')); }
       if (m.tool && window.FTA && m.tool==='fta'){ FTA.mount(document.getElementById('tool-slot')); }
-    } else { det.hidden=true; l.hidden=false; document.title='تحليل الحوادث | HSE Manager Mohamed Nagib'; }
+    } else { det.hidden=true; l.hidden=false; document.title='تحليل الحوادث | HSE Manager Mohamed Nagib';
+      document.body.classList.remove('ia-detail'); }
   }
   renderList(); route(); addEventListener('hashchange', route);
 })();
@@ -223,4 +261,60 @@
   [200,600,1400].forEach(function(ms){setTimeout(size,ms)});
 })();
 </script>
-<script>window.FXB="20261221-1513";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612211513" defer></script><script src="shelf-theme.js?v=202612211513" defer></script></body></html>
+<script>window.FXB="20261221-1513";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script>
+<script>
+window.iaDiagram=function(id){
+  var src=document.getElementById(id); if(!src) return;
+  var ov=document.getElementById('iaDg');
+  if(!ov){
+    ov=document.createElement('div'); ov.id='iaDg';
+    ov.innerHTML='<div id="iaDgBox" class="fit"><div id="iaDgHd"><span>\u0627\u0644\u0631\u0633\u0645\u0629</span>'
+      +'<span style="display:flex;gap:8px"><button type="button" id="iaDgZ">\u062a\u0643\u0628\u064a\u0631</button>'
+      +'<button type="button" id="iaDgX" aria-label="\u0625\u063a\u0644\u0627\u0642">\u2715</button></span></div>'
+      +'<div id="iaDgBd"></div></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click',function(e){
+      if(e.target===ov||e.target.id==='iaDgX') ov.classList.remove('on');
+      if(e.target.id==='iaDgZ'){
+        var box=document.getElementById('iaDgBox');
+        var toFit=!box.classList.contains('fit');
+        box.classList.toggle('fit',toFit);
+        e.target.textContent=toFit?'\u062a\u0643\u0628\u064a\u0631':'\u0645\u0644\u0627\u0621 \u0627\u0644\u0634\u0627\u0634\u0629';
+        if(toFit) fitDg(); else zoomDg();
+      }
+    });
+    addEventListener('keydown',function(e){ if(e.key==='Escape') ov.classList.remove('on'); });
+    addEventListener('resize',function(){ if(document.getElementById('iaDgBox').classList.contains('fit')) fitDg(); });
+  }
+  document.getElementById('iaDgBd').innerHTML=src.innerHTML;
+  var box=document.getElementById('iaDgBox'); box.classList.add('fit');
+  var zb=document.getElementById('iaDgZ'); if(zb) zb.textContent='\u062a\u0643\u0628\u064a\u0631';
+  ov.classList.add('on');
+  requestAnimationFrame(fitDg);
+};
+function dgSize(){
+  var sv=document.querySelector('#iaDgBd svg'); if(!sv) return null;
+  var vb=(sv.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number);
+  var w=(vb.length===4&&vb[2])?vb[2]:1300, h=(vb.length===4&&vb[3])?vb[3]:430;
+  return {sv:sv,w:w,h:h};
+}
+function fitDg(){
+  var d=dgSize(); if(!d) return;
+  var bd=document.getElementById('iaDgBd');
+  var availW=bd.clientWidth-12, availH=Math.max(120, window.innerHeight-96);
+  if(availW<=0) return;
+  var k=Math.min(availW/d.w, availH/d.h);
+  d.sv.style.width=Math.round(d.w*k)+'px';
+  d.sv.style.height=Math.round(d.h*k)+'px';
+  d.sv.style.maxWidth='none';
+}
+function zoomDg(){
+  var d=dgSize(); if(!d) return;
+  var k=Math.max(1, 760/d.w);
+  d.sv.style.width=Math.round(d.w*k)+'px';
+  d.sv.style.height=Math.round(d.h*k)+'px';
+  d.sv.style.maxWidth='none';
+  var bd=document.getElementById('iaDgBd'); bd.scrollLeft=0;
+}
+</script>
+<script src="navbar.js?v=202612211513" defer></script><script src="shelf-theme.js?v=202612211513" defer></script></body></html>
