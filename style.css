@@ -492,3 +492,11 @@ html.dk-on .lwt-b.on,html.dk-on .ic-tb.on,html.dk-on .dt.on,html.dk-on .ib.on{
   background:#146b39!important;border-color:#27c07a!important;color:#fff!important}
 .chip{color:#0b1622}
 html.dk-on .chip{color:#dfe9f3}
+
+/* التابات الفرعية: النماذج والسجلات الرسمية */
+.subtabbar{max-width:1060px;margin:14px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap}
+.subtabbar a{text-decoration:none;padding:9px 18px;border-radius:11px;background:#fff;border:1.5px solid #d5dee3;color:#0f2a47;font-weight:800;font-size:14px;line-height:1.4}
+.subtabbar a.on{background:#15803d;border-color:#0d5c2b;color:#fff}
+@media(max-width:600px){.subtabbar{margin-top:10px;padding:0 12px;gap:6px}.subtabbar a{flex:1 1 0;min-width:0;text-align:center;padding:10px 8px;font-size:13px}}
+/* التاب المفعّل أخضر دايماً (شريط التابات) */
+nav a.on,nav a.on:hover{background:#15803d!important;color:#fff!important;border-color:#0d5c2b!important}

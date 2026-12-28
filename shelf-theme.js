@@ -13,6 +13,7 @@
   ];
 
   var ICONS = {
+    slides: '<rect x="2.6" y="4.4" width="18.8" height="12.4" rx="2" fill="none" stroke="#4a2f14" stroke-width="1.8"/><path d="M10 8.2l5.2 2.9-5.2 2.9z" fill="#b3141c"/><path d="M12 17v3M8.4 20.6h7.2" stroke="#4a2f14" stroke-width="1.8" stroke-linecap="round"/>',
     cal: '<rect x="3.4" y="5" width="17.2" height="15.4" rx="2.4" fill="none" stroke="#4a2f14" stroke-width="1.8"/><path d="M3.4 9.4h17.2" stroke="#4a2f14" stroke-width="1.8"/><path d="M8 3.2v3.4M16 3.2v3.4" stroke="#4a2f14" stroke-width="1.8" stroke-linecap="round"/><path d="M7 12.4h3.2v3.2H7z" fill="#b3141c"/>',
     house: '<path d="M12 3 2.6 11.2h2.6V21h5.2v-5.6h3.2V21h5.2v-9.8h2.6z" fill="#4a2f14"/>',
     gauge: '<path d="M12 5a8 8 0 0 0-8 8h2.4a5.6 5.6 0 1 1 11.2 0H20a8 8 0 0 0-8-8z" fill="#4a2f14"/><path d="M12 13.2 16 8.4l-2.4 5.6z" fill="#b3141c"/><circle cx="12" cy="13.4" r="1.8" fill="#4a2f14"/>',
@@ -41,10 +42,10 @@
     { n: 'تحليل الأخطار', i: 'hazard', h: 'hazards.html', m: 'تحليل الأخطار' },
     { n: 'الحوادث', i: 'helmet', h: 'incident.html', m: 'الحوادث' },
     { n: 'المؤشرات', i: 'gauge', h: 'dashboard.html', m: 'المؤشرات' },
-    { n: 'النماذج', i: 'doc', h: 'forms.html', m: 'النماذج' },
+    { n: 'النماذج والسجلات', i: 'doc', h: 'forms.html', m: 'النماذج' },
     { n: 'التدريب', i: 'cap', h: 'training.html', m: 'ملف التدريب' },
+    { n: 'Safety Induction', i: 'slides', h: 'induction.html', m: 'Safety Induction' },
     { n: 'الطفايات', i: 'extinguisher', h: 'firecheck.html', m: 'الطفايات' },
-    { n: 'السجلات', i: 'folder', h: 'records.html', m: 'سجلات' },
     { n: 'الإجراءات', i: 'flow', h: 'proc-forms.html', m: 'الإجراءات' },
     { n: 'لائحة الجزاءات', i: 'gavel', h: 'la7a.html', m: 'لائحة الجزاءات' },
     { n: 'الملاحظات', i: 'note', h: 'https://hse-tools.mohamed-salem2235.workers.dev/', m: 'الملاحظات' },

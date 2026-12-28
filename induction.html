@@ -1,0 +1,172 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safety Induction | HSE Manager Mohamed Nagib</title>
+<link rel="stylesheet" href="style.css?v=202612211513">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f9e3b0">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script src="beacon.js"></script>
+<script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})</script>
+<style>
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.top{flex:0 0 auto;z-index:30}
+main.iv{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;max-width:none;margin:0;padding:8px 10px 6px;background:#f6f8fa}
+main.iv #fxShelf,main.iv #fxBoard{display:none!important}
+.ivsw{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:0}
+.ivst{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;max-width:100%;max-height:100%;background:#0b1622;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px #0b162222}
+.ivst>img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.ivnav{position:absolute;inset-inline-start:0;inset-inline-end:0;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 8px;pointer-events:none}
+.ivnav button{pointer-events:auto;width:40px;height:40px;border-radius:50%;border:0;background:#0b1622aa;color:#fff;font-size:18px;cursor:pointer;line-height:1}
+.ivnav button:disabled{opacity:.25}
+.ivsnd{position:absolute;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none}
+.ivsnd button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);border:2px solid #b3141c;border-radius:50%;
+ background:#fffffff2;color:#b3141c;box-shadow:0 2px 10px #00000055;display:flex;align-items:center;justify-content:center;
+ padding:0;line-height:0;cursor:pointer;transition:transform .12s,background .12s}
+.ivsnd button svg{width:58%;height:58%;fill:currentColor}
+.ivsnd button:active{transform:translate(-50%,-50%) scale(.94)}
+.ivsnd button.on{background:#b3141c;color:#fff;animation:ivpl 1.15s infinite}
+@keyframes ivpl{0%{box-shadow:0 0 0 0 #b3141c99}70%{box-shadow:0 0 0 14px #b3141c00}100%{box-shadow:0 0 0 0 #b3141c00}}
+.ivbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;margin:8px 0 0;flex-wrap:wrap}
+.ivbar .ivct{font-weight:800;font-size:13px;background:#fff;border:1px solid #e2e8ee;border-radius:9px;padding:8px 12px}
+.ivbar .sp{flex:1}
+.ivbar button{font:700 12.5px/1 inherit;border:1px solid #d5dee3;background:#fff;color:#0b1622;border-radius:9px;padding:8px 12px;cursor:pointer}
+.ivnp{display:none;align-items:center;gap:7px;background:#fff;border:1.5px solid #b3141c;color:#b3141c;border-radius:9px;padding:5px 8px;font-weight:800;font-size:11.5px;line-height:1.2;max-width:100%}
+.ivnp.on{display:inline-flex}
+.ivnp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ivnp button{background:#b3141c;border-color:#b3141c;color:#fff;padding:6px 9px;font-size:11px;border-radius:7px}
+.lang2{display:inline-flex;background:#fff;border:1px solid #d5dee3;border-radius:9px;padding:2px;gap:2px}
+.lang2 button{border:0;background:transparent;color:#0b1622;padding:6px 10px;font-size:12px;border-radius:7px;cursor:pointer;font-weight:800}
+.lang2 button.on{background:#b3141c;color:#fff}
+.ivth{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:thin}
+.ivth img{width:96px;height:54px;object-fit:cover;border-radius:7px;border:2px solid transparent;cursor:pointer;opacity:.65;flex:0 0 auto}
+.ivth img.on{border-color:#b3141c;opacity:1}
+.ivhint{flex:0 0 auto;font-size:11.5px;color:#5B7285;margin:2px 2px 0}
+@media(max-width:600px){
+ main.iv{padding:6px}
+ .ivnav button{width:34px;height:34px;font-size:16px}
+ .ivth img{width:74px;height:42px}
+ .ivnp{font-size:11px}
+}
+@media print{.top,.ivnav,.ivbar,.ivth,.ivhint{display:none!important}.ivst{box-shadow:none}}
+</style></head><body>
+<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html">تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html">النماذج والسجلات الرسمية</a><a href="training.html">ملف التدريب</a><a href="induction.html" class=on>Safety Induction</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="la7a.html">لائحة الجزاءات</a><a href="https://hse-tools.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
+<main class="iv">
+  <div class="ivsw"><div class="ivst"><img id="sl" alt="شريحة"><div class="ivsnd" id="snd"></div><div class="ivnav"><button id="pv" aria-label="السابق">›</button><button id="nx" aria-label="التالي">‹</button></div></div></div>
+  <div class="ivbar">
+    <span class="ivct" id="ct" dir="ltr">1 / 18</span>
+    <span class="ivnp" id="np"><span id="npn"></span><button id="nps">إيقاف</button></span>
+    <span class="sp"></span>
+    <span class="lang2"><button type="button" data-l="ar" class="on">العربية</button><button type="button" data-l="en">English</button></span>
+    <button id="fs" type="button">ملء الشاشة</button>
+  </div>
+  <div class="ivth" id="th"></div>
+  <p class="ivhint" id="hint">اسحب يمين/شمال أو استخدم الأسهم للتنقل بين الشرائح.</p>
+</main>
+<audio id="au" preload="none"></audio>
+<script>
+var N={ar:18,en:15}, L='ar', I=0, PLAY=-1;
+var SND={
+ ar:{idx:10,hint:'في شريحة الأصوات دوس على أيقونة السماعة عشان تسمع الصوت، و«إيقاف» عشان توقفه.',
+  items:[{f:'/a/1.mp3',x:21.51,y:84.93,n:'صوت سارية تشغيل وإيقاف المصنع'},
+         {f:'/a/2.mp3',x:58.75,y:46.01,n:'صوت سارية الإخلاء'},
+         {f:'/a/3.mp3',x:51.63,y:84.93,n:'صوت سارية الإنذار'},
+         {f:'/a/4.mp3',x:82.81,y:84.93,n:'صوت سارية المصعد'}]},
+ en:{idx:8,hint:'On the sounds slide, tap a speaker icon to hear the sound, and «Stop» to end it.',
+  items:[{f:'/a/1.mp3',x:21.51,y:84.93,n:'Start-up and shut-down sound'},
+         {f:'/a/2.mp3',x:58.75,y:46.01,n:'Evacuation sound'},
+         {f:'/a/3.mp3',x:51.63,y:84.93,n:'Fire alarm sound'},
+         {f:'/a/4.mp3',x:82.81,y:84.93,n:'Elevator sound'}]}
+};
+var ICON_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z"/></svg>';
+var ICON_STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+function pad(n){return (n<10?'0':'')+n}
+function au(){return document.getElementById('au')}
+function cfg(){return SND[L]}
+function stopSound(){var a=au();a.pause();a.currentTime=0;PLAY=-1;paintSound()}
+function paintSound(){
+  var l=document.getElementById('snd');
+  [].forEach.call(l.children,function(b,k){var on=(k===PLAY);b.className=on?'on':'';b.innerHTML=on?ICON_STOP:ICON_PLAY});
+  var np=document.getElementById('np');
+  if(PLAY>=0){document.getElementById('npn').textContent=cfg().items[PLAY].n;np.classList.add('on')}else{np.classList.remove('on')}
+}
+function playSound(k){
+  var c=cfg(),a=au();
+  if(PLAY===k){stopSound();return}
+  a.pause();a.src=c.items[k].f;a.currentTime=0;PLAY=k;
+  var p=a.play(); if(p&&p.catch){p.catch(function(){PLAY=-1;paintSound()})}
+  paintSound();
+}
+function positionSound(){
+  var layer=document.getElementById('snd'), img=document.getElementById('sl'), st=document.querySelector('.ivst');
+  if(!layer||layer.style.display==='none')return;
+  var r=img.getBoundingClientRect(), s=st.getBoundingClientRect();
+  if(!r.width)return;
+  layer.style.left=(r.left-s.left)+'px';layer.style.top=(r.top-s.top)+'px';
+  layer.style.width=r.width+'px';layer.style.height=r.height+'px';
+  var c=cfg(), d=Math.max(32,Math.min(56,r.width*0.052));
+  [].forEach.call(layer.children,function(b,k){
+    b.style.width=d+'px';b.style.height=d+'px';
+    b.style.left=c.items[k].x+'%';b.style.top=c.items[k].y+'%';
+  });
+}
+function buildSound(){
+  var layer=document.getElementById('snd'), c=cfg();
+  if(!c||I!==c.idx){layer.style.display='none';layer.innerHTML='';PLAY=-1;return}
+  layer.style.display='block';
+  if(layer.children.length!==c.items.length){
+    layer.innerHTML='';
+    c.items.forEach(function(it,k){
+      var b=document.createElement('button');
+      b.type='button';b.title=it.n;b.setAttribute('aria-label',it.n);b.innerHTML=ICON_PLAY;
+      b.onclick=function(){playSound(k)};
+      layer.appendChild(b);
+    });
+  }
+  positionSound();paintSound();
+}
+function show(){
+  stopSound();
+  var img=document.getElementById('sl');
+  img.src='/i/'+L+'-'+pad(I+1)+'.webp';
+  img.alt=(L==='ar'?'شريحة ':'Slide ')+(I+1);
+  document.getElementById('ct').textContent=(I+1)+' / '+N[L];
+  document.getElementById('pv').disabled=I===0;
+  document.getElementById('nx').disabled=I===N[L]-1;
+  document.getElementById('hint').textContent=cfg().hint;
+  [].forEach.call(document.querySelectorAll('#th img'),function(t,i){t.className=(i===I?'on':'')});
+  document.getElementById('hint').dir=(L==='en'?'ltr':'rtl');
+  document.getElementById('nps').textContent=(L==='ar'?'إيقاف':'Stop');
+  buildSound();
+}
+function thumbs(){
+  var h='';for(var i=0;i<N[L];i++){h+='<img src="/i/'+L+'-'+pad(i+1)+'.webp" data-i="'+i+'" alt="">'}
+  var t=document.getElementById('th');t.innerHTML=h;
+  [].forEach.call(t.querySelectorAll('img'),function(x){x.onclick=function(){I=+x.dataset.i;show()}});
+}
+function setLang(l){
+  if(!N[l])return;
+  L=l;I=0;
+  [].forEach.call(document.querySelectorAll('.lang2 button'),function(b){b.className=(b.getAttribute('data-l')===l?'on':'')});
+  thumbs();show();
+}
+document.getElementById('pv').onclick=function(){if(I>0){I--;show()}};
+document.getElementById('nx').onclick=function(){if(I<N[L]-1){I++;show()}};
+document.getElementById('nps').onclick=stopSound;
+document.getElementById('au').onended=function(){PLAY=-1;paintSound()};
+[].forEach.call(document.querySelectorAll('.lang2 button'),function(b){b.onclick=function(){setLang(b.getAttribute('data-l'))}});
+document.getElementById('fs').onclick=function(){var s=document.querySelector('.ivst');if(document.fullscreenElement){document.exitFullscreen()}else if(s.requestFullscreen){s.requestFullscreen()}};
+addEventListener('keydown',function(e){if(e.key==='ArrowLeft')document.getElementById('nx').click();if(e.key==='ArrowRight')document.getElementById('pv').click()});
+addEventListener('resize',positionSound);
+document.getElementById('sl').onload=positionSound;
+var x0=null;
+document.querySelector('.ivst').addEventListener('touchstart',function(e){x0=e.touches[0].clientX});
+document.querySelector('.ivst').addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<40)return;if(dx>40&&e.target.closest('.ivsnd'))return;if(dx>0)document.getElementById('pv').click();else document.getElementById('nx').click()});
+thumbs();show();
+</script>
+<script src="ai.js?v=202612211513" defer></script>
+<script src="navbar.js?v=202612211513" defer></script>
+<script src="shelf-theme.js?v=202612211513" defer></script>
+</body></html>

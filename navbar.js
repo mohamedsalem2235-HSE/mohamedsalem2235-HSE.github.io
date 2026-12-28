@@ -104,7 +104,7 @@
     + '#fxbottomnav .fxlinks::-webkit-scrollbar{height:0}'
     + '#fxbottomnav .fxlinks a{display:inline-block;flex:0 0 auto;color:#fff;text-decoration:none;font-size:13px;font-weight:700;'
     + 'background:#ffffff1a;border:1px solid #ffffff2e;border-radius:999px;padding:8px 13px;line-height:1.2}'
-    + '#fxbottomnav .fxlinks a.on{background:#e6a52b;color:#0f2a47;border-color:#e6a52b}'
+    + '#fxbottomnav .fxlinks a.on{background:#15803d;color:#fff;border-color:#0d5c2b}'
     /* الزرار في وضع «فوق»: عايم فوق زرار «أسأل» مباشرة عشان ما يغطيهوش */
     + '#fxtog{position:static;background:#1a8f4c;color:#fff;border:1.5px solid #1a8f4c;'
     + 'border-radius:999px;padding:3px 8px;font:inherit;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;line-height:1.15}'
