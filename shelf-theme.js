@@ -6,8 +6,8 @@
 (function () {
   var KEY = 'fx.theme';
   var THEMES = [
-    { id: 'classic', name: 'الكلاسيك' },
     { id: 'shelf', name: 'الرفوف' },
+    { id: 'classic', name: 'الكلاسيك' },
     { id: 'board', name: 'مجلة' },
     { id: 'dark', name: 'الليلي' }
   ];
@@ -260,10 +260,10 @@
     + '.top nav{order:5;flex:1 1 100%}'
     + 'html:not(.sh-on):not(.bd-on) .top nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;overflow:visible}'
     + 'html:not(.sh-on):not(.bd-on) .top nav a{display:flex;align-items:center;justify-content:center;text-align:center;width:auto;min-height:44px;padding:6px 6px;border-radius:10px;font-size:12.5px;line-height:1.2;white-space:normal;box-sizing:border-box}'
-    + '#fxTheme{display:inline-flex;align-items:center;height:34px;padding:2px;gap:0;background:#fff;border:1.5px solid #e6a52b;border-radius:999px;box-sizing:border-box;order:0;flex:0 0 auto}'
-    + '#fxTheme .fxt-b{appearance:none;-webkit-appearance:none;margin:0!important;border:0;background:transparent;color:#0f2a47;font:inherit;font-size:11px;font-weight:800;height:26px;line-height:26px;padding:0 5px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;flex:0 0 auto;min-width:max-content;cursor:pointer}'
+    + '#fxTheme{display:inline-flex;align-items:center;height:42px;padding:3px;gap:0;background:#fff;border:1.5px solid #e6a52b;border-radius:999px;box-sizing:border-box;order:0;flex:0 0 auto}'
+    + '#fxTheme .fxt-b{appearance:none;-webkit-appearance:none;margin:0!important;border:0;background:transparent;color:#0f2a47;font:inherit;font-size:13px;font-weight:800;height:34px;line-height:34px;padding:0 9px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;flex:0 0 auto;min-width:max-content;cursor:pointer}'
     + '#fxTheme .fxt-b.on{background:#1a8f4c;color:#fff}'
-    + '#fxTheme .fxt-b:focus-visible{outline:2px solid #e6a52b;outline-offset:1px}'
+    + '#fxTheme .fxt-b:focus-visible{outline:2px solid #e6a52b;outline-offset:1px}html.dk-on #fxTheme{background:#243140!important;border-color:#54677a!important}html.dk-on #fxTheme .fxt-b{color:#dfe9f3}html.dk-on #fxTheme .fxt-b.on{background:#146b39;color:#fff}'
     /* ---------- الديسكتوب: عرض واحد موحّد للأشكال الأربعة ---------- */
     + '@media (min-width:900px){html.sh-on main,html.bd-on main{max-width:560px;margin-left:auto;margin-right:auto}'
     + 'html.sh-on .top nav,html.bd-on .top nav{max-width:560px;margin-left:auto;margin-right:auto}'
@@ -616,9 +616,9 @@
       bkEl.style.margin = '0';
     }
     var ctlEl = document.getElementById('fxctl');
-    if (ctlEl && ctlEl.parentNode !== row) row.appendChild(ctlEl);
+    if (ctlEl && ctlEl.parentNode !== row && innerWidth > 600) row.appendChild(ctlEl);
     var btnEl = host.querySelector('a.btn');
-    if (btnEl && btnEl.parentNode !== row) row.appendChild(btnEl);
+    if (btnEl && btnEl.parentNode !== row && innerWidth > 600) row.appendChild(btnEl);
     if (box.parentNode !== row) row.appendChild(box);
     var tog = document.getElementById('fxtog');
     if (tog) tog.style.setProperty('display', 'inline-flex', 'important');

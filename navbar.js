@@ -6,11 +6,6 @@
   function setMode(m) { try { localStorage.setItem(K, m); } catch (e) {} }
 
   function build() {
-    var nav = document.querySelector('nav');
-    if (!nav) return;
-    var links = [].slice.call(nav.querySelectorAll('a'));
-    if (!links.length) return;
-
     var bar = document.createElement('div');
     bar.id = 'fxbottomnav';
 
@@ -22,27 +17,49 @@
     var bak = document.createElement('button');
     bak.id = 'fxnavback';
     bak.type = 'button';
-    bak.innerHTML = '\u2192';
+    bak.innerHTML = '<span aria-hidden="true" style="font-weight:900">\u2192</span> \u0631\u062C\u0648\u0639';
     bak.title = '\u0631\u062C\u0648\u0639';
     bak.setAttribute('aria-label', '\u0631\u062C\u0648\u0639');
     bak.addEventListener('click', function () { goBack(); });
 
     var wrap = document.createElement('div');
     wrap.className = 'fxlinks';
-    var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    wrap.innerHTML = links.map(function (a) {
-      var h = a.getAttribute('href') || '';
-      var file = h.split('#')[0].split('?')[0].split('/').pop().toLowerCase();
-      var on = file && file === here;
-      var ext = /^https?:/i.test(h);
-      return '<a href="' + h + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + (on ? ' class="on"' : '') + '>' + a.innerHTML + '</a>';
-    }).join('');
+    function fillLinks() {
+      var n = document.querySelector('nav');
+      var ls = n ? [].slice.call(n.querySelectorAll('a')) : [];
+      if (!ls.length) return false;
+      var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      wrap.innerHTML = ls.map(function (a) {
+        var h = a.getAttribute('href') || '';
+        var file = h.split('#')[0].split('?')[0].split('/').pop().toLowerCase();
+        var on = file && file === here;
+        var ext = /^https?:/i.test(h);
+        return '<a href="' + h + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + (on ? ' class="on"' : '') + '>' + a.innerHTML + '</a>';
+      }).join('');
+      return true;
+    }
+    fillLinks();
     bar.appendChild(wrap);
-
     document.body.appendChild(bar);
+    if (!wrap.children.length) {
+      var tries = 0, iv = setInterval(function () {
+        if (fillLinks() || ++tries > 40) clearInterval(iv);
+      }, 150);
+    }
+    var home = document.createElement('a');
+    home.id = 'fxhome';
+    home.href = 'index.html';
+    home.title = '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629';
+    home.setAttribute('aria-label', '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629');
+    home.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+      + 'stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3.5l9 7"/>'
+      + '<path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>'
+      + '<span>\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629</span>';
+
     var ctl = document.createElement('div');
     ctl.id = 'fxctl';
     ctl.appendChild(tgl);
+    ctl.appendChild(home);
     ctl.appendChild(bak);
 
     function here_file() { return (location.pathname.split('/').pop() || 'index.html').toLowerCase(); }
@@ -67,15 +84,28 @@
       var host = document.querySelector('.top') || document.querySelector('header');
       var brand = host && host.querySelector('.brand');
       if (host && brand) {
-        if (ctl.parentNode !== host) host.insertBefore(ctl, brand.nextSibling);
-        else if (ctl.previousSibling !== brand) host.insertBefore(ctl, brand.nextSibling);
+        var wrapEl = document.getElementById('fxbrandwrap');
+        if (!wrapEl) {
+          wrapEl = document.createElement('div');
+          wrapEl.id = 'fxbrandwrap';
+          brand.parentNode.insertBefore(wrapEl, brand);
+          wrapEl.appendChild(brand);
+        }
+        if (ctl.parentNode !== wrapEl) wrapEl.appendChild(ctl);
+      } else if (host) {
+        var h1 = host.querySelector('h1');
+        if (h1 && h1.parentNode === host) { if (ctl.previousSibling !== h1) host.insertBefore(ctl, h1.nextSibling); }
+        else if (ctl.parentNode !== host) host.insertBefore(ctl, host.firstChild);
       } else if (ctl.parentNode !== document.body) {
         document.body.appendChild(ctl);
       }
       var ar = m === 'bottom' ? '\u2191' : '\u2193';
-      tgl.innerHTML = 'Tabs <span style="font-size:18px;line-height:1;color:#ffd54a;font-weight:900;vertical-align:-3px">' + ar + '</span>';
+      tgl.innerHTML = 'Tabs <span style="font-size:14px;line-height:1;color:#ffd54a;font-weight:900">' + ar + '</span>';
       tgl.title = m === 'bottom' ? '\u0631\u062C\u0651\u0639 \u0627\u0644\u062A\u0627\u0628\u0627\u062A \u0641\u0648\u0642' : '\u0646\u0632\u0651\u0644 \u0627\u0644\u062A\u0627\u0628\u0627\u062A \u062A\u062D\u062A';
-      bak.style.display = (here_file() === 'index.html' && !location.hash) ? 'none' : '';
+      var isHome = (here_file() === 'index.html' && !location.hash);
+      home.style.display = isHome ? 'none' : '';
+      bak.style.display = isHome ? 'none' : '';
+      if (document.querySelector('.bkbar .bk')) bak.style.display = 'none';
       place();
     }
     function place() {
@@ -106,30 +136,93 @@
     + 'background:#ffffff1a;border:1px solid #ffffff2e;border-radius:999px;padding:8px 13px;line-height:1.2}'
     + '#fxbottomnav .fxlinks a.on{background:#15803d;color:#fff;border-color:#0d5c2b}'
     /* الزرار في وضع «فوق»: عايم فوق زرار «أسأل» مباشرة عشان ما يغطيهوش */
-    + '#fxtog{position:static;background:#1a8f4c;color:#fff;border:1.5px solid #1a8f4c;'
-    + 'border-radius:999px;padding:3px 8px;font:inherit;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;line-height:1.15}'
-    + 'body>#fxtog{position:fixed;top:auto;bottom:62px;left:12px;padding:8px 14px;font-size:12.5px}'
+    /* الزراير بنفس شكل تابس الموقع (أمبير بنفس الحد والخط) عشان تبقى زي باقي الصفحات */
+    + '#fxbrandwrap{display:flex;align-items:center;gap:10px;min-width:0}'
     + '#fxctl{display:flex;align-items:center;gap:6px;position:relative;z-index:3}'
-    + '@media (max-width:900px){#fxctl{order:7;margin-top:0;justify-content:flex-start}}'
-    + '#fxnavback{position:static;background:#fff;color:#0f2a47;border:1.5px solid #1a8f4c;border-radius:999px;width:26px;height:26px;'
-    + 'font:inherit;font-size:15px;font-weight:900;line-height:1;padding:0;cursor:pointer;white-space:nowrap}'
-    + 'html.navbottom #fxnavback{background:#fff;color:#0f2a47}'
-    + '#fxnavback:focus{outline:2px solid #e6a52b;outline-offset:2px}'
-    /* زرار الرجوع بقى واحد بس (البيل الكحلي). الزرار ده بيتخفي بدل ما يتشال،
-       عشان ميبقاش في الصفحة زرارين رجوع. */
-    + '#fxctl #fxnavback{display:none!important}'
-    + '#fxtog:focus{outline:2px solid #e6a52b;outline-offset:2px}'
-    + '#fxtog:active{opacity:.85}'
-    /* الزرار في وضع «تحت»: جوه الشريط نفسه، ملزوق فيه ومش عايم على المحتوى */
-    + 'html.navbottom #fxtog{background:#1a8f4c;color:#fff;border-color:#1a8f4c}'
+    + '@media (max-width:900px){#fxctl{order:7;margin-top:0;justify-content:flex-start;flex-wrap:wrap}}'
+    + '#fxctl>a,#fxctl>button{display:inline-flex;align-items:center;gap:5px;margin:0;font:inherit;'
+    + 'font-family:Cairo,"Segoe UI",Tahoma,sans-serif;font-size:13px;font-weight:700;'
+    + 'line-height:1.2;border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap;text-decoration:none;'
+    + 'background:#f5a623;color:#0f2a47;border:1px solid #d98b00;box-shadow:0 1px 2px rgba(0,0,0,.08)}'
+    + '#fxctl>a:hover,#fxctl>button:hover{background:#f7b64a}'
+    + '#fxtog{background:#1a8f4c;color:#fff;border:1px solid #14703c}'
+    + '#fxtog:hover{background:#1d9c55}'
+    + '#fxhome svg{width:14px;height:14px;display:block}'
+    + '#fxctl>:focus{outline:2px solid #e6a52b;outline-offset:2px}'
+    + 'body>#fxctl{position:fixed;bottom:62px;left:12px;z-index:9999}'
+    + 'html.navbottom #fxtog{background:#1a8f4c;color:#fff}'
     /* زرار «أسأل» بتاع الموقع يطلع فوق الشريط بدل ما يستخبى تحته */
-    + 'html.navbottom .ai-fab{bottom:calc(74px + env(safe-area-inset-bottom))!important}';
+    + 'html.navbottom .ai-fab{bottom:calc(74px + env(safe-area-inset-bottom))!important}'
+    /* ===== موبايل: صف واحد لأزرار الهيدر (Tabs / الرئيسية / رجوع / سجل مشاركة) بدون تكرار ===== */
+    + 'html:not(.fx-frame) #fxback#fxback{display:none!important;visibility:hidden!important}'
+    + 'html body .fx-home-bk.fx-home-bk{display:none!important;visibility:hidden!important}'
+    + 'html body .bkbar.bkbar{display:none!important}'
+    + 'html:not(.fx-frame) #fxnavback#fxnavback{display:inline-flex!important}'
+    + '@media (max-width:600px){'
+    + 'html body .top{flex-wrap:wrap!important}'
+    + 'html body .top{row-gap:6px!important}'
+    + 'html body #fxbrandwrap{flex:1 1 100%!important;height:auto!important;max-height:none!important;position:relative!important}'
+    + 'html #fxctl#fxctl>#fxMenu{order:0!important;position:static!important;left:auto!important;top:auto!important;'
+    + 'flex:0 0 30px!important;width:30px!important;height:30px!important;min-width:30px!important;padding:0!important;margin:0!important;border-radius:9px!important;'
+    + 'background:#f5a623!important;color:#0f2a47!important;border:1px solid #d98b00!important;box-shadow:none!important;'
+    + 'display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:15px!important;line-height:1!important}'
+    + 'html body #fxRow#fxRow{justify-content:center!important;width:100%!important}'
+    + 'html body #fxRow#fxRow>#fxTheme{margin:0 auto!important;direction:rtl!important}'
+    + 'html #fxctl#fxctl{position:static!important;display:flex!important;flex-direction:row-reverse!important;flex-wrap:nowrap!important;'
+    + 'align-items:center!important;justify-content:space-between!important;gap:4px!important;width:calc(100% + 8px)!important;max-width:none!important;'
+    + 'margin:6px -4px 0!important;padding:0!important;order:0!important;background:none!important;border:0!important;left:auto!important;right:auto!important;top:auto!important}'
+    + 'html #fxctl#fxctl>a,html #fxctl#fxctl>button{flex:1 1 auto!important;min-width:max-content!important;height:30px!important;min-height:0!important;padding:0 8px!important;justify-content:center!important;'
+    + 'font-size:12px!important;line-height:1!important;border-radius:9px!important;box-shadow:none!important;white-space:nowrap!important;position:static!important}'
+    + 'html #fxbrandwrap{order:1!important}html #fxctl#fxctl{order:2!important}html body #fxRow{order:3!important}'
+    + 'html #fxctl#fxctl>#fxtog{order:1!important}html #fxctl#fxctl>#fxhome{order:2!important}html #fxctl#fxctl>#fxnavback{font-size:12px!important;padding:0 8px!important}html #fxctl#fxctl>#btn{flex:1 1 auto!important;min-width:max-content!important;padding:0 8px!important;font-size:12px!important;white-space:nowrap!important}html #fxctl#fxctl>#fxnavback .fx-ar{font-size:11px!important}'
+    + 'html #fxctl#fxctl>#fxnavback{order:3!important}html #fxctl#fxctl>a.btn{order:4!important}'
+    + 'html #fxctl#fxctl>#fxhome,html #fxctl#fxctl>#fxnavback{flex:0 0 auto!important;width:auto!important;min-width:0!important;'
+    + 'justify-content:center!important;padding:0 11px!important;gap:4px!important}'
+    + 'html:not(.fx-frame) #fxnavback#fxnavback{display:inline-flex!important}'
+    + 'html #fxctl#fxctl #fxhome svg{width:13px;height:13px}'
+    + '}';
 
+  /* موبايل: نجمّع أزرار الهيدر في صف واحد ونشيل أي تكرار */
+  function unify(){
+    try {
+      var top = document.querySelector('.top'), ctl = document.getElementById('fxctl');
+      if (!top || !ctl) return;
+      var brand = document.getElementById('fxbrandwrap') || top.querySelector('.brand');
+      if (innerWidth <= 600) {
+        if (!ctl.__fxHome) ctl.__fxHome = { p: ctl.parentNode, n: ctl.nextSibling };
+        if (ctl.parentNode !== top) top.insertBefore(ctl, (brand && brand.parentNode === top) ? brand.nextSibling : top.firstChild);
+        var b = ctl.querySelector('a.btn') || top.querySelector('a.btn');
+        if (b && b.parentNode !== ctl) ctl.appendChild(b);
+        var mk = document.getElementById('fxMenu');
+        var home = /(^\/|\/index\.html?)$/i.test(location.pathname);
+        if (mk && home) {
+          if (!mk.__fxHome) mk.__fxHome = { p: mk.parentNode, n: mk.nextSibling };
+          if (mk.parentNode !== ctl) ctl.appendChild(mk);
+        } else if (mk && !home && mk.parentNode === ctl) {
+          if (mk.__fxHome && mk.__fxHome.p) mk.__fxHome.p.insertBefore(mk, mk.__fxHome.n || null);
+        }
+      } else {
+        if (ctl.__fxHome && ctl.__fxHome.p && ctl.parentNode !== ctl.__fxHome.p) {
+          ctl.__fxHome.p.insertBefore(ctl, ctl.__fxHome.n || null);
+        }
+        var b2 = ctl.querySelector('a.btn');
+        if (b2 && b2.parentNode !== top) top.appendChild(b2);
+        var mk2 = document.getElementById('fxMenu');
+        if (mk2 && mk2.__fxHome && mk2.__fxHome.p && mk2.parentNode !== mk2.__fxHome.p) {
+          mk2.__fxHome.p.insertBefore(mk2, mk2.__fxHome.n || null);
+        }
+      }
+    } catch (e) {}
+  }
   function start() {
     var st = document.createElement('style');
     st.textContent = css;
     document.head.appendChild(st);
     build();
+    unify();
+    [120, 400, 900, 1800, 3000].forEach(function (ms) { setTimeout(unify, ms); });
+    addEventListener('resize', unify);
+    addEventListener('orientationchange', function () { setTimeout(unify, 250); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

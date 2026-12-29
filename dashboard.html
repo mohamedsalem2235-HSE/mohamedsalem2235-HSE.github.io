@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة المؤشرات | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612211513"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f9e3b0"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})</script><style>
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة المؤشرات | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612211513"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f9e3b0"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=20261230g")})</script><style>
 #fA .fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0 12px}
 @media(min-width:700px){#fA .fgrid{grid-template-columns:repeat(4,1fr)}}
 #fA .fcard{background:#fff;border:1px solid #dfe6ec;border-radius:14px;padding:12px;text-align:center}
@@ -18,9 +18,66 @@
 #fA .fprog b{color:#0f2a47}
 #fA .fnote{font-size:12px;color:#5b6b73;margin:8px 2px 0;line-height:1.7;background:#fff8e6;border:1px solid #f0dca8;border-radius:12px;padding:10px 12px}
 </style>
-</head><body>
-<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html">تحليل الحوادث</a><a href="dashboard.html" class=on>لوحة المؤشرات</a><a href="forms.html">النماذج والسجلات الرسمية</a><a href="training.html">ملف التدريب</a><a href="induction.html">Safety Induction</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="la7a.html">لائحة الجزاءات</a><a href="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
-<main class="xm"><div class="xl"><div class="xh"><div class="xd"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#fff" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5z"/></svg><span>DATE: <b id="xdt">--</b></span></div><div class="xt">HSE DASHBOARD</div><img class="xg" src="logo.jpg" alt="SINCO"></div>
+<style>
+.xl .xh{position:sticky;top:var(--siteh,0px);z-index:60;background:#8ab0da;display:flex;align-items:center;gap:8px;padding:6px 10px;box-shadow:0 6px 14px rgba(11,20,32,.18)}
+.xl .xh .xt{flex:0 0 245px;width:245px;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xl .xh .xd{flex:0 0 auto;white-space:nowrap;min-width:172px;justify-content:center}
+.xl .xh .xg{flex:0 0 auto;margin-inline-start:auto}
+.xl .xh .dtab{flex:0 0 auto;font:800 9.5px/1 Arial,Helvetica,sans-serif;letter-spacing:.5px;text-decoration:none;border-radius:8px;
+ padding:6px 9px;background:#0f2a47;color:#fff;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.xl .xh .dtab.on{background:#15803d;box-shadow:inset 0 0 0 2px #0d5c2b,0 2px 6px rgba(0,0,0,.18)}
+@media(max-width:900px){
+ .xl .xh{display:grid;grid-template-columns:auto 1fr auto;row-gap:6px;padding:6px 8px}
+ .xl .xh .dtab{font-size:8.5px;padding:5px 7px}
+ .xl .xh .dtab-l{grid-row:1;grid-column:1/3;justify-self:start}
+ .xl .xh .dtab-r{grid-row:1;grid-column:3/4;justify-self:end}
+ .xl .xh .xd{grid-row:2;grid-column:1}
+ .xl .xh .xt{grid-row:2;grid-column:2}
+ .xl .xh .xg{grid-row:2;grid-column:3}
+}
+
+@media(min-width:901px){
+ .xl .xh{padding:9px 12px;gap:10px}
+ .xl .xh .dtab{font-size:12.5px;padding:8px 13px;border-radius:9px;flex:0 0 190px;width:190px;min-width:0;text-align:center;box-sizing:border-box}
+ .xl .xh .xt{font-size:20px}
+ .xl .xh .xd{font-size:12px}
+ .xl .xh .xg{height:34px}
+}
+@media(max-width:900px){.xl .xh .dtab{font-size:10px;padding:6px 9px;flex:0 0 auto;width:auto}.xl .xh .xt{font-size:14px;flex:1 1 auto;width:auto}}
+.top nav{display:none!important}
+.xm{padding-top:10px}
+.xl .xh{z-index:300;isolation:isolate}
+.xl .kbar{margin-top:2px}
+
+@media(max-width:900px){
+ body>.top{position:static!important}
+ main.xm{overflow:visible!important}
+ html,body{overflow:visible!important}
+ .xl .xh .xt{grid-row:3;grid-column:1/4;font-size:12px;letter-spacing:0}
+ .xl .xh .xd{grid-row:2;grid-column:1/3;justify-self:start}
+ .xl .xh .xg{grid-row:2;grid-column:3}
+ .xl .xh{top:0!important}
+}
+.xl .xh{display:flex!important;flex-wrap:nowrap!important;flex:0 0 auto!important;direction:ltr;align-items:center;gap:10px;background:linear-gradient(90deg,#0f2a47 0%,#1f3864 100%)!important;padding:11px 12px!important;border-radius:14px;min-height:60px}
+.xl .xh .xd{flex:0 0 auto!important;width:auto!important;min-width:0!important;grid-row:auto!important;grid-column:auto!important;justify-self:auto!important}
+.xl .xh .dtab{flex:0 0 auto!important;width:auto!important;grid-row:auto!important;grid-column:auto!important;justify-self:auto!important;background:#1b3a5c!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)!important}
+.xl .xh .dtab.on{background:#15803d!important;box-shadow:inset 0 0 0 1px #0d5c2b!important}
+.xl .xh .xt{flex:1 1 auto!important;width:auto!important;min-width:0;grid-row:auto!important;grid-column:auto!important;background:transparent!important;border:0!important;font-size:clamp(13px,1.6vw,20px)!important;text-align:center}
+.xl .xh .xg{flex:0 0 auto!important;margin-inline-start:auto!important;grid-row:auto!important;grid-column:auto!important;height:36px!important}
+@media(max-width:640px){
+ .xl .xh{display:grid!important;grid-template-columns:auto 1fr auto;grid-template-areas:"date date logo" "title title title" "adv adv cls";gap:7px 6px!important;padding:8px 9px!important;min-height:0}
+ .xl .xh .xd{grid-area:date!important;font-size:10px!important;padding:5px 7px!important}
+ .xl .xh .xt{grid-area:title!important;font-size:10.5px!important;letter-spacing:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px!important}
+ .xl .xh .dtab-l{grid-area:adv!important;font-size:9.5px!important;padding:7px 6px!important;letter-spacing:.3px!important}
+ .xl .xh .dtab-r{grid-area:cls!important;justify-self:stretch!important;font-size:9.5px!important;padding:7px 6px!important}
+ .xl .xh .xg{grid-area:logo!important;height:26px!important;margin:0!important}
+ .xl .xh .xd{max-width:none!important;min-width:0!important;justify-self:start!important;padding:5px 8px!important}
+ .xl .xh .xd span,.xl .xh .xd b{font-size:10.5px!important;line-height:1.2!important}
+ .xl .xh .xt{min-width:0!important;justify-self:stretch!important;text-align:center!important;font-size:11.5px!important}
+}
+</style></head><body>
+<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات والامتثال</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html">تحليل الحوادث</a><a href="dashboard.html" class=on>لوحة المؤشرات</a><a href="forms.html">النماذج والسجلات الرسمية</a><a href="training.html">ملف التدريب</a><a href="induction.html">Safety Induction</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="la7a.html">لائحة الجزاءات</a><a href="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
+<main class="xm"><div class="xl"><div class="xh"><div class="xd"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#fff" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5z"/></svg><span>DATE: <b id="xdt">--</b></span></div><a class="dtab dtab-l" href="advanced.html">ADVANCED DASHBOARD</a><div class="xt">HSE DASHBOARD</div><a class="dtab dtab-r on" href="dashboard.html">CLASSIC DASHBOARD</a><img class="xg" src="logo.jpg" alt="SINCO"></div>
 <div class="kbar" id="kb"></div><div class="kbn"><span>أهداف 2026 من ملف الأهداف ومؤشرات الأداء الرسمي · القيم من الشيت · الأهداف قابلة للتعديل</span> <button type="button" class="tgb" onclick="tgEdit()">تعديل الأهداف</button></div>
 <div id="err" class="derr" hidden>تعذّر تحميل البيانات الآن. تأكد من الاتصال بالإنترنت وحاول مرة أخرى بعد قليل.<br><button onclick="location.reload()">إعادة المحاولة</button></div>
 <div class="xsh"><div class="xs">1- HSE Observations</div><div class="asof" data-src="obs"></div></div><div class="flt" id="fo"></div><div class="kp" id="ko"></div><div id="co"></div>
@@ -35,6 +92,7 @@
 <div class="xsh"><div class="xs">9- Incidents Trend</div><div class="asof" data-src="incidents"></div></div><div id="cA"></div>
 <div class="xsh"><div class="xs x3">Benchmarking</div><div class="asof" data-src="obs + incidents"></div></div><div id="cx"></div>
 <div class="xsh"><div class="xs">10- لوحات إنذار الحريق</div></div><div id="fA"></div>
-<div class="xf">آخر تحديث للبيانات: <span id="upd">--</span> · أرقام مجمّعة بدون أسماء · <a href="dashboard-old.html">لوحة المؤشرات السابقة</a></div></div><script src="dashlive.js"></script><script src="fire_block.js"></script></main><footer>إعداد: HSE Manager / Mohamed Nagib · أداة استرشادية، المرجع الرسمي هو النص المنشور في الوقائع المصرية · بياناتك تبقى على جهازك فقط</footer><div id="fbm" class="fbm" onclick="if(event.target==this)fbClose()"><div class="fbbox"><button class="fbx" onclick="fbClose()" aria-label="إغلاق">✕</button><h3>شارك بملاحظتك</h3><p>امسح الكود بكاميرا الموبايل لفتح نموذج المشاركة والاستشارات. البيانات المرسلة لا يراها إلا مسئول السلامة.</p><img src="qr.jpg" alt="رمز QR لنموذج المشاركة والاستشارات" class="fbqr"><a class="btn" href="https://tally.so/r/M1NYB8" target="_blank" rel="noopener">أو افتح النموذج مباشرة ↗</a></div></div><script>function fbOpen(){document.getElementById('fbm').classList.add('on')}function fbClose(){document.getElementById('fbm').classList.remove('on')}addEventListener('keydown',e=>{if(e.key==='Escape')fbClose()});</script><script src="ai.js?v=202612211513"></script><script>window.FXB="20261221-1513";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612211513" defer></script><script src="shelf-theme.js?v=202612211513" defer></script></body></html><!-- v8 -->
+<div class="xf">آخر تحديث للبيانات: <span id="upd">--</span> · أرقام مجمّعة بدون أسماء · <a href="dashboard-old.html">لوحة المؤشرات السابقة</a></div></div><script src="fire_block.js"></script></main><footer>إعداد: HSE Manager / Mohamed Nagib · أداة استرشادية، المرجع الرسمي هو النص المنشور في الوقائع المصرية · بياناتك تبقى على جهازك فقط</footer><div id="fbm" class="fbm" onclick="if(event.target==this)fbClose()"><div class="fbbox"><button class="fbx" onclick="fbClose()" aria-label="إغلاق">✕</button><h3>شارك بملاحظتك</h3><p>امسح الكود بكاميرا الموبايل لفتح نموذج المشاركة والاستشارات. البيانات المرسلة لا يراها إلا مسئول السلامة.</p><img src="qr.jpg" alt="رمز QR لنموذج المشاركة والاستشارات" class="fbqr"><a class="btn" href="https://tally.so/r/M1NYB8" target="_blank" rel="noopener">أو افتح النموذج مباشرة ↗</a></div></div><script>function fbOpen(){document.getElementById('fbm').classList.add('on')}function fbClose(){document.getElementById('fbm').classList.remove('on')}addEventListener('keydown',e=>{if(e.key==='Escape')fbClose()});</script><script src="ai.js?v=202612211513"></script><script>window.FXB="20261221-1513";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612211513" defer></script><script>(function(){var n=0;function need(){var kb=document.getElementById("kb");return !kb||!kb.innerHTML.length;}function kick(){if(!need()||n>=6)return;n++;var s=document.createElement("script");s.src="dashlive.js?r="+Date.now();document.body.appendChild(s);setTimeout(kick,1000);}window.addEventListener("load",function(){setTimeout(kick,150);setInterval(function(){if(need())kick();},1500);});})();</script><script>(function(){var H=-1,t=null;function set(){t=t||document.querySelector(".top");if(!t)return;var cs=getComputedStyle(t);var v=(cs.position==="sticky"||cs.position==="fixed")?t.getBoundingClientRect().height:0;v=Math.max(0,Math.round(v));if(v!==H){H=v;document.documentElement.style.setProperty("--siteh",v+"px");}}window.addEventListener("load",set);window.addEventListener("resize",set);window.addEventListener("orientationchange",set);document.addEventListener("scroll",set,{passive:true,capture:true});try{if(window.ResizeObserver){var ro=new ResizeObserver(set);ro.observe(document.querySelector(".top")||document.body);}}catch(e){}try{if(window.MutationObserver){new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});}}catch(e){}[0,60,300,600,1200,2400].forEach(function(ms){setTimeout(set,ms)});set();})();</script>
+</body></html><!-- v8 -->
 
 <!-- v45 -->

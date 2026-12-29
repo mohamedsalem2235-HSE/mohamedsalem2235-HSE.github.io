@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تحليل الحوادث | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612211513"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f9e3b0"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})</script>
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تحليل الحوادث | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612211513"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f9e3b0"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=20261230g")})</script>
 <style>
  .ia-wrap{max-width:1100px;margin:0 auto;padding:0 16px}
  .ia-head{padding:22px 0 6px}
@@ -66,7 +66,8 @@
 
  /* ===== شريط أدوات التحليل ===== */
  .ia-ph{margin:10px 0 6px}
- .ia-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 6px;padding:5px;border-radius:14px;background:#fbfcfd;border:1px solid #e6ecf1;box-shadow:0 2px 8px #0b142012}
+ .ia-tools{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 6px;padding:5px;border-radius:14px;background:#fbfcfd;border:1px solid #e6ecf1;box-shadow:0 2px 8px #0b142012}
+ .ia-tools .t-nm{font-size:10px;line-height:1.2}
  .ia-tools.pinned{position:fixed;top:0;left:0;right:0;margin:0;border-radius:0;padding:4px 8px;z-index:6;box-shadow:0 3px 12px #0003}
  .ia-tools.pinned a{padding:4px 2px}
  .ia-tools a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border-radius:10px;text-decoration:none;color:var(--navy);font-size:10.5px;line-height:1.15;background:#fff;border:1px solid #e6ecf1;min-width:0;text-align:center}
@@ -126,7 +127,7 @@ body.ia-page .ia-fold-hd{margin:4px 0 0;padding:6px 10px;font-size:12.5px;border
 html.dk-on #iaDgBox{background:#16283c}
 html.dk-on #iaDgHd{color:#ffd54a;border-color:#1e3a55}
 </style></head><body class="ia-page">
-<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html" class=on>تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html">النماذج والسجلات الرسمية</a><a href="training.html">ملف التدريب</a><a href="induction.html">Safety Induction</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="https://hse-tools.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
+<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات والامتثال</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html" class=on>تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html">النماذج والسجلات الرسمية</a><a href="training.html">ملف التدريب</a><a href="induction.html">Safety Induction</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="https://hse-tools.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
 <main class="ia-wrap">
 
 <div class="ia-ph" id="iaPh"><div class="ia-tools" id="iaTools" aria-label="أدوات التحليل">
@@ -134,6 +135,7 @@ html.dk-on #iaDgHd{color:#ffd54a;border-color:#1e3a55}
  <a href="#/whywhy"><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.6a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.1 1-1.1 1.9"/><circle cx="12" cy="17" r=".95" fill="currentColor" stroke="none"/></svg></span><span class="t-nm">لماذا – لماذا</span></a>
  <a href="#/fta"><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.6" r="2.1"/><path d="M12 6.7v3M12 9.7H6.6M12 9.7h5.4M6.6 9.7v2.9M17.4 9.7v2.9"/><circle cx="6.6" cy="15" r="2.1"/><circle cx="17.4" cy="15" r="2.1"/></svg></span><span class="t-nm">شجرة الأعطال</span></a>
  <a href="#/bowtie"><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5l8 5.5-8 5.5v-11z"/><path d="M21 6.5l-8 5.5 8 5.5v-11z"/><path d="M11 12h2"/></svg></span><span class="t-nm">ربطة العنق</span></a>
+ <a href="#/bodymap"><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.4" r="2"/><path d="M12 6.4v6.2m0 0l-2.8 8.2m2.8-8.2l2.8 8.2M7.2 9.6l4.8-1 4.8 1"/></svg></span><span class="t-nm">خريطة الإصابات</span></a>
 </div></div>
 <div class="ia-fold" id="iaFold">
  <button type="button" class="ia-fold-hd" id="iaFoldBtn" aria-expanded="true" aria-controls="iaFoldBd">
@@ -246,7 +248,7 @@ html.dk-on #iaDgHd{color:#ffd54a;border-color:#1e3a55}
 (function(){
   var ph=document.getElementById('iaPh'), bar=document.getElementById('iaTools');
   if(!ph||!bar) return;
-  var TOOLS={ '#/fishbone':1, '#/whywhy':1, '#/fta':1, '#/bowtie':1 };
+  var TOOLS={ '#/fishbone':1, '#/whywhy':1, '#/fta':1, '#/bowtie':1, '#/bodymap':1 };
   var fold=document.getElementById('iaFold'), fbtn=document.getElementById('iaFoldBtn'), far=document.getElementById('iaFoldAr');
   function setFold(closed){ if(!fold) return; fold.classList.toggle('closed',!!closed); fbtn.setAttribute('aria-expanded', closed?'false':'true'); far.textContent = closed?'\u2193':'\u2191'; }
   if(fbtn) fbtn.addEventListener('click',function(){ setFold(!fold.classList.contains('closed')); });
@@ -261,7 +263,9 @@ html.dk-on #iaDgHd{color:#ffd54a;border-color:#1e3a55}
   [200,600,1400].forEach(function(ms){setTimeout(size,ms)});
 })();
 </script>
-<script>window.FXB="20261221-1513";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script>
+<script>window.FXB="20261221-1513";</script>
+<script src="body-muscles.umd.min.js"></script>
+<script src="bodymap.js"></script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script>
 <script>
 window.iaDiagram=function(id){
   var src=document.getElementById(id); if(!src) return;

@@ -1,0 +1,384 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المكتبة القانونية | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612211513"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f9e3b0"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=20261230g")})</script>
+<style>
+main{max-width:900px}
+.lw-s{width:100%;box-sizing:border-box;padding:11px 13px;border:1.5px solid #cfd8dc;border-radius:11px;font:inherit;font-size:15px;margin:10px 0;background:#fff;color:#0b1622}
+.lw-c{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:4px}
+.lw-c button{padding:8px 14px;border-radius:20px;border:1.5px solid #cfd8dc;background:#fff;font:inherit;font-weight:700;font-size:13px;color:#0f2a47;cursor:pointer}
+.lw-c button.on{background:#0f2a47;color:#fff;border-color:#0f2a47}
+.lw-h{font-weight:800;color:#0f2a47;font-size:15.5px;margin:18px 0 8px;padding-bottom:5px;border-bottom:2px solid #e1e6eb}
+.lw-h span{font-weight:600;font-size:12px;color:#5b6670}
+.lw-i{display:block;background:#fff;border:1px solid #e3e8ec;border-radius:12px;padding:12px 13px;margin:8px 0;text-decoration:none;color:inherit;cursor:pointer}
+.lw-i:active{background:#f4f7f9}
+.lw-i .t{font-weight:800;color:#0f2a47;font-size:15px;line-height:1.5}
+.lw-i .s{font-size:12.5px;color:#5b6670;line-height:1.6;margin-top:3px}
+.lw-b{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.lw-b span{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:20px;background:#eef3f7;color:#0f2a47}
+.lw-b span.y{background:#fff3cd;color:#7a5b00}
+.lw-b span.d{background:#e7f6ec;color:#0b5b31}
+.lw-b span.g{background:#0f2a47;color:#fff}
+.lw-b span.w{background:#fde2e2;color:#8f1016}
+.lw-empty{color:#5b6670;font-size:13px;padding:10px 0}
+.lwnote{background:#f7fafc;border:1px solid #e3e8ec;border-right:4px solid #b7791f;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.8;color:#3d4f5e;margin:12px 0}
+.lwnote b{color:#0f2a47}
+.lwmore{margin:22px 0 0;border:1px solid #e3e8ec;border-radius:12px;padding:10px 13px;background:#fff}
+.lwmore summary{font-weight:800;color:#0f2a47;font-size:14px;cursor:pointer;line-height:1.6}
+/* reader */
+.lwbar{position:relative;z-index:6;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3e8ec;border-radius:12px;padding:7px 9px;margin:10px 0 8px;box-shadow:0 4px 14px #0f2a4712}
+.lwbar-t{flex:1;min-width:0;text-align:center;line-height:1.35}
+.lwbar-t b{display:block;font-size:13.5px;color:#0f2a47;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lwbar-t span{font-size:11.5px;color:#5b6670}
+.lwb-b{border:1.5px solid #cfd8dc;background:#fff;color:#0f2a47;font:inherit;font-weight:800;font-size:12.5px;border-radius:10px;padding:8px 10px;cursor:pointer;white-space:nowrap;margin:0}
+.lwb-b:disabled{opacity:.35}
+#art{background:#fff;border:1px solid #e3e8ec;border-radius:14px;padding:14px 15px;margin:10px 0}
+#art h2{margin:0 0 10px;font-size:17px;color:#0f2a47;border-bottom:2px solid #eef2f5;padding-bottom:8px}
+#art .sec{font-size:11.5px;font-weight:800;color:#b7791f;margin:0 0 6px}
+#art p{margin:0 0 10px;font-size:16.5px;line-height:1.95;color:#0b1622}
+#art p:last-child{margin-bottom:0}
+mark{background:#ffe9a8;color:#0b1622;padding:0 2px;border-radius:3px}
+.tblnote{background:#fff7e0;border:1px solid #f0dfae;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.7;color:#5a4200;margin:0 0 10px}
+.tbl{margin:0;white-space:pre-wrap;font-family:inherit;font-size:14.5px;line-height:1.85;color:#0b1622;background:#fbfcfd;border:1px solid #eef2f5;border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.lwnav{display:flex;gap:8px;align-items:center;margin:4px 0 30px}
+.lwnav button{flex:1;border:1.5px solid #cfd8dc;background:#fff;color:#0f2a47;font:inherit;font-weight:800;font-size:14px;border-radius:11px;padding:12px;cursor:pointer;margin:0}
+.lwnav button:disabled{opacity:.35}
+.lwnav span{font-size:12px;color:#5b6670;white-space:nowrap}
+.lwjump{max-height:60vh;overflow:auto;border:1px solid #e3e8ec;border-radius:12px;background:#fff;margin:8px 0}
+.lwjump button{display:block;width:100%;text-align:right;background:#fff;border:0;border-bottom:1px solid #f0f4f6;font:inherit;font-size:14px;color:#0b1622;padding:10px 12px;cursor:pointer;margin:0;border-radius:0}
+.lwjump button.on{background:#eef3f7;font-weight:800;color:#0f2a47}
+.lwjump .jcap{position:sticky;top:0;background:#0f2a47;color:#fff;font-size:12.5px;font-weight:800;padding:8px 12px;z-index:1}
+.rres-i{border:1px solid #e3e8ec;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;cursor:pointer}
+.rres-i .l{font-size:12px;font-weight:800;color:#b3141c;margin-bottom:3px}
+.rres-i .x{font-size:14.5px;line-height:1.8;color:#0b1622}
+@media(max-width:520px){#art{padding:12px}#art p{font-size:16px;line-height:1.9}.lwbar{padding:6px 7px;gap:6px}.lwb-b{padding:7px 8px;font-size:12px}h1{font-size:25px;line-height:1.4;margin:2px 0 4px}.lead{font-size:14.5px;margin:4px 0 12px;line-height:1.75}.eyebrow{font-size:12px}.back{margin-bottom:8px;font-size:13px}#art h2{font-size:16px}.lw-c button{padding:7px 12px;font-size:12.5px}main{padding-top:14px}}
+</style></head><body>
+<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html" class=on>الأدوات والامتثال</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html">تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html">النماذج والسجلات الرسمية</a><a href="training.html">ملف التدريب</a><a href="induction.html">Safety Induction</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
+
+<main>
+<div id="vList">
+<a class="back" href="tools.html">← الأدوات والامتثال</a>
+<div class="eyebrow">المراجع</div>
+<h1>المكتبة القانونية <em>بالنص الكامل.</em></h1>
+<p class="lead">افتح القانون واقرأه مادة مادة، دوّر على كلمة وروح على المادة اللي فيها. النص كله محفوظ على جهازك، فالمكتبة بتفتح من غير نت.</p>
+
+<p class="lw-empty" id="stat" style="margin:0 0 4px"></p>
+<input class="lw-s" id="gq" type="search" placeholder="ابحث في كل القوانين: مادة، كلمة، رقم…" autocomplete="off">
+<div class="lw-c" id="cats"></div>
+<div id="gres"></div>
+<div id="laws"><div class="lw-empty" id="loading">بجيب نصوص القوانين…</div></div>
+
+<div class="lwnote" id="note"><b>اللي جوه المكتبة:</b> النص الكامل للملفات اللي نصها مقروء عندك. <b>اللي لسه برة:</b> كود الحريق المصري (٨٠٣ صفحة ممسوحة، مفيش نص يتقرأ) وباقي ملفات درايف — موجودة بلينكاتها تحت.</div>
+
+<details class="lwmore"><summary>بقية ملفات درايف (بلينكات، من غير نص على الموقع)</summary><div id="driveList"></div></details>
+</div>
+
+<div id="vRead" hidden>
+<div class="lwbar">
+ <button class="lwb-b" id="bk">→ القائمة</button>
+ <div class="lwbar-t"><b id="rTitle"></b><span id="rPos"></span></div>
+ <button class="lwb-b" id="jumpBtn">فهرس</button>
+</div>
+<input class="lw-s" id="rq" type="search" placeholder="دوّر جوه القانون ده…" autocomplete="off">
+<div id="jump" class="lwjump" hidden></div>
+<div id="rres"></div>
+<article id="art"></article>
+<div class="lwnav"><button id="prev">→ السابق</button><span id="pgn"></span><button id="next">التالي ←</button></div>
+</div>
+</main>
+
+<footer>إعداد: HSE Manager / Mohamed Nagib · الأداة استرشادية، والمرجع الرسمي هو النص المنشور في الوقائع المصرية · النص منسوخ من ملفاتك</footer>
+<script src="laws-data.js"></script>
+<script>
+(function(){
+"use strict";
+var D=null, byId={}, cur=null, curI=0, hashTerm='';
+var el=function(id){return document.getElementById(id)};
+function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* تطبيع للبحث: تشكيل، همزات، تاء مربوطة، أرقام عربية */
+function norm(s){
+ return String(s||'')
+  .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+  .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+  .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})
+  .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)})
+  .replace(/اا+/g,'ا')
+  .replace(/\s+/g,' ')
+  .toLowerCase().trim();
+}
+function terms(q){var n=norm(q);return n?n.split(' ').filter(function(w){return w.length>0}):[]}
+function hit(t,q){var n=norm(t);var ts=terms(q);for(var i=0;i<ts.length;i++){if(n.indexOf(ts[i])<0)return false}return true}
+function snip(t,q,len){
+ var n=norm(t), ts=terms(q), at=-1;
+ for(var i=0;i<ts.length;i++){var k=n.indexOf(ts[i]); if(k>=0&&(at<0||k<at))at=k}
+ if(at<0)at=0;
+ var start=at>90?at-90:0;
+ var s=t.slice(start,start+len);
+ return (start>0?'… ':'')+s+(start+len<t.length?' …':'');
+}
+function hl(t,q){
+ var s=esc(t);
+ var ts=terms(q);
+ if(!ts.length)return s;
+ var raw=String(q).trim().split(/\s+/).filter(Boolean);
+ raw.forEach(function(w){
+   var re=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','g');
+   s=s.replace(re,'<mark>$1</mark>');
+ });
+ return s;
+}
+
+/* ---------- القائمة ---------- */
+var CATS=['الكل','عمل','سلامة مهنية','بيئة','مخلفات','لائحة الشركة'];
+var cat='الكل', gq='';
+
+function drawCats(){
+ el('cats').innerHTML=CATS.map(function(c){return '<button data-c="'+esc(c)+'"'+(c===cat?' class="on"':'')+'>'+esc(c)+'</button>'}).join('');
+ Array.prototype.forEach.call(el('cats').querySelectorAll('[data-c]'),function(b){
+  b.onclick=function(){cat=b.getAttribute('data-c');drawCats();drawLaws()};
+ });
+}
+
+function lawCard(L){
+ var n=L.arts.length;
+ var badges='<span class="g">'+n+' مادة</span>'+(L.t?'<span>'+esc(L.t)+'</span>':'')+(L.y?'<span class="y">'+esc(L.y)+'</span>':'');
+ if(L.drive)badges+='<span class="d">ملف على درايف</span>';
+ return '<div class="lw-i" data-open="'+esc(L.id)+'"><div class="t">'+esc(L.n)+'</div>'+
+   (L.note?'<div class="s">'+esc(L.note)+'</div>':'')+
+   '<div class="lw-b">'+badges+'</div></div>';
+}
+
+function drawLaws(){
+ if(!D)return;
+ var q=norm(gq);
+ var list=D.laws.filter(function(L){
+   if(cat!=='الكل'&&L.c!==cat)return false;
+   if(!q)return true;
+   if(hit(L.n+' '+(L.note||'')+' '+L.c+' '+(L.y||''),gq))return true;
+   for(var i=0;i<L.arts.length;i++){if(hit(L.arts[i][1],gq))return true}
+   return false;
+ });
+ var h='';
+ CATS.slice(1).forEach(function(c){
+  var g=list.filter(function(L){return L.c===c});
+  if(!g.length)return;
+  h+='<div class="lw-h">'+esc(c)+' <span>('+g.length+')</span></div>';
+  g.forEach(function(L){h+=lawCard(L)});
+ });
+ el('laws').innerHTML=h||'<div class="lw-empty">مفيش قانون بالاسم ده. جرّب كلمة من نصه.</div>';
+ Array.prototype.forEach.call(el('laws').querySelectorAll('[data-open]'),function(n){
+  n.onclick=function(){location.hash='#/law/'+n.getAttribute('data-open')+'/1'};
+ });
+ drawGlobal();
+}
+
+/* ---------- بحث في كل القوانين ---------- */
+function drawGlobal(){
+ var box=el('gres');
+ if(!gq||norm(gq).length<2){box.innerHTML='';return}
+ var out=[],total=0;
+ D.laws.forEach(function(L){
+  if(cat!=='الكل'&&L.c!==cat)return;
+  var hits=[];
+  L.arts.forEach(function(a,i){ if(hit(a[0]+' '+a[1],gq)) hits.push(i) });
+  if(!hits.length)return;
+  total+=hits.length;
+  out.push({L:L,hits:hits});
+ });
+ if(!total){box.innerHTML='<div class="lw-empty">مفيش مادة فيها «'+esc(gq)+'» في '+esc(cat==='الكل'?'المكتبة':cat)+'.</div>';return}
+ var h='<div class="lw-h">نتيجة البحث <span>('+total+' مادة)</span></div>';
+ var shown=0;
+ out.forEach(function(g){
+  if(shown>=25)return;
+  h+='<div class="lw-h" style="border:0;margin:12px 0 4px;font-size:13.5px;color:#b3141c">'+esc(g.L.n)+' <span>('+g.hits.length+')</span></div>';
+  g.hits.slice(0,6).forEach(function(i){
+   if(shown>=25)return; shown++;
+   var a=g.L.arts[i];
+   h+='<div class="rres-i" data-go="'+esc(g.L.id)+'|'+(i+1)+'"><div class="l">'+esc(a[0])+'</div><div class="x">'+hl(snip(a[1],gq,190),gq)+'</div></div>';
+  });
+ });
+ if(total>shown)h+='<div class="lw-empty">فيه '+total+' نتيجة — دوّر بكلمة أضيق، أو افتح القانون وكمّل بحث جواه.</div>';
+ box.innerHTML=h;
+ Array.prototype.forEach.call(box.querySelectorAll('[data-go]'),function(n){
+  n.onclick=function(){
+   var p=n.getAttribute('data-go').split('|');
+   hashTerm=gq;
+   location.hash='#/law/'+p[0]+'/'+p[1]+(gq?'?q='+encodeURIComponent(gq):'');
+  };
+ });
+}
+
+/* ---------- القارئ ---------- */
+function openLaw(id,idx,term){
+ var L=byId[id];
+ if(!L)return;
+ cur=L; curI=Math.max(0,Math.min(L.arts.length-1,(idx||1)-1));
+ el('vList').hidden=true; el('vRead').hidden=false;
+ el('rq').value=term||'';
+ drawArticle();
+ window.scrollTo(0,0);
+ try{localStorage.setItem('law.last',JSON.stringify({id:id,i:curI}))}catch(e){}
+}
+function drawArticle(){
+ var L=cur,i=curI,a=L.arts[i];
+ el('rTitle').textContent=L.n;
+ el('rPos').textContent=a[0]+' · '+(i+1)+' من '+L.arts.length;
+ el('pgn').textContent=(i+1)+' / '+L.arts.length;
+ el('prev').disabled=i<=0; el('next').disabled=i>=L.arts.length-1;
+ var t=String(a[1]);
+ var body;
+ if(a[2]){
+  body='<div class="tblnote">الجدول ده منسوخ من ملف PDF، فترتيب الأعمدة مش مضمون — كل سطر هنا خانة. الأصل في الملف المرفوع، والبحث بيوصلك للسطر اللي فيه الكلمة.</div>'+
+   '<pre class="tbl">'+hl(t,el('rq').value)+'</pre>';
+ }else{
+  body=t.split('\n').filter(function(x){return x.trim()}).map(function(p){return '<p>'+hl(p,el('rq').value)+'</p>'}).join('');
+ }
+ el('art').innerHTML='<h2>'+esc(a[0])+'</h2>'+body;
+ el('jump').hidden=true;
+ el('jump').innerHTML='<div class="jcap">فهرس المواد ('+L.arts.length+') — دوس على المادة تفتحها</div>'+L.arts.map(function(x,j){
+  return '<button data-j="'+j+'"'+(j===i?' class="on"':'')+'>'+esc(x[0])+'</button>';
+ }).join('');
+ Array.prototype.forEach.call(el('jump').querySelectorAll('[data-j]'),function(b){
+  b.onclick=function(){go(parseInt(b.getAttribute('data-j'),10)+1)};
+ });
+}
+function go(n){
+ if(!cur)return;
+ curI=Math.max(0,Math.min(cur.arts.length-1,n-1));
+ var t=el('rq').value.trim();
+ location.hash='#/law/'+cur.id+'/'+(curI+1)+(t?'?q='+encodeURIComponent(t):'');
+ drawArticle();
+ window.scrollTo(0,0);
+}
+function backToList(){
+ cur=null;
+ location.hash='';
+ el('vRead').hidden=true; el('vList').hidden=false;
+ drawLaws();
+ window.scrollTo(0,0);
+}
+function searchInLaw(){
+ var q=el('rq').value.trim();
+ var box=el('rres');
+ if(!q||norm(q).length<2){box.innerHTML='';drawArticle();return}
+ var hits=[];
+ cur.arts.forEach(function(a,i){if(hit(a[0]+' '+a[1],q))hits.push(i)});
+ if(!hits.length){box.innerHTML='<div class="lw-empty">مفيش مادة فيها «'+esc(q)+'» جوه '+esc(cur.n)+'.</div>';el('art').innerHTML='';return}
+ var h='<div class="lw-h">'+hits.length+' مادة فيها «'+esc(q)+'»</div>';
+ hits.slice(0,40).forEach(function(i){
+  h+='<div class="rres-i" data-k="'+i+'"><div class="l">'+esc(cur.arts[i][0])+'</div><div class="x">'+hl(snip(cur.arts[i][1],q,190),q)+'</div></div>';
+ });
+ box.innerHTML=h;
+ el('art').innerHTML='';
+ Array.prototype.forEach.call(box.querySelectorAll('[data-k]'),function(n){
+  n.onclick=function(){el('rres').innerHTML='';go(parseInt(n.getAttribute('data-k'),10)+1)};
+ });
+}
+
+/* ---------- التوجيه ---------- */
+function route(){
+ var h=location.hash||'';
+ var m=h.match(/^#\/law\/([^\/]+)\/(\d+)/);
+ var qm=h.match(/\?q=([^&]+)/);
+ var term=qm?decodeURIComponent(qm[1]):'';
+ if(m&&D){openLaw(m[1],parseInt(m[2],10),term);return}
+ if(!D)return;
+ cur=null;
+ el('vRead').hidden=true; el('vList').hidden=false;
+}
+
+/* ---------- التحميل ---------- */
+function ready(data){
+ D=data; byId={};
+ D.laws.forEach(function(L){byId[L.id]=L});
+ el('loading')&&el('loading').remove();
+ drawCats(); drawLaws(); drawDrive();
+ var nart=0; D.laws.forEach(function(L){nart+=L.arts.length});
+ el('stat').textContent=D.laws.length+' قانون وقرار ولائحة · '+nart+' مادة بالنص الكامل';
+ var last=null;
+ try{last=JSON.parse(localStorage.getItem('law.last')||'null')}catch(e){}
+ if(last&&byId[last.id]&&!location.hash){
+  var b=document.createElement('div');
+  b.className='lw-i';b.style.borderColor='#b3141c';
+  b.innerHTML='<div class="t">كمّل من حيث ما وقفت</div><div class="s">'+esc(byId[last.id].n)+' — '+esc((byId[last.id].arts[last.i]||['',''])[0])+'</div><div class="lw-b"><span class="g">افتح ←</span></div>';
+  b.onclick=function(){location.hash='#/law/'+last.id+'/'+(last.i+1)};
+  try{el('laws').insertBefore(b,el('laws').firstChild)}catch(e){try{el('laws').appendChild(b)}catch(e2){}}
+ }
+ route();
+}
+function fail(){
+ el('laws').innerHTML='<div class="lw-empty">نصوص القوانين مش محمّلة. افتح الصفحة مرة واحدة والنت شغال، وبعد كده هتفتح أوفلاين.</div>';
+}
+var DATA_URL='https://hse-legaldata.mohamed-salem2235.workers.dev/lawdata.json';
+var CACHE='lawdata-v1', KEY='/lawdata.json';
+function fromCache(){
+ if(!window.caches)return Promise.resolve(null);
+ return caches.open(CACHE).then(function(k){return k.match(KEY)}).then(function(r){return r?r.json():null}).catch(function(){return null});
+}
+function fromNet(){
+ return fetch(DATA_URL,{cache:'no-store'}).then(function(r){
+  if(!r.ok)throw new Error('http '+r.status);
+  var copy=r.clone();
+  if(window.caches)caches.open(CACHE).then(function(k){return k.put(KEY,copy)}).catch(function(){});
+  return r.json();
+ });
+}
+function load(){
+ fromCache().then(function(cached){
+  if(cached){
+   ready(cached);
+   fromNet().then(function(fresh){
+    if(fresh&&fresh.stamp&&cached.stamp!==fresh.stamp&&el('vRead').hidden)ready(fresh);
+   }).catch(function(){});
+   return;
+  }
+  fromNet().then(ready).catch(fail);
+ }).catch(function(){fromNet().then(ready).catch(fail)});
+}
+
+/* ---------- ملفات درايف ---------- */
+function drawDrive(){
+ var box=el('driveList');
+ if(!box||!window.LAWS)return;
+ var order=['بيئة','مخلفات','حريق','سلامة مهنية','عمل'],by={};
+ window.LAWS.forEach(function(x){(by[x.c]=by[x.c]||[]).push(x)});
+ var h='';
+ order.forEach(function(c){
+  if(!by[c])return;
+  h+='<div class="lw-h">'+esc(c)+' <span>('+by[c].length+')</span></div>';
+  by[c].forEach(function(x){
+   var bd=(x.src==='drive'?'<span class="d">على درايف</span>':'<span class="w">لينك خارجي</span>');
+   if(/ملغى/.test(x.n))bd='<span class="w">ملغى</span>'+bd;
+   h+='<a class="lw-i" href="'+esc(x.u)+'" target="_blank" rel="noopener"><div class="t">'+esc(x.n)+'</div>'+
+     (x.s?'<div class="s">'+esc(x.s)+'</div>':'')+
+     '<div class="lw-b"><span>'+esc(x.t||'ملف')+'</span>'+(x.y?'<span class="y">'+esc(x.y)+'</span>':'')+bd+'<span>افتح ↗</span></div></a>';
+  });
+ });
+ box.innerHTML=h;
+}
+
+/* ---------- الأحداث ---------- */
+var tmr=null;
+el('gq').addEventListener('input',function(){gq=this.value.trim();clearTimeout(tmr);tmr=setTimeout(drawLaws,160)});
+el('bk').onclick=backToList;
+el('prev').onclick=function(){go(curI)};        /* curI هو فهرس المادة الحالية 0-based => السابق = curI */
+el('next').onclick=function(){go(curI+2)};
+el('jumpBtn').onclick=function(){el('jump').hidden=!el('jump').hidden};
+var rt=null;
+el('rq').addEventListener('input',function(){clearTimeout(rt);rt=setTimeout(searchInLaw,200)});
+addEventListener('hashchange',function(){
+ var h=location.hash||'';
+ var m=h.match(/^#\/law\/([^\/]+)\/(\d+)/);
+ var qm=h.match(/\?q=([^&]+)/);
+ if(m&&D){openLaw(m[1],parseInt(m[2],10),qm?decodeURIComponent(qm[1]):'')}
+ else if(D){el('vRead').hidden=true;el('vList').hidden=false}
+});
+addEventListener('keydown',function(e){
+ if(el('vRead').hidden)return;
+ if(e.key==='ArrowLeft')go(curI+2);
+ if(e.key==='ArrowRight')go(curI);
+});
+load();
+})();
+</script>
+<div id="fbm" class="fbm" onclick="if(event.target==this)fbClose()"><div class="fbbox"><button class="fbx" onclick="fbClose()" aria-label="إغلاق">✕</button><h3>شارك بملاحظتك</h3><p>امسح الكود بكاميرا الموبايل لفتح نموذج المشاركة والاستشارات. البيانات المرسلة لا يراها إلا مسئول السلامة.</p><img src="qr.jpg" alt="رمز QR لنموذج المشاركة والاستشارات" class="fbqr"><a class="btn" href="https://tally.so/r/M1NYB8" target="_blank" rel="noopener">أو افتح النموذج مباشرة ↗</a></div></div><script>function fbOpen(){document.getElementById('fbm').classList.add('on')}function fbClose(){document.getElementById('fbm').classList.remove('on')}addEventListener('keydown',e=>{if(e.key==='Escape')fbClose()});</script>
+<script src="ai.js?v=202612211513"></script>
+<script>window.FXB="20261221-1513";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){})}catch(e){}})();</script><script src="navbar.js?v=202612211513" defer></script><script src="shelf-theme.js?v=202612211513" defer></script></body></html>

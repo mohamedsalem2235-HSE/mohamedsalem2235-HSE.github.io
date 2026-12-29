@@ -64,7 +64,7 @@ if(emb&&FXCFG.parent){location.href=FXCFG.parent;return;}
 if(emb){try{window.parent.postMessage({fxAppBack:true},'*');}catch(e){}return;}
 if(document.referrer&&history.length>1&&document.referrer.indexOf(location.origin+'/')===0){history.back();return;}
 location.href=FXCFG.fallback;}</script>
-<script src="xlsx-lite.js"></script>
+<script src="off.js"></script><script src="queue.js"></script><script src="xlsx-lite.js"></script>
 <script>window.FXB="20261221-1516";</script>
 <script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store',method:'HEAD'}).then(function(r){var s=r.headers.get('X-FX-Build');if(!s||s===window.FXB)return;if(sessionStorage.getItem('fx.reloaded')===s)return;sessionStorage.setItem('fx.reloaded',s);location.reload();}).catch(function(){});}catch(e){}})();</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body>
@@ -246,10 +246,10 @@ function paint(records){
 function load(){
   var m=q('#m').value||curMonth();
   q('#csv').href='fxapi/export?m='+m+'&t='+Date.now();
-  fetch('fxapi/demo?m='+m+'&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  (window.OFF?OFF.json('fxapi/demo?m='+m,'fx.demo.'+m):fetch('fxapi/demo?m='+m+'&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){return {data:d};})).then(function(r){return r.data;}).then(function(j){
     DEMO.recs=j.records||[]; paintDemo();
   }).catch(function(){});
-  fetch('fxapi/rec?m='+m+'&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  (window.OFF?OFF.json('fxapi/rec?m='+m,'fx.rec.'+m):fetch('fxapi/rec?m='+m+'&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){return {data:d};})).then(function(r){return r.data;}).then(function(j){
     paint(j.records||[]);
   }).catch(function(){
     q('#list').innerHTML='<div class="note">ما قدرناش نحمّل السجلات. جرّب تحديث الصفحة.</div>';
@@ -314,7 +314,7 @@ fetch('fx-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r
       var m=(document.getElementById('m')||{}).value||curMonth();
       a.textContent='بيجهّز الملف…';
       Promise.all([
-        fetch('fxapi/rec?m='+m+'&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}),
+        (window.OFF?OFF.json('fxapi/rec?m='+m,'fx.rec.'+m):fetch('fxapi/rec?m='+m+'&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){return {data:d};})).then(function(r){return r.data;}),
         fetch('fx-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}),
         fetch('fxapi/demo?m='+m+'&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return {records:[]};})
       ]).then(function(res){
@@ -351,4 +351,4 @@ fetch('fx-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script></body></html>
+<script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js?v=20261230g")})</script></body></html>

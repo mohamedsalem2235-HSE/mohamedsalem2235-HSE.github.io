@@ -1,26 +1,39 @@
-/* SINCO HSE tools - service worker (offline shell) - v7: drops the pre-honey stylesheet from phones
-   v3 changes vs v2:
-   - each pre-cache download gives up after 8s, so install can never hang on a weak phone connection
-   - skipWaiting runs only after the pre-cache attempt finished
-   - if the new cache is incomplete, the previous version's cache is kept and used as a fallback
-   - a page that fails offline is looked up in every cache, by "page.html" and "/page"
-   - an online page load tops up an incomplete cache in the background */
-var C = 'sinco-v20261228-1537';
+/* SINCO HSE tools - service worker (offline) - v8
+   v8 changes vs v7:
+   - كل صفحات الموقع وملفاتها في الكاش المسبق، مش الصفحات الرئيسية بس
+   - لو النت بطيء أو واقف: الصفحة بتفتح من الكاش بعد 3.5 ثانية بدل ما تعلّق على الشبكة
+   - إصلاح مهم: طلبات البيانات (/fxapi/... و أي رابط فيه ?m= أو .json) بتتقابل بمفتاحها
+     الكامل. قبل كده الكاش كان بيتجاهل الشهر، فطلب شهر ممكن ياخد بيانات شهر تاني.
+   - الكاش القديم بيتشال بعد ما الكاش الجديد يكتمل
+*/
+var C = 'sinco-v20261230-2345';
 
-var PAGES = ['/', '/index.html','/dashboard.html','/tools.html','/forms.html','/checklist.html',
+var PAGES = ['/','/index.html','/dashboard.html','/tools.html','/forms.html','/checklist.html',
   '/heat.html','/tasks.html','/risk.html','/records.html','/hazards.html','/observations.html',
   '/obs-analysis.html','/confined.html','/noise.html','/injury.html','/team.html','/proc-forms.html',
-  '/dashboard-old.html','/audit.html','/whatsapp.html','/incident.html','/induction.html'];
+  '/dashboard-old.html','/audit.html','/whatsapp.html','/incident.html','/induction.html',
+  '/advanced.html','/firecheck.html','/fxcheck.html','/fxreg.html','/fxmonth.html','/fxcards.html',
+  '/fxscan.html','/actcheck.html','/emergency.html','/laws.html','/instructions.html','/training.html','/la7a.html','/la7a-law.html','/tbt-preview.html'];
 
-var ASSETS = ['/style.css','/manifest.webmanifest','/ai.js','/dashlive.js','/tools.js','/forms.js',
-  '/records.js','/team.js','/chk.js','/chk2.js','/chk-data.js','/sp-data.js','/data.js','/dash.js',
-  '/beacon.js','/icon-192.png','/icon-512.png','/apple-touch-icon.png','/logo.jpg','/photo.jpg','/photo_card.jpg','/qr.jpg'];
+var ASSETS = ['/style.css','/manifest.webmanifest','/off.js','/queue.js','/fxq.js',
+  '/ai.js','/dashlive.js','/tools.js','/forms.js','/records.js','/team.js','/chk.js','/chk2.js',
+  '/chk-data.js','/sp-data.js','/data.js','/dash.js','/beacon.js','/navbar.js','/shelf-theme.js',
+  '/fx-points.js','/fire_block.js','/xlsx-lite.js','/bodymap.js','/bodymap-dash.js',
+  '/incident-case.js','/incident-archive.js','/incident-export.js','/incident-models.js',
+  '/incident-taxonomy.js','/whywhy-tool.js','/fishbone-tool.js','/fta-tool.js','/bowtie-tool.js',
+  '/la7a-data.js','/tbt-data.js','/act-data.js','/emer-data.js','/laws-data.js','/fx-data.json','/fx-demo.json','/fx-register.json',
+  '/icon-192.png','/icon-512.png','/apple-touch-icon.png','/logo.jpg'];
 
 var PRECACHE = PAGES.concat(ASSETS);
-var ENOUGH = PRECACHE.length - 6;
+var ENOUGH = Math.max(8, Math.floor(PRECACHE.length * 0.8));
 
-/* a 307 (page.html -> /page) leaves response.redirected=true, and Chrome
-   refuses to show a redirected response as a page, so store a clean copy */
+/* البيانات الحيّة: مفتاحها كامل (بما فيه الشهر) — ممنوع نتجاهل الاستعلام */
+function isData(u) {
+  return /^\/fxapi\//.test(u.pathname) || /[?&]m=/.test(u.search) || /\.json$/.test(u.pathname);
+}
+
+/* 307 (page.html -> /page) بيرجّع response.redirected=true وكروم بيرفض يعرضه كصفحة،
+   فبنخزن نسخة نضيفة */
 function store(k, url, r) {
   var ct = r.headers.get('Content-Type') || '';
   var body = /text\/html/.test(ct)
@@ -32,7 +45,7 @@ function store(k, url, r) {
 function get(url, ms) {
   return new Promise(function (resolve) {
     var done = false;
-    var t = setTimeout(function () { if (!done) { done = true; resolve(null); } }, ms || 8000);
+    var t = setTimeout(function () { if (!done) { done = true; resolve(null); } }, ms || 12000);
     fetch(url, {cache: 'reload'}).then(function (r) {
       if (!done) { done = true; clearTimeout(t); resolve(r); }
     }).catch(function () { if (!done) { done = true; clearTimeout(t); resolve(null); } });
@@ -89,9 +102,11 @@ function altPaths(p) {
   return out;
 }
 
+/* مطابقة بالمسار: للصفحات بس بنتجاهل الاستعلام؛ للبيانات لازم المفتاح كامل */
 function lookup(cache, req, url) {
-  return cache.match(req, {ignoreSearch: true}).then(function (hit) {
+  return cache.match(req).then(function (hit) {
     if (hit) return hit;
+    if (isData(url)) return null;
     var alts = altPaths(url.pathname);
     return alts.reduce(function (chain, a) {
       return chain.then(function (found) { return found || cache.match(a, {ignoreSearch: true}); });
@@ -115,27 +130,46 @@ function fromCache(req, url) {
   });
 }
 
+/* الشبكة الأول، ولو عدّت المهلة نروح للكاش — والتحديث يكمل في الخلفية */
+function netFirst(req, ms) {
+  return new Promise(function (resolve, reject) {
+    var done = false;
+    var t = setTimeout(function () {
+      if (done) return;
+      done = true;
+      fromCache(req, new URL(req.url)).then(resolve, reject);
+    }, ms);
+    fetch(req).then(function (r) {
+      save(req, r.clone());
+      if (!done) { done = true; clearTimeout(t); resolve(r); }
+    }).catch(function (err) {
+      if (done) return;
+      done = true;
+      clearTimeout(t);
+      fromCache(req, new URL(req.url)).then(function (hit) { if (hit) resolve(hit); else reject(err); }, reject);
+    });
+  });
+}
+
 self.addEventListener('fetch', function (e) {
   var req = e.request;
-  if (req.method !== 'GET') return;                       // POST to the sheet/script needs internet anyway
+  if (req.method !== 'GET') return;                       // POST للسيرفر محتاج نت
   var url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;        // Google Sheets / Apps Script / Tally: leave to the network
+  if (url.origin !== self.location.origin) return;        // Google Sheets / Apps Script / Tally: شبكة
 
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(function (r) { save(req, r); topUp(); return r; })
-      .catch(function () {
-        return fromCache(req, url).then(function (hit) {
-          if (hit) return hit;
-          return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>بدون إنترنت</title><body style="font-family:system-ui;padding:24px;text-align:center"><h2>هذه الصفحة غير محفوظة على الجهاز</h2><p>افتحها مرة واحدة وأنت متصل بالإنترنت.</p><p><a href="/">العودة للرئيسية</a></p></body></html>',
-            {headers: {'Content-Type': 'text/html; charset=utf-8'}});
-        });
-      }));
+    e.respondWith(netFirst(req, 3500).then(function (r) { topUp(); return r; }).catch(function () {
+      return fromCache(req, url).then(function (hit) {
+        if (hit) return hit;
+        return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>بدون إنترنت</title><body style="font-family:system-ui;padding:24px;text-align:center"><h2>هذه الصفحة غير محفوظة على الجهاز</h2><p>افتحها مرة واحدة وأنت متصل بالإنترنت.</p><p><a href="/">العودة للرئيسية</a></p></body></html>',
+          {headers: {'Content-Type': 'text/html; charset=utf-8'}});
+      });
+    }));
     return;
   }
 
   e.respondWith(fetch(req).then(function (r) { save(req, r); return r; })
     .catch(function () {
-      return caches.open(C).then(function (k) { return k.match(req, {ignoreSearch: true}); })
-        .then(function (hit) { return hit || caches.match(req, {ignoreSearch: true}); });
+      return fromCache(req, url).then(function (hit) { if (hit) return hit; throw new Error('offline'); });
     }));
 });

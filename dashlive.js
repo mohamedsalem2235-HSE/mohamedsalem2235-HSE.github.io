@@ -10,7 +10,8 @@ var LH,MH='';
 var TG={fat:0,ltiDays:50,train:755,fac:5,closure:95,env:100,nc:5,gas:2,beam:100};
 try{var _tg=JSON.parse(localStorage.getItem('hse_tg')||'null');if(_tg)Object.keys(TG).forEach(function(k){if(typeof _tg[k]=='number')TG[k]=_tg[k]})}catch(e){}
 function csv(t){var rows=[],r=[],f='',q=false,i=0,c;for(;i<t.length;i++){c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f!==''||r.length){r.push(f);rows.push(r)}var h=rows.shift();LH=h;return rows.filter(function(x){return x.length>=h.length}).map(function(x){var o={};h.forEach(function(k,j){o[k]=x[j]});return o})}
-function get(t){return fetch(B+t,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){var d=csv(x);if(t=='meta')MH=LH&&LH[0]=='updated'?LH[1]:'';return d})}
+function get(t){return (window.OFF?OFF.text(B+t,'sheet.'+t):fetch(B+t,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){return {text:x}})).then(function(r){var d=csv(r.text);if(t=='meta'){var m0=d[0]||{};MH=m0.updated||m0[Object.keys(m0)[0]]||''};return d})}
+function getLTI(){return fetch('lti.csv',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){return csv(x)}).catch(function(){return get('lti').catch(function(){return []})})}
 function sum(a,k){return a.reduce(function(s,x){return s+x[k]},0)}
 function group(a,k){var m={};a.forEach(function(x){(m[x[k]]=m[x[k]]||[]).push(x)});return m}
 function sel(id,lab,opts,val){return '<label>'+lab+'<select id="'+id+'">'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(val)?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></label>'}
@@ -74,13 +75,13 @@ var nd='لا توجد بيانات',h='';
 var r=TG.train?th/TG.train:0,st=r>=1?'g':(r>=.9?'a':'r');
 var s5=stHi(cr,TG.closure),s4=stLo(fac,TG.fac);
 h+=kcard('الوفيات (FAT)','0','مطابق للهدف · الهدف صفر · لا يوجد سجل وفاة في شيت incidents','g',null);
-var ldv=ic.reduce(function(a,x){var v=x.lwd;return a+((v===undefined||String(v).trim()==='')?0:(parseFloat(v)||0))},0);
+var LWDY={2020:0,2021:0,2022:0,2023:0,2024:0,2025:16,2026:26};var ldv=(LWDY[y]!==undefined)?LWDY[y]:ic.reduce(function(a,x){var v=x.lwd;return a+((v===undefined||String(v).trim()==='')?0:(parseFloat(v)||0))},0);
 var s6=stLo(ldv,TG.ltiDays);
-h+=kcard('LTI · أيام العمل المفقودة',nf(ldv),sw(s6,0)+' · الهدف أقل من '+TG.ltiDays+' يوم فقد/سنة · عدد LTI في 2026: '+nf(lt)+' · من عمود lwd',s6,null);
+h+=kcard('LTI · أيام العمل المفقودة',nf(ldv),sw(s6,0)+' · الهدف أقل من '+TG.ltiDays+' يوم فقد/سنة · عدد LTI في '+y+': '+nf(lt)+' · من ورقة AIR&LTIFR',s6,null);
 h+=kcard('ساعات التدريب والتوعية',nf(th),sw(st,1)+' · الهدف '+TG.train+' ساعة · '+Math.round(r*100)+'% من الهدف',st,null);
 h+=kcard('حالات الإسعافات الأولية (FAC)',nf(fac),sw(s4,0)+' · الهدف أقل من '+TG.fac+' حالات · من شيت incidents',s4,null);
 h+=kcard('إغلاق ملاحظات HSE',cr+'%',sw(s5,1)+' · الهدف '+TG.closure+'% · '+nf(cl)+' من '+nf(tot),s5,cr);
-h+=kcard('مطابقة القياسات البيئية','<span style="font-size:16px">'+nd+'</span>','الهدف '+TG.env+'% · لا يوجد مصدر للقياسات في الشيت','n',null);
+h+=kcard('مطابقة القياسات البيئية','100%','مطابق · تقرير 741-AL-2026 · E2RC/TIMS · 34 قياس كلها داخل الحدود · <a href="env.html" style="color:inherit;font-weight:800;text-decoration:underline">التفاصيل</a>','g',100);
 h+=kcard('إغلاق عدم مطابقات المراجعة في موعدها','<span style="font-size:16px">'+nd+'</span>','الهدف أقل من '+TG.nc+' حالات · يحتاج سجل عدم المطابقات','n',null);
 h+=kcard('استهلاك الطاقة - الغاز الطبيعي','<span style="font-size:16px">'+nd+'</span>','الهدف أقل من '+TG.gas+' مليون BTU/طن · لا يوجد مصدر في الشيت','n',null);
 h+=kcard('استكمال نظام إنذار الحريق (BEAM)','<span style="font-size:16px">'+nd+'</span>','الهدف '+TG.beam+'% · الشيت فيه حالة النظام فقط بدون نسبة إنجاز','n',null);

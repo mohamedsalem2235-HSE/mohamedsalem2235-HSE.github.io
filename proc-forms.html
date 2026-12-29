@@ -8,11 +8,133 @@
 .lb{display:inline-block;padding:8px 14px;border-radius:9px;background:#b3141c;color:#fff;text-decoration:none;font-weight:600;font-size:13px;margin:2px 0 2px 6px}.lb.alt{background:#fff;color:#0f2a47;border:1px solid #cfd9e1}
 .sb{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.sb input,.sb select{padding:10px;border:1px solid #cfd9e1;border-radius:10px;font:inherit;background:#fff}.sb input{flex:1;min-width:200px}
 .tw2{overflow-x:auto}.ft2{border-collapse:collapse;width:100%;min-width:720px;background:#fff}.ft2 th,.ft2 td{border:1px solid #dbe3ea;padding:9px 10px;text-align:right;font-size:14px;vertical-align:middle}.ft2 th{background:#eef3f6}.cd{font-weight:700;color:#b3141c;white-space:nowrap}
-.sb input{min-width:0}#vf,.pc{min-width:0;max-width:100%}.pc h3{overflow-wrap:anywhere}@media(max-width:700px){.ft2{min-width:0}.ft2 th,.ft2 td{padding:6px 4px;font-size:12px}.lb{padding:6px 8px;font-size:12px;margin:2px}.cd{white-space:normal;word-break:break-all}}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f9e3b0"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})</script></head><body>
-<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html">تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html">النماذج والسجلات الرسمية</a><a href="training.html">ملف التدريب</a><a href="induction.html">Safety Induction</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="proc-forms.html" class=on>نماذج الإجراءات</a><a href="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a><a href="la7a.html">لائحة الجزاءات</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
+.sb input{min-width:0}#vf,.pc{min-width:0;max-width:100%}.pc h3{overflow-wrap:anywhere}@media(max-width:700px){.ft2{min-width:0}.ft2 th,.ft2 td{padding:6px 4px;font-size:12px}.lb{padding:6px 8px;font-size:12px;margin:2px}.cd{white-space:normal;word-break:break-all}}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f9e3b0"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=20261230g")})</script><style id="fxProcM">
+#ptabs{display:flex;gap:8px;margin:0 0 10px;flex-wrap:nowrap}
+#ptabs button{flex:1 1 0;min-width:0;padding:9px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#0f2a47;font:inherit;font-weight:800;font-size:13px;line-height:1.2;cursor:pointer;white-space:nowrap}
+#ptabs button.on{background:#15803d;color:#fff;border-color:#0d5c2b}
+html.dk-on #ptabs button{background:#1b2733;color:#dfe9f3;border-color:#2a3d4f}
+html.dk-on #ptabs button.on{background:#146b39;color:#fff;border-color:#27c07a}
+#paneInsp .inote{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.75}
+#paneInsp .inote b{color:#0f2a47}
+@media (max-width:600px){
+main{padding-top:10px!important}
+.hdrf{margin:0 0 8px!important}
+.hdrf .eyebrow{font-size:10.5px!important;margin:0 0 2px!important;line-height:1.35!important}
+.hdrf h1{font-size:18px!important;line-height:1.28!important;margin:0 0 4px!important;letter-spacing:-.2px!important}
+.hdrf p.lead{font-size:11.5px!important;line-height:1.5!important;margin:0!important}
+#ptabs{margin:6px 0 8px!important}
+#ptabs button{font-size:12px!important;padding:8px 4px!important}
+}
+</style><style id="fxIns">
+#paneInsp{font-size:14px}
+.ipick{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 10px}
+.ipick button{padding:8px 13px;border-radius:10px;border:1.5px solid #cfd9e1;background:#fff;color:#0f2a47;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer;line-height:1.2}
+.ipick button.on{background:#0f2a47;color:#fff;border-color:#0f2a47}
+.irow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.ipb{background:#b3141c;color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;margin:0}
+.ihint{font-size:12px;color:#5b6670}
+#isheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ihd{margin-bottom:8px;border-bottom:2px solid #0f2a47;padding-bottom:6px}
+.ihd .iht{font-size:17px;font-weight:800;color:#0f2a47}
+.ihd .ihs{font-size:11.5px;color:#5b6670;margin-top:2px}
+.im{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin:8px 0 10px}
+.im div{display:flex;align-items:flex-end;gap:6px;font-size:12px;color:#3d4f5e}
+.im div span{white-space:nowrap;font-weight:700;color:#0f2a47}
+.im div i{flex:1;border-bottom:1px dotted #9aa9b4;height:14px}
+.itb{width:100%;border-collapse:collapse;margin:0 0 10px}
+.itb th,.itb td{border:1px solid #cfd9e1;padding:4px 6px;font-size:12px;vertical-align:middle}
+.itb th{background:#eef3f6;font-weight:800;color:#0f2a47;font-size:11.5px;text-align:center}
+.itb td.tt{line-height:1.6}
+.itb td.n,.itb th.n{width:22px;text-align:center;color:#5b6670}
+.itb td.rf,.itb th.rf{width:66px;text-align:center;font-weight:700;color:#b3141c;font-size:11px;white-space:nowrap}
+.itb td.ck,.itb th.ck{width:42px;text-align:center}
+.itb td.nt,.itb th.nt{width:80px}
+.itb .bx{display:inline-block;width:12px;height:12px;border:1.3px solid #0f2a47;border-radius:2px;vertical-align:middle}
+.icf{margin-top:8px;border-top:2px dashed #b7791f;padding-top:5px}
+.icfh{font-size:11.5px;font-weight:800;color:#7a5b00;background:#fff7e0;border:1px solid #f0dfae;border-radius:8px;padding:6px 9px;margin-bottom:7px;line-height:1.6}
+.itb.cf th{background:#fdf6e3;color:#7a5b00}
+.itb.cf td.rf{color:#7a5b00}
+.isg{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:16px 0 6px}
+.sgl{border:1px solid #cfd9e1;border-radius:9px;padding:8px 10px;font-size:11.5px;color:#3d4f5e;display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 6px}
+.sgl b{width:100%;font-size:12px;color:#0f2a47;margin-bottom:2px}
+.sgl i{flex:1;border-bottom:1px solid #8d9ca7;height:14px;min-width:40px}
+.sgl i.si{flex:0 0 70px}
+.sgl i.sd{flex:0 0 60px}
+.ift{font-size:10px;color:#7b8894;text-align:center;margin-top:6px}
+@media (max-width:600px){
+ #isheet{padding:10px}
+ .im{grid-template-columns:1fr}
+ .itb th,.itb td{font-size:10.5px;padding:3px 4px}
+ .itb td.nt,.itb th.nt{width:46px}
+ .itb td.rf,.itb th.rf{width:52px}
+ .isg{grid-template-columns:1fr}
+ .ihd .iht{font-size:15px}
+}
+@page{size:A4 portrait;margin:9mm}
+@media print{
+ .top,footer,#ptabs,#paneProc,.noprint,.ipick,.irow,#fbm{display:none!important}
+ #fxTheme,#fxMenu,#fxShelf,#fxBoard,#fxBot,#fxDark,#fxRow,#fxctl,#fxhome,#fxbrandwrap,#fxnavback,#fxbottomnav,#fxtog,#hseIntro,#aihv,#fxback,#fxDw,#fxDwTab{display:none!important}
+ #isheet{border:0!important;border-radius:0!important;padding:0!important}
+ main{padding:0!important;max-width:none!important}
+ #paneInsp{display:block!important}
+ #isheet{border:0;border-radius:0;padding:0}
+ .ihd .iht{font-size:13pt}
+ .ihd .ihs{font-size:7.6pt}
+ .itb th,.itb td{font-size:8.1pt;padding:0.9mm 1.3mm;line-height:1.45}
+ .itb tr{page-break-inside:avoid}
+ .itb .bx{width:3.6mm;height:3.6mm}
+ .icfh{font-size:7.6pt;padding:1.1mm 1.8mm;margin-bottom:1.4mm}
+ .isg{page-break-inside:avoid;margin-top:3mm}
+ .sgl{font-size:7.9pt;padding:1.2mm 1.8mm}
+ .ift{font-size:7pt}
+}
+</style></head><body>
+<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات والامتثال</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html">تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html">النماذج والسجلات الرسمية</a><a href="training.html">ملف التدريب</a><a href="induction.html">Safety Induction</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="proc-forms.html" class=on>نماذج الإجراءات</a><a href="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a><a href="la7a.html">لائحة الجزاءات</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
 <main><div class="hdrf"><div class="eyebrow">نظام الإدارة المتكامل · ISO 45001 / ISO 14001</div><h1>نماذج الإجراءات. <em>كل نماذج سينكو في جدول واحد.</em></h1><p class="lead">ابحث باسم النموذج أو كوده، أو اختر الإجراء من القائمة، وافتح النموذج PDF أو حمّل نسخة Word/Excel.</p></div>
-<div class="phead"><b style="font-size:13px">نماذج الإجراءات - كل نماذج سينكو في جدول واحد</b><div style="font-size:8.5px;color:#333;margin-top:1mm">قرار 250 لسنة 2026 · نظام الإدارة المتكامل ISO 45001 / ISO 14001</div></div><div id="vf"><div class="sb"><input id="q" placeholder="ابحث: F02 أو جزء من الاسم أو الإجراء"><select id="sel"></select></div><div class="note" id="cnt"></div><div class="tw2"><table class="ft2"><thead><tr><th>#</th><th>اسم النموذج</th><th>اسم الإجراء</th><th>كود النموذج</th><th>الملف</th></tr></thead><tbody id="tb"></tbody></table></div></div>
-<script src="sp-data.js"></script><script>
+<div class="noprint" id="ptabs"><button type="button" class="on" data-p="proc">نماذج الإجراءات</button><button type="button" data-p="insp">نماذج التفتيش</button></div><div id="paneProc"><div class="phead"><b style="font-size:13px">نماذج الإجراءات - كل نماذج سينكو في جدول واحد</b><div style="font-size:8.5px;color:#333;margin-top:1mm">قرار 250 لسنة 2026 · نظام الإدارة المتكامل ISO 45001 / ISO 14001</div></div><div id="vf"><div class="sb"><input id="q" placeholder="ابحث: F02 أو جزء من الاسم أو الإجراء"><select id="sel"></select></div><div class="note" id="cnt"></div><div class="tw2"><table class="ft2"><thead><tr><th>#</th><th>اسم النموذج</th><th>اسم الإجراء</th><th>كود النموذج</th><th>الملف</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</div></div><div id="paneInsp" hidden>
+<div class="ipick noprint" id="ipick"></div>
+<div class="irow noprint"><button type="button" id="iprint" class="ipb">طباعة القائمة A4</button><span class="ihint">كل قائمة لوحدها على ورقة A4، وفي آخرها خطّان للتوقيع.</span></div>
+<div id="isheet"></div>
+</div>
+<script>
+var INS=[{"id":"elec","n":"أعمال الكهرباء","items":[["الآلات والمعدات الكهربائية مطابقة للمواصفات ومزودة بوسائل وقاية ذاتية وطارئة","28/1"],["لافتات إرشادية واضحة بجوار المعدات الكهربائية فيها تعليمات السلامة","28/2"],["الأجزاء المتحركة ومولدات الحركة محاطة بحواجز مثبتة بإحكام لا تُزال بسهولة","28/3، 28/4"],["فحص دوري للحواجز وأجهزة السلامة والتأكد من صلاحيتها","28/5"],["حظر تشغيل آلة غير صالحة للعمل حتى تمام إصلاحها بمعرفة شخص مؤهل","28/6"],["عند الصيانة أو الإصلاح: إيقاف المعدة وعزل كل مصادر الطاقة وتأمينها ضد إعادة التشغيل + تصريح عمل","28/8"],["وسيلة إيقاف طوارئ واضحة وسهلة الوصول ومختبرة دوريًا والعاملون مدربون عليها","28/11"],["العدد الكهربائية الدوارة موصولة بالأرض (Grounded) والعازل على الأسلاك سليم","31/7"],["أغطية حماية على جميع العدد ذات الأجزاء الدوارة قبل استعمالها","31/6"],["العدد الكهربائية مزودة بمفتاح تشغيل وإيقاف سليم","31/15"],["حظر استخدام العدد الكهربائية في أجواء فيها أبخرة قابلة للاشتعال إلا إذا كانت مصممة لهذه الأجواء","31/10"],["استخدام عدد بمقابض معزولة عند العمل على الأجهزة الكهربائية","31/12"],["لا يوجد تحميل زائد على الدوائر الكهربائية","3/11"],["أنظمة تأريض كافية لتفريغ الشحنات الاستاتيكية وأسطح مضادة للكهرباء الساكنة في المناطق المعرضة","47/1، 47/2"],["ربط (Bonding) لتوحيد فرق الجهد عند تداول أو تفريغ السوائل القابلة للاشتعال","47/3-د"],["تصريح عمل معتمد قبل الأعمال الكهربائية غير الروتينية","60/1"],["عزل مصادر الطاقة بأقفال (Lock) وبطاقات تحذير (Tag) باسم المسؤول وتاريخه","61/4، 61/6"]],"conf":["قراءة مقاومة التأريض بقيمة محددة (أوم) وبمعدل دوري — القرار يطلب تأريضًا كافيًا بدون رقم أو تكرار","درجة حماية لوحات الكهرباء (IP) مناسبة للبيئة (أتربة/رطوبة/غبار)","مدة صلاحية تصريح العمل الكهربائي ومتى يُجدَّد — القرار يطلب الغلق بانتهاء الوردية فقط","كهربائي مؤهل ومعتمد مسؤول عن كل لوحة ومذكور بالاسم"]},{"id":"ladder","n":"السلالم","items":[["كل سلم مصمم لتحمل الحمولة القصوى المقررة له بما لا يقل عن أربعة أمثالها","39/1"],["فحص بصري لكل سلم قبل كل استخدام، وخروج التالف من الخدمة فورًا بلافتة «خطر - لا تستخدم»","39/2"],["درجات السلم خالية من الزيوت والشحوم والمواد الزلقة","39/3"],["السلم مستخدم للغرض المصمم له فقط وغير مستخدم كمنصة عمل أو سقالة","39/4"],["ثلاث نقاط اتصال مع السلم أثناء الصعود والنزول وعدم حمل الأدوات باليد","39/5"],["لا يُستخدم سلم معدني أثناء العمل على المعدات الكهربائية أو قربها إلا بعد فصل التيار","39/6"],["لا يُحرَّك السلم أثناء اعتلاء العامل له","39/7"],["المسافة الرأسية بين الدرجات منتظمة ٢٥–٣٥ سم، وعرض السلم لا يقل عن ٣٠ سم","39/8، 39/9"],["السلم على سطح مستوٍ ومؤمَّن ضد الانزلاق، وغير موضوع على صناديق أو براميل","39/11"],["زاوية ميل السلم لا تقل عن ٧٥° والمسافة الأفقية بين قاعدته والحائط ربع طوله","39/12"],["السلم يمتد فوق سطح الوصول مسافة لا تقل عن ١ متر","39/13"],["السلالم المزدوجة مفتوحة بالكامل وأذرع التباعد مثبتة، ولا وقوف على الدرجة العلوية","39/14، 39/15"],["مسافة آمنة من خطوط الطاقة عند استخدام سلالم معدنية (جدول ٢٢ المرفق)","39/16"],["السلالم الثابتة ٦ م أو أكثر مزودة بنظام حماية من السقوط، ولا يُعتمد على قفص الحماية وحده","40/1، 40/2"],["بسطة للسلالم الثابتة التي يزيد ارتفاعها عن ٣٦٠ سم بعرض ٥٥ سم وعمق ٧٥ سم على الأقل","40/5"],["فراغ خلفي لا يقل عن ١٨ سم بين الدرجات وأي جسم خلفها","40/8"],["فحص دوري للسلالم الثابتة واستبعاد المعيب فورًا بلافتة تحذيرية","40/13، 40/15"],["منصة هبوط أو استراحة للسلالم الثابتة كل ١٥ متر كحد أقصى","40/12"]],"conf":["ترقيم السلالم بكود وسجل فحص لكل سلم بالرقم","فئة/تصنيف السلم (مثل EN 131) ومدى مناسبته للاستخدام الصناعي","ربط السلم من أعلى لمنع الإزاحة — القرار يطلب التأمين ضد الانزلاق فقط"]},{"id":"fire","n":"الحريق والأعمال الساخنة","items":[["موافقة الحماية المدنية قبل التشغيل ومستند صلاحية المنشأة محفوظ","3/1"],["المخلفات والمواد القابلة للاشتعال تُجمع وتُتخلص منها دوريًا وليست متروكة في الممرات أو المناور","3/2"],["أجهزة ومعدات مكافحة الحريق معتمدة ومطابقة للمواصفات القياسية","3/3"],["مصدر احتياطي للطاقة الكهربائية يضمن تشغيل أجهزة الطوارئ عند انقطاع التيار","3/4"],["صيانة دورية لأجهزة الإنذار والكواشف والمكافحة بمعرفة مؤهلين ومسجلة في السجل","3/5"],["أبواب ومخارج الطوارئ سهلة الفتح في اتجاه الخروج وخالية من العوائق","3/6"],["لافتات ولوحات إرشادية للسلامة في أماكن ظاهرة وواضحة","3/7"],["عدد كافٍ من العمال مدرب على الوقاية من الحريق ومكافحته واستخدام معدات الإطفاء","3/8"],["أماكن مخصصة ومؤمَّنة لتخزين المواد القابلة للاشتعال","3/10"],["لا يوجد تحميل زائد على الدوائر الكهربائية","3/11"],["مصادر مياه وحنفيات حريق متوفرة مع خزانات احتياطية عند الحاجة","3/12"],["نقطة أو أكثر للتجمع آمنة وخالية من العوائق على الدوام","6/4"],["تصريح عمل ساخن قبل أي عمل ساخن خارج المناطق المخصصة","30/1"],["المواد القابلة للاشتعال أُزيلت من نصف قطر ١١ مترًا حول منطقة العمل الساخن أو غُطيت بستائر مقاومة للحريق","30/3، 30/4"],["معدات إطفاء مناسبة وجاهزة للاستخدام الفوري بجوار منطقة العمل الساخن","30/5"],["مراقب حريق مؤهل ومجهز بوسيلة إطفاء موجود أثناء العمل الساخن","30/6"],["مراقبة الموقع بعد انتهاء العمل الساخن لمدة لا تقل عن ٣٠ دقيقة","30/8"],["لا أعمال ساخنة على حاويات سبق استخدامها لمواد قابلة للاشتعال إلا بعد التنظيف والتطهير والتحقق من خلوها من الأبخرة","30/9"],["تهوية طبيعية أو ميكانيكية كافية في مناطق الأعمال الساخنة","30/10"]],"conf":["عدد وأنواع الطفايات المطلوبة لكل مساحة أو منطقة — القرار يطلب توفرها واعتمادها بدون عدد","مدة صلاحية تصريح العمل الساخن ومتى يُجدَّد خلال الوردية","اعتماد وتدريب مراقب الحريق (جهة التدريب ومدة الشهادة)","توفر كواشف دخان/حرارة في المخازن وأماكن التخزين"]},{"id":"scaff","n":"السقالات","items":[["التركيب والتعديل والفك بفنيين متخصصين ومؤهلين تحت إشراف متخصص بشهادة معتمدة في السقالات","24/1"],["التركيب والتعديل والفك وفق تعليمات الشركة المصنعة والأصول الصناعية المتعارف عليها","24/2"],["كل مكونات السقالة (مواسير، ألواح، رباطات، سلالم) مصنعة لدى جهات معتمدة ومطابقة وخالية من العيوب","24/3"],["وسائل حماية من السقوط للعاملين على ارتفاع مترين فأكثر (حواجز واقية + حماية شخصية)","24/4"],["حاجز علوي ارتفاعه ٩٥–١٢٠ سم وحاجز أوسط في منتصف المسافة","24/5"],["نقاط تثبيت وسائل الحماية الشخصية تتحمل قوة لا تقل عن ٢٢٥٠ كجم","24/6"],["الحواجز العلوية والوسطى تتحمل ضغطًا لا يقل عن ١٠٠ كجم في أي اتجاه","24/7"],["القوائم الرأسية متباعدة بمسافات متساوية لا تزيد عن ٢,٤ متر","24/8"],["حواجز قدم على جوانب وحواف المنصة بارتفاع لا يقل عن ١٥ سم","24/9"],["ألواح المنصة معدنية معتمدة أو خشبية بعرض لا يقل عن ٢٠ سم وسمك ٣,٨–٥ سم","24/13"],["الألواح خالية من الشروخ الأعمق من ٢ مم ومن التقوس أو الانحناء","24/14"],["لا إلقاء لمعدات أو مواد من السقالة، والإنزال بوسائل آمنة","24/12"],["السقالات في المناطق المأهولة مغطاة بستائر ومزودة بمظلات واقية للمارة","24/10"],["السقالة محمية من المحاور المرورية بحواجز من جميع الجهات","24/11"],["منصات العمل المفتوحة الجوانب التي يزيد ارتفاعها عن ١,٢ متر مزودة بحواجز ودرابزين","41/5"],["الممرات وأسطح السير ومنصات العمل خالية من العوائق","41/8"],["فحص يومي قبل كل وردية لأسطح العمل والمنصات للتأكد من متانتها","21/6"]],"conf":["بطاقة السقالة (Scaffold Tag) ولونها ومكان تعليقها — القرار لا يذكرها","الارتفاع أو عدد المنصات الذي يلزم عنده تصميم هندسي معتمد للسقالة","تأريض السقالة المعدنية القريبة من خطوط الكهرباء","اعتماد اسم الشخص المختص الذي يفحص السقالة ويسلمها قبل الاستخدام"]},{"id":"lift","n":"الرفع والأوناش","items":[["الالتزام بتعليمات وإرشادات الشركة المصنعة لمعدات وأدوات الرفع","32/1"],["منطقة العمل أسفل وحول مسار الحمل مؤمَّنة ولا يوجد بها غير المصرح لهم","32/2"],["لا يوجد أي شخص في نقطة عمياء لمشغل الونش أثناء الحركة","32/3"],["لا وقوف أو مرور أسفل الحمل المرفوع ولا صعود على الطرود أثناء رفعها أو إنزالها","32/4"],["استخدام حبال التوجيه (Taglines) لمنع تأرجح الحمل","32/5"],["الحمولة لا تتجاوز حمولة العمل الآمنة للونش أو لأدوات الربط","32/6"],["مشغل الونش يتبع إشارات شخص واحد مؤهل ومخصص لأعمال الإشارة","32/7"],["عمليات الرفع متوقفة عند الظروف الجوية غير المناسبة","32/8"],["الرفع متوقف عند رياح ٣٥ كم/س للأوناش المحمولة على ركائز و٤٨ كم/س للأوناش الزاحفة","32/10"],["منطقة الرفع مؤمَّنة بحواجز ولافتات داخل نصف قطر دوران الرافعة","32/11"],["الرافعة بعيدة عن حافة الحفر بمسافة تساوي عمق الحفر على الأقل (١,٥ مرة في التربة غير المستقرة)","32/12"],["مسافة أمان لا تقل عن ٣ أمتار من خطوط الكهرباء العلوية حتى ٥٠ ك.ف وتزيد مع الجهد","32/13"],["فحص يومي للأوناش وأدوات الرفع قبل الاستخدام مع الاحتفاظ بسجلات الفحص","32/14"],["فحص دوري بمعرفة مختص لا تتجاوز الفترة بينه وبين التالي ثلاثة أشهر","32/15"],["فحص واختبار مستقل معتمد: كل ٦ أشهر لرفع الأفراد وأدوات الرفع، و١٢ شهرًا للأوناش","32/16"],["خطة رفع مكتوبة ومعتمدة لعمليات الرفع الحرجة","32/17"],["الونش المتحرك مزود بكابحات توقف الرفع تلقائيًا وجدول الأحمال داخل مقصورة المشغل","33/1، 33/2"],["الأوناش البرجية: تنسيق بين الرافعات المتجاورة ومؤشر لقياس سرعة الرياح","34/1، 34/4"],["الربط بعمال مؤهلين ومعتمدين، وفحص الوايرات والسلاسل والأقفال قبل كل استخدام","35/1، 35/4"],["سلال رفع الأفراد: تصميم بمعامل أمان لا يقل عن ٥، واختبار ١٢٥٪ كل ٦ أشهر، ولوحة بيانات مقروءة","36/1، 36/2، 36/5"]],"conf":["تصريح رفع/خطة رفع إضافية عند تجاوز نسبة محددة من سعة الونش (مثل ٧٥٪)","فحص قدرة تحمل الأرض أو قاعدة الونش قبل التركيب — القرار يذكر الدعامات بدون قيمة","إشارات اليد القياسية المعتمدة التي يستخدمها المرشد","وجود مشرف رفع معتمد في كل وردية رفع"]},{"id":"excav","n":"الحفر والردم","items":[["تقرير تربة من جهة معتمدة يحدد نوع التربة ومنسوب المياه الجوفية قبل بدء العمل","22/1"],["رسومات المرافق السطحية والمدفونة (كابلات، مواسير) تم الحصول عليها من الجهات المعنية قبل الحفر","22/2"],["متابعة الأحوال الجوية وتأثيرها على سلامة العمال","22/3"],["تصريح عمل معتمد من مسؤول التنفيذ ومسؤول السلامة قبل أي أعمال حفر خطرة","22/4"],["جوانب الحفر الأعمق من ١,٢ متر مدعمة بدعائم مناسبة أو وسيلة آمنة أخرى","22/5-أ"],["تأمين الحفر بما يتناسب مع نوع التربة (رملية، طينية، صخرية، مفككة)","22/5-ب"],["نواتج الحفر غير متراكمة بجوار الحفر (على مسافة لا تقل عن ضعف العمق) وتُزال أولًا بأول","22/5-ج"],["سياج واقٍ حول الحفر بارتفاع متر على الأقل ومستمر حتى الردم","22/5-د"],["مشايات آمنة بعرض مناسب للعبور فوق الحفر والفتحات","22/5-ه"],["إشارات ولافتات تحذيرية قبل منطقة العمل مع إضاءة وإشارات خلال الليل","22/5-و"],["وسائل دخول وخروج آمنة للحفر ١,٢ متر فأكثر، والمسافة الأفقية لأقرب مخرج لا تزيد عن ٧,٥ متر","22/5-ز"],["الحفر مؤمَّن ضد تسرب المياه أو الانهيار","22/5-ح"],["تهوية كافية والجو صالح للتنفس مع قياس الغازات كلما اقتضت طبيعة العمل","22/5-ط"],["اتخاذ احتياطات ضد مخاطر جوف الأرض (جيوب غازات، كابلات كهربائية، مواسير غاز)","22/5-ي"],["الأعمال تحت إشراف جهات فنية وهندسية متخصصة ومعتمدة","20/1"],["مسؤول السلامة وافق ووقّع على التصريح وعلى الإجراءات الكفيلة بإزالة الخطر","20/3"],["في أعمال الهدم: فحص فني شامل قبل البدء ومشرف فني طوال التنفيذ والبدء من الأدوار العليا","23/1، 23/6"]],"conf":["عمق الحفر الذي يلزم عنده تصريح دخول وقياس غازات دوري — القرار يربطها بطبيعة العمل","تفتيش الحفر يوميًا بواسطة شخص مختص قبل كل وردية","مسافة المعدات والمواد الثقيلة من حافة الحفر","تثبيت سلالم دخول/خروج كل مسافة محددة داخل الحفر الطويلة"]}];
+(function(){
+function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var cur=0;
+function row(i,it,ref,cls){
+ return '<tr class="'+(cls||'')+'"><td class="n">'+(i)+'</td><td class="tt">'+esc(it)+'</td><td class="rf">'+esc(ref)+'</td>'
+  +'<td class="ck"><span class="bx"></span></td><td class="ck"><span class="bx"></span></td><td class="nt"></td></tr>';
+}
+function draw(){
+ var c=INS[cur],h='';
+ h+='<div class="ihd"><div class="iht">قائمة تفتيش: '+esc(c.n)+'</div>'
+  +'<div class="ihs">قرار وزير العمل رقم 250 لسنة 2026 — اللائحة المرفقة · '+c.items.length+' بندًا مرتبطة بنص المواد</div></div>';
+ h+='<div class="im"><div><span>الموقع / المكان</span><i></i></div><div><span>المقاول / الجهة</span><i></i></div>'
+  +'<div><span>التاريخ</span><i></i></div><div><span>المنفذ</span><i></i></div></div>';
+ h+='<table class="itb"><thead><tr><th class="n">#</th><th>البند</th><th class="rf">المرجع</th><th class="ck">مطابق</th><th class="ck">غير مطابق</th><th class="nt">ملاحظات</th></tr></thead><tbody>';
+ c.items.forEach(function(x,i){h+=row(i+1,x[0],'م. '+x[1])});
+ h+='</tbody></table>';
+ h+='<div class="icf"><div class="icfh">محتاج تأكيد — بنود مش مرتبطة بنص صريح في القرار 250، ملهاش رقم مادة، وتحتاج مراجعة قبل الاعتماد</div>';
+ h+='<table class="itb cf"><thead><tr><th class="n">#</th><th>البند</th><th class="rf">المرجع</th><th class="ck">مطابق</th><th class="ck">غير مطابق</th><th class="nt">ملاحظات</th></tr></thead><tbody>';
+ c.conf.forEach(function(x,i){h+=row('—',x,'—','cfr')});
+ h+='</tbody></table></div>';
+ h+='<div class="isg"><div class="sgl"><b>مسؤول السلامة</b><span>الاسم:</span><i></i><span>التوقيع:</span><i class="si"></i><span>التاريخ:</span><i class="sd"></i></div>'
+  +'<div class="sgl"><b>مسؤول التنفيذ</b><span>الاسم:</span><i></i><span>التوقيع:</span><i class="si"></i><span>التاريخ:</span><i class="sd"></i></div></div>';
+ h+='<div class="ift">قرار وزير العمل 250 لسنة 2026 — اللائحة المرفقة · إعداد: HSE Manager / Mohamed Nagib · البنود اللي عليها «محتاج تأكيد» مش منسوبة لمادة</div>';
+ document.getElementById('isheet').innerHTML=h;
+ var p=document.getElementById('ipick');
+ if(p)p.querySelectorAll('[data-i]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-i')===cur)});
+ try{localStorage.setItem('fx.ins.act',String(cur))}catch(e){}
+}
+var p=document.getElementById('ipick');
+p.innerHTML=INS.map(function(c,i){return '<button type="button" data-i="'+i+'">'+esc(c.n)+'</button>'}).join('');
+p.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){cur=+b.getAttribute('data-i');draw()}});
+try{var sv=parseInt(localStorage.getItem('fx.ins.act')||'0',10);if(sv>=0&&sv<INS.length)cur=sv}catch(e){}
+document.getElementById('iprint').onclick=function(){window.print()};
+draw();
+})();
+</script><script src="sp-data.js"></script><script>
 var D=window.SPD,$=function(i){return document.getElementById(i)};
 $('sel').innerHTML='<option value="">كل الإجراءات</option>'+D.procs.map(function(p){return '<option value="'+p.n+'">'+p.n+' - '+p.name+'</option>'}).join('')+'<option value="0">نماذج عامة</option>';
 function lk(f){var o='';if(f.f.pdf)o+='<a class="lb" href="'+f.f.pdf+'" target="_blank">PDF</a>';['docx','doc','xlsx'].forEach(function(k){if(f.f[k])o+='<a class="lb alt" href="'+f.f[k]+'" download>'+(k=='xlsx'?'Excel':'Word')+'</a>'});return o}
@@ -21,6 +143,11 @@ D.forms.forEach(function(f){f.h=nz(f.n+' '+f.pn+' '+f.c)});
 function rf(){var qs=$('q').value.trim().split(/\s+/).map(nz).filter(Boolean),s=$('sel').value,i=0;var r=D.forms.filter(function(f){return(s===''||String(f.p)===s)&&qs.every(function(t){return f.h.indexOf(t)>-1})});$('cnt').textContent=r.length+' نموذج من '+D.forms.length;$('tb').innerHTML=r.map(function(f){i++;return '<tr><td>'+i+'</td><td>'+f.n+'</td><td>'+f.pn+'</td><td class="cd">'+(f.c||'بدون كود')+'</td><td>'+lk(f)+'</td></tr>'}).join('')}
 $('q').oninput=rf;$('sel').onchange=rf;
 rf();
-</script></main><script src="ai.js?v=202612211513"></script><script>window.FXB="20261221-1513";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612211513" defer></script><script src="shelf-theme.js?v=202612211513" defer></script></body></html>
+</script><script>(function(){var t=document.getElementById('ptabs');if(!t)return;
+function show(p){var pr=document.getElementById('paneProc'),in_=document.getElementById('paneInsp');if(!pr||!in_)return;
+pr.hidden=(p!=='proc');in_.hidden=(p!=='insp');
+[].forEach.call(t.children,function(b){if(b.tagName==='BUTTON')b.classList.toggle('on',b.getAttribute('data-p')===p)});}
+t.addEventListener('click',function(e){var b=e.target;while(b&&b!==t&&b.tagName!=='BUTTON')b=b.parentNode;
+if(!b||b===t)return;show(b.getAttribute('data-p'));try{window.scrollTo({top:0,behavior:'smooth'})}catch(_){}});})();</script></main><script src="ai.js?v=202612211513"></script><script>window.FXB="20261221-1513";</script><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store",method:"HEAD"}).then(function(r){var s=r.headers.get("X-FX-Build");if(!s||s===window.FXB)return;if(sessionStorage.getItem("fx.reloaded")===s)return;sessionStorage.setItem("fx.reloaded",s);location.reload();}).catch(function(){});}catch(e){}})();</script><script src="navbar.js?v=202612211513" defer></script><script src="shelf-theme.js?v=202612211513" defer></script></body></html>
 
 <!-- v45 -->
