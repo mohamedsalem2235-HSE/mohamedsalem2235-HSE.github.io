@@ -634,14 +634,13 @@ P.exting={t:'الطفايات والفحص',ic:'🧯',kpi:y=>{const inv=FX.inv||
  const rec=Object.values(FX.recs).reduce((a,b)=>a+b,0);
  return [{lab:'أجهزة مسجلة',val:ex.length||'—',ic:'🧯',tip:'عدد الطفايات في سجل الموقع (fx-data.json)'},
  {lab:'مفتشين',val:(inv.inspectors||[]).length||'—',ic:'👷',tip:'عدد المفتشين المسجلين'},
- {lab:'سجلات فحص (4 شهور)',val:nf(rec),ic:'📝',c:'red',tip:'عدد سجلات الفحص المسجلة آخر 4 شهور — الشهر الحالي '+(FX.recs[curM()]||0)},
+ {lab:'سجلات فحص (4 شهور)',val:'—',ic:'📝',c:'red',tip:'السجلات الحية متاحة على الموقع الأساسي فقط'},
  {lab:'تغطية بيانات الأجهزة',val:full?nf(full)+'/'+ex.length:'—',ic:'📋',c:'amber',tip:'أجهزة عندها نوع/سعة/موقع مسجل. الباقي بياناته ناقصة.'}]},
  cards:y=>{const inv=FX.inv||{},ex=inv.extinguishers||[];
   const months=Object.keys(FX.recs).sort();
   const mrows=months.map(m=>[m.slice(5)+'/'+m.slice(2,4),FX.recs[m]]);
   const types=groupBy(ex.filter(e=>e.type),'type');
-  return [card('سجلات الفحص الشهري','آخر 4 شهور — من fxapi',mrows.some(r=>r[1])?bars(mrows,0,'سجل'):`<div style="text-align:center;font-size:11px;color:#63796F;line-height:1.9"><b style="font-size:15px;color:#12352B">صفر سجلات فحص</b><br>السجل على الموقع لسه فاضي لآخر 4 شهور<br><span style="font-size:9.5px">${mrows.map(r=>r[0]+': '+r[1]).join(' · ')}</span></div>`),
-  card('بيانات الأجهزة','من سجل الموقع',`<div style="display:flex;flex-direction:column;height:100%;min-height:0;gap:6px">
+  return [card('سجلات الفحص الشهري','متاحة على الموقع الأساسي',`<div style="text-align:center;font-size:11px;line-height:1.9"><b style="font-size:14px;color:#12352B">السجلات الحية غير متاحة في النسخة الاحتياطية</b><br><a href="https://hse.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener" style="color:#12352B;text-decoration:underline">افتح الموقع الأساسي لعرض السجلات</a></div>`),card('بيانات الأجهزة','من سجل الموقع',`<div style="display:flex;flex-direction:column;height:100%;min-height:0;gap:6px">
    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center">${bars(types,0,'جهاز')}</div>
    <div style="font-size:9.5px;color:#63796F;background:#F6FBF8;border-radius:9px;padding:5px 7px">${nf(ex.length-types.reduce((a,b)=>a+b[1],0))} جهاز من ${nf(ex.length)} بدون نوع/سعة/موقع مسجل — محتاج استكمال البيانات.</div></div>`)]}};
 P.systems={t:'أنظمة السلامة',ic:'🛡',kpi:y=>{const cc=(D.cctv||[])[0]||{},ps=(D.pest||[])[0]||{};
@@ -747,7 +746,7 @@ function route(){let h=location.hash.replace('#','');let sec=null;const AL={near
  PAGE=P[h]?h:'overview';buildNav();draw();window.scrollTo(0,0);
  if(sec){setTimeout(function(){const el=document.getElementById('sec-'+sec),pg=document.querySelector('.page.on');if(el&&pg)pg.scrollTop=el.offsetTop-6},120)}}
 addEventListener('hashchange',route);
-const FXB='https://hse.mohamed-salem2235.workers.dev/';
+const FXB='';
 function loadFX(){const ms=[0,1,2,3].map(i=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')});
  return Promise.all([(window.OFF?OFF.json(FXB+'fx-data.json','fx.data'):fetch(FXB+'fx-data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>({data:d}))).then(r=>r.data).catch(()=>null),

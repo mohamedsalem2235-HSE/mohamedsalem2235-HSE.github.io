@@ -164,6 +164,40 @@ def add_standby_overrides(blobs):
             raise RuntimeError('قالب مسار QR غير مكتمل')
         blobs[route] = page.encode('utf-8')
 
+    advanced = blobs.get('advanced.html')
+    if advanced is not None:
+        advanced = advanced.decode('utf-8', 'replace')
+        worker_base = re.compile(r"const FXB\s*=\s*['\"]https?://[^'\"]+\.workers\.dev/['\"]\s*;")
+        advanced, base_count = worker_base.subn("const FXB='';", advanced, count=1)
+        if base_count == 0 and not re.search(r"const FXB\s*=\s*(['\"])\s*\1\s*;", advanced):
+            raise RuntimeError('رابط بيانات النسخة الاحتياطية لا يزال يعتمد على خادم الموقع الأساسي')
+        if base_count > 1:
+            raise RuntimeError('وجدت أكثر من قاعدة بيانات خارجية في صفحة لوحة المؤشرات')
+        record_card = re.compile(
+            r"card\('سجلات الفحص الشهري','[^']*',mrows\.some\(r=>r\[1\]\)\?bars\(mrows,0,'سجل'\):`.*?`\),\s*card\('بيانات الأجهزة'",
+            re.S,
+        )
+        record_notice = (
+            "card('سجلات الفحص الشهري','متاحة على الموقع الأساسي',"
+            "`<div style=\"text-align:center;font-size:11px;line-height:1.9\">"
+            "<b style=\"font-size:14px;color:#12352B\">السجلات الحية غير متاحة في النسخة الاحتياطية</b><br>"
+            "<a href=\"https://hse.mohamed-salem2235.workers.dev/\" target=\"_blank\" rel=\"noopener\" "
+            "style=\"color:#12352B;text-decoration:underline\">افتح الموقع الأساسي لعرض السجلات</a></div>`),"
+            "card('بيانات الأجهزة'"
+        )
+        advanced, card_count = record_card.subn(record_notice, advanced, count=1)
+        if card_count == 0 and 'السجلات الحية غير متاحة في النسخة الاحتياطية' not in advanced:
+            raise RuntimeError('تعذر إظهار أن سجلات الفحص تتطلب الموقع الأساسي')
+        if card_count > 1:
+            raise RuntimeError('وجدت أكثر من بطاقة سجلات فحص في صفحة لوحة المؤشرات')
+        kpi_before = "val:nf(rec),ic:'📝',c:'red',tip:'عدد سجلات الفحص المسجلة آخر 4 شهور — الشهر الحالي '+(FX.recs[curM()]||0)"
+        kpi_after = "val:'—',ic:'📝',c:'red',tip:'السجلات الحية متاحة على الموقع الأساسي فقط'"
+        if kpi_before in advanced:
+            advanced = advanced.replace(kpi_before, kpi_after, 1)
+        elif kpi_after not in advanced:
+            raise RuntimeError('تعذر إيقاف رقم سجلات الفحص غير المتاح في النسخة الاحتياطية')
+        blobs['advanced.html'] = advanced.encode('utf-8')
+
 
 def main():
     manifest = json.load(open(os.path.join(TOOLS, 'manifest.json'), encoding='utf-8'))
