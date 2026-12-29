@@ -173,6 +173,14 @@ def add_standby_overrides(blobs):
             raise RuntimeError('رابط بيانات النسخة الاحتياطية لا يزال يعتمد على خادم الموقع الأساسي')
         if base_count > 1:
             raise RuntimeError('وجدت أكثر من قاعدة بيانات خارجية في صفحة لوحة المؤشرات')
+        record_api_reads = re.compile(
+            r"\.\.\.ms\.map\(m=>\(window\.OFF\?OFF\.json\(FXB\+'fxapi/rec\?m='\+m,'fx\.rec\.'\+m\):fetch\(FXB\+'fxapi/rec\?m='\+m,\{cache:'no-store'\}\)\.then\(r=>r\.json\(\)\)\.then\(d=>\(\{data:d\}\)\)\)\.then\(r=>\(r\.data\.records\|\|\[\]\)\.length\)\.catch\(\(\)=>0\)"
+        )
+        advanced, api_count = record_api_reads.subn('...ms.map(m=>0)', advanced, count=1)
+        if api_count == 0 and '...ms.map(m=>0)' not in advanced:
+            raise RuntimeError('تعذر إيقاف طلبات سجلات الفحص الحية في النسخة الاحتياطية')
+        if api_count > 1:
+            raise RuntimeError('وجد أكثر من طلب لسجلات الفحص في لوحة المؤشرات')
         record_card = re.compile(
             r"card\('سجلات الفحص الشهري','[^']*',mrows\.some\(r=>r\[1\]\)\?bars\(mrows,0,'سجل'\):`.*?`\),\s*card\('بيانات الأجهزة'",
             re.S,
@@ -196,6 +204,24 @@ def add_standby_overrides(blobs):
             advanced = advanced.replace(kpi_before, kpi_after, 1)
         elif kpi_after not in advanced:
             raise RuntimeError('تعذر إيقاف رقم سجلات الفحص غير المتاح في النسخة الاحتياطية')
+
+        type_groups_before = "const types=groupBy(ex.filter(e=>e.type),'type');"
+        type_groups_after = "const types=groupBy(ex.filter(e=>e.type),'type',()=>1);"
+        if type_groups_before in advanced:
+            advanced = advanced.replace(type_groups_before, type_groups_after, 1)
+        elif type_groups_after not in advanced:
+            raise RuntimeError('تعذر تصحيح أعداد أنواع الطفايات في النسخة الاحتياطية')
+        if advanced.count(type_groups_after) > 1:
+            raise RuntimeError('وجد أكثر من تجميع لأنواع الطفايات في لوحة المؤشرات')
+
+        incomplete_before = "nf(ex.length-types.reduce((a,b)=>a+b[1],0))} جهاز من ${nf(ex.length)} بدون نوع/سعة/موقع مسجل"
+        incomplete_after = "nf(ex.filter(e=>!e.type||!e.capacity||!e.location).length)} جهاز من ${nf(ex.length)} بدون نوع/سعة/موقع مسجل"
+        if incomplete_before in advanced:
+            advanced = advanced.replace(incomplete_before, incomplete_after, 1)
+        elif incomplete_after not in advanced:
+            raise RuntimeError('تعذر تصحيح عدد الأجهزة غير المكتملة في النسخة الاحتياطية')
+        if advanced.count(incomplete_after) > 1:
+            raise RuntimeError('ظهر أكثر من عدد للأجهزة غير المكتملة في لوحة المؤشرات')
         blobs['advanced.html'] = advanced.encode('utf-8')
 
 

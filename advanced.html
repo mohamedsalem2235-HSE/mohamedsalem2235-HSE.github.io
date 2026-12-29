@@ -639,10 +639,10 @@ P.exting={t:'الطفايات والفحص',ic:'🧯',kpi:y=>{const inv=FX.inv||
  cards:y=>{const inv=FX.inv||{},ex=inv.extinguishers||[];
   const months=Object.keys(FX.recs).sort();
   const mrows=months.map(m=>[m.slice(5)+'/'+m.slice(2,4),FX.recs[m]]);
-  const types=groupBy(ex.filter(e=>e.type),'type');
+  const types=groupBy(ex.filter(e=>e.type),'type',()=>1);
   return [card('سجلات الفحص الشهري','متاحة على الموقع الأساسي',`<div style="text-align:center;font-size:11px;line-height:1.9"><b style="font-size:14px;color:#12352B">السجلات الحية غير متاحة في النسخة الاحتياطية</b><br><a href="https://hse.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener" style="color:#12352B;text-decoration:underline">افتح الموقع الأساسي لعرض السجلات</a></div>`),card('بيانات الأجهزة','من سجل الموقع',`<div style="display:flex;flex-direction:column;height:100%;min-height:0;gap:6px">
    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center">${bars(types,0,'جهاز')}</div>
-   <div style="font-size:9.5px;color:#63796F;background:#F6FBF8;border-radius:9px;padding:5px 7px">${nf(ex.length-types.reduce((a,b)=>a+b[1],0))} جهاز من ${nf(ex.length)} بدون نوع/سعة/موقع مسجل — محتاج استكمال البيانات.</div></div>`)]}};
+   <div style="font-size:9.5px;color:#63796F;background:#F6FBF8;border-radius:9px;padding:5px 7px">${nf(ex.filter(e=>!e.type||!e.capacity||!e.location).length)} جهاز من ${nf(ex.length)} بدون نوع/سعة/موقع مسجل — محتاج استكمال البيانات.</div></div>`)]}};
 P.systems={t:'أنظمة السلامة',ic:'🛡',kpi:y=>{const cc=(D.cctv||[])[0]||{},ps=(D.pest||[])[0]||{};
  const com=sum((D.committee_month||[]).filter(r=>r.year==y),r=>num(r.topics_discussed));
  return [{lab:'كاميرات CCTV',val:cc.total_cameras||'—',ic:'📹',tip:'إجمالي الكاميرات · جديدة '+cc.new_cameras_added+' · خارج الخدمة '+cc.out_of_service},
@@ -750,7 +750,7 @@ const FXB='';
 function loadFX(){const ms=[0,1,2,3].map(i=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')});
  return Promise.all([(window.OFF?OFF.json(FXB+'fx-data.json','fx.data'):fetch(FXB+'fx-data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>({data:d}))).then(r=>r.data).catch(()=>null),
-  ...ms.map(m=>(window.OFF?OFF.json(FXB+'fxapi/rec?m='+m,'fx.rec.'+m):fetch(FXB+'fxapi/rec?m='+m,{cache:'no-store'}).then(r=>r.json()).then(d=>({data:d}))).then(r=>(r.data.records||[]).length).catch(()=>0))])
+  ...ms.map(m=>0))])
   .then(([inv,...cs])=>{FX.inv=inv;ms.forEach((m,i)=>FX.recs[m]=cs[i]||0)})}
 Promise.all([Promise.all(SHEETS.map(s=>(window.OFF?OFF.text(SRC+s,'sheet.'+s):fetch(SRC+s,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>({text:t})))
  .then(r=>{D[s]=csv(r.text)}).catch(()=>{if(s==='lti')return fetchLTI().then(function(t){D[s]=csv(t)});D[s]=D[s]||[]}))),loadFX()])
