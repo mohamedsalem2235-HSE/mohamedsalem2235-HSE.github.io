@@ -6,14 +6,14 @@
      الكامل. قبل كده الكاش كان بيتجاهل الشهر، فطلب شهر ممكن ياخد بيانات شهر تاني.
    - الكاش القديم بيتشال بعد ما الكاش الجديد يكتمل
 */
-var C = 'sinco-v20261230-2345';
+var C = 'sinco-v20261230-m1';
 
 var PAGES = ['/','/index.html','/dashboard.html','/tools.html','/forms.html','/checklist.html',
   '/heat.html','/tasks.html','/risk.html','/records.html','/hazards.html','/observations.html',
   '/obs-analysis.html','/confined.html','/noise.html','/injury.html','/team.html','/proc-forms.html',
   '/dashboard-old.html','/audit.html','/whatsapp.html','/incident.html','/induction.html',
   '/advanced.html','/firecheck.html','/fxcheck.html','/fxreg.html','/fxmonth.html','/fxcards.html',
-  '/fxscan.html','/actcheck.html','/emergency.html','/laws.html','/instructions.html','/training.html','/la7a.html','/la7a-law.html','/tbt-preview.html'];
+  '/fxscan.html','/emergency.html','/laws.html','/instructions.html','/training.html','/la7a.html','/la7a-law.html','/tbt-preview.html'];
 
 var ASSETS = ['/style.css','/manifest.webmanifest','/off.js','/queue.js','/fxq.js',
   '/ai.js','/dashlive.js','/tools.js','/forms.js','/records.js','/team.js','/chk.js','/chk2.js',

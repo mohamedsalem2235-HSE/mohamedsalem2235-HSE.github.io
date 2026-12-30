@@ -31,6 +31,7 @@
     folder: '<path d="M2.6 6.6c0-.9.7-1.6 1.6-1.6h4.6l2.2 2.6h8c.9 0 1.6.7 1.6 1.6v8.8c0 .9-.7 1.6-1.6 1.6H4.2c-.9 0-1.6-.7-1.6-1.6z" fill="#e0a02c"/><path d="M7 11.4h10M7 14.6h7" stroke="#4a2f14" stroke-width="1.7" stroke-linecap="round"/>',
     cap: '<path d="M12 4 1.8 8.6 12 13.2l10.2-4.6z" fill="#4a2f14"/><path d="M6.2 10.8v4.4c0 1.8 2.6 3.2 5.8 3.2s5.8-1.4 5.8-3.2v-4.4l-5.8 2.6z" fill="#2b6a44"/><path d="M20.6 9.4v5.8" stroke="#e0a02c" stroke-width="2" stroke-linecap="round"/>',
     gavel: '<path d="M3.4 19.4h9.2v1.8H3.4z" fill="#4a2f14"/><rect x="9.6" y="2.6" width="6.4" height="7.4" rx="1.2" transform="rotate(45 12.8 6.3)" fill="#b3141c"/><path d="M7.4 12.2 13.2 18" stroke="#4a2f14" stroke-width="2" stroke-linecap="round"/><path d="M15.6 4.2 20 8.6" stroke="#4a2f14" stroke-width="2.4" stroke-linecap="round"/>'
+    ,siren: '<path d="M6 14.4a6 6 0 0 1 12 0v2.8H6z" fill="#b3141c"/><path d="M4.2 17.4h15.6v2.4H4.2z" fill="#4a2f14"/><path d="M12 3.2v2.6M5.2 6.2l1.7 1.7M18.8 6.2l-1.7 1.7" stroke="#e0a02c" stroke-width="1.9" stroke-linecap="round"/>'
   };
 
   /* نفس ترتيب المعاينة اللي اتوافق عليها. m = نص من عنوان التاب في القائمة،
@@ -47,11 +48,11 @@
     { n: 'Safety Induction', i: 'slides', h: 'induction.html', m: 'Safety Induction' },
     { n: 'الطفايات', i: 'extinguisher', h: 'firecheck.html', m: 'الطفايات' },
     { n: 'الإجراءات', i: 'flow', h: 'proc-forms.html', m: 'الإجراءات' },
-    { n: 'لائحة الجزاءات', i: 'gavel', h: 'la7a.html', m: 'لائحة الجزاءات' },
     { n: 'الملاحظات', i: 'note', h: 'https://hse-tools.mohamed-salem2235.workers.dev/', m: 'الملاحظات' },
     { n: 'واتساب', i: 'chat', h: 'whatsapp.html', m: 'واتساب' },
     { n: 'مهامي', i: 'tasks', h: 'tasks.html', m: 'مهامي' },
-    { n: 'سجل الدخول', i: 'login', h: 'audit.html', m: 'سجل الدخول' }
+    { n: 'سجل الدخول', i: 'login', h: 'audit.html', m: 'سجل الدخول' },
+    { n: 'خطة الطوارئ', i: 'siren', h: 'emergency.html', m: 'خطة الطوارئ' }
   ];
   var ITEMS = ORDER;
 
@@ -108,7 +109,7 @@
     + 'html.sh-on #fxtog{display:none!important}'
     + 'html.sh-on #fxbottomnav{display:none!important}'
     + 'html.sh-on body{padding-bottom:0!important}'
-    + '.sh-case{display:grid;grid-template-rows:20.19% 18.85% 18.27% 17.69% 17.69% 7.31%;'
+    + '.sh-case{display:grid;grid-template-rows:15.64% 15.64% 15.64% 15.64% 15.64% 15.64% 6.16%;'
     + 'width:100%;max-width:460px;margin:0 auto;aspect-ratio:390/345;'
     + 'background:#2a1a0e url(shelf-bg.jpg) center/100% 100% no-repeat;border-radius:14px;overflow:hidden;'
     + 'box-shadow:0 10px 24px rgba(15,42,71,.18)}'
@@ -150,7 +151,7 @@
     + 'html.sh-bot body,html.bd-bot body{padding-bottom:112px!important}'
     + 'html.sh-on #fxTheme{margin:0}'
     + 'html.sh-on #fxShelf{margin-top:0}'
-    + 'html.sh-on .sh-case{aspect-ratio:390/430}'
+    + 'html.sh-on .sh-case{aspect-ratio:390/505}'
     + 'html.sh-on .sh-plq{white-space:normal;text-align:center;max-width:36%;line-height:1.15}'
     + 'html.sh-on .sh-nm{white-space:normal;overflow:visible;text-overflow:clip}'
     + 'html.sh-on .top a.btn{height:34px;padding:0 10px;font-size:11.5px}'
@@ -361,7 +362,7 @@
     var wrap = document.createElement('div');
     wrap.id = 'fxShelf';
     var html = '<div class="sh-case">';
-    for (var r = 0; r < 5; r++) {
+    for (var r = 0; r < Math.ceil(ITEMS.length / 3); r++) {
       html += '<div class="sh-row" style="grid-row:' + (r + 1) + '">';
       for (var c = 0; c < 3; c++) {
         var it = ITEMS[r * 3 + c];
@@ -666,7 +667,7 @@
     'index.html': 'house', 'tools.html': 'tools', 'hazards.html': 'hazard', 'incident.html': 'helmet',
     'dashboard.html': 'gauge', 'forms.html': 'doc', 'training.html': 'cap', 'firecheck.html': 'extinguisher', 'fxmonth.html': 'cal',
     'records.html': 'folder', 'proc-forms.html': 'flow', 'whatsapp.html': 'chat', 'tasks.html': 'tasks',
-    'audit.html': 'login', 'la7a.html': 'gavel', 'checklist.html': 'scales', 'risk.html': 'hazard',
+    'audit.html': 'login', 'la7a.html': 'gavel', 'emergency.html': 'siren', 'checklist.html': 'scales', 'risk.html': 'hazard',
     'injury.html': 'helmet', 'noise.html': 'gauge', 'heat.html': 'gauge', 'confined.html': 'helmet',
     'instructions.html': 'note', 'observations.html': 'note', 'obs-analysis.html': 'gauge',
     'team.html': 'tasks', 'dashboard-old.html': 'gauge'
@@ -873,16 +874,16 @@
     'records.html': '\u0627\u0644\u0633\u062c\u0644\u0627\u062a', 'proc-forms.html': '\u0627\u0644\u0625\u062c\u0631\u0627\u0621\u0627\u062a',
     'la7a.html': '\u0644\u0627\u0626\u062d\u0629 \u0627\u0644\u062c\u0632\u0627\u0621\u0627\u062a', 'whatsapp.html': '\u0648\u0627\u062a\u0633\u0627\u0628',
     'tasks.html': '\u0645\u0647\u0627\u0645\u064a', 'audit.html': '\u0633\u062c\u0644 \u0627\u0644\u062f\u062e\u0648\u0644',
-    'checklist.html': '\u0627\u0644\u0642\u0627\u0646\u0648\u0646'
+    'checklist.html': '\u0627\u0644\u0642\u0627\u0646\u0648\u0646', 'emergency.html': '\u062e\u0637\u0629 \u0627\u0644\u0637\u0648\u0627\u0631\u0626'
   };
   var DK_ICON = {
     'index.html': '\ud83c\udfe0', 'tools.html': '\ud83d\udee0\ufe0f', 'hazards.html': '\u26a0\ufe0f', 'incident.html': '\ud83e\ude96',
     'dashboard.html': '\u25d4', 'forms.html': '\u25a4', 'training.html': '\ud83c\udf93', 'firecheck.html': '\ud83e\uddef',
     'records.html': '\ud83d\uddc2\ufe0f', 'proc-forms.html': '\u21c4', 'la7a.html': '\u2696\ufe0f', 'whatsapp.html': '\ud83d\udcac',
-    'tasks.html': '\u2611\ufe0f', 'audit.html': '\u21e5', 'checklist.html': '\u2696\ufe0f', 'notes.html': '\ud83d\udccb'
+    'tasks.html': '\u2611\ufe0f', 'audit.html': '\u21e5', 'checklist.html': '\u2696\ufe0f', 'notes.html': '\ud83d\udccb', 'emergency.html': '\ud83d\udea8'
   };
   /* الحروف دي بتطلع مربع فاضي على الأجهزة، فبترسم SVG بدالها */
-  var DK_SVG = { 'dashboard.html': 1, 'forms.html': 1, 'firecheck.html': 1, 'proc-forms.html': 1, 'whatsapp.html': 1, 'audit.html': 1 };
+  var DK_SVG = { 'dashboard.html': 1, 'forms.html': 1, 'firecheck.html': 1, 'proc-forms.html': 1, 'whatsapp.html': 1, 'audit.html': 1, 'emergency.html': 1 };
   function buildDark() {
     if (isInner()) return;
     var host = document.querySelector('main') || document.body;

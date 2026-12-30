@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>خطة الطوارئ وتجربة الإخلاء | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612211513"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f9e3b0"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=20261230g")})</script>
+<!doctype html><html lang="ar" dir="rtl"><head><script src="standby-guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>خطة الطوارئ وتجربة الإخلاء | HSE Manager Mohamed Nagib</title><link rel="stylesheet" href="style.css?v=202612211513"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f9e3b0"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="beacon.js"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=20261230m")})</script>
 <style>
 .em-tabs{display:flex;gap:8px;margin:14px 0}
 .em-tabs button{flex:1;padding:11px;border:1.5px solid #cfd8dc;background:#fff;border-radius:11px;font:inherit;font-weight:800;color:#0f2a47;cursor:pointer}
@@ -31,7 +31,7 @@
 .em-row button{border:1px solid #cfd8dc;background:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer;color:#0f2a47}
 @media print{.top,nav,footer,.noprint,.em-tabs{display:none!important}#plan{border:0;padding:0;font-size:12.5px}main{padding:0}.box.hdrf{display:block!important}}
 </style></head><body>
-<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html" class=on>الأدوات والامتثال</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html">تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html">النماذج والسجلات الرسمية</a><a href="training.html">ملف التدريب</a><a href="induction.html">Safety Induction</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
+<div class="top"><a class="brand" href="index.html"><span class="logo pimg"><img src="photo.jpg" alt="Mohamed Nagib"></span><span><b>أدوات السلامة والصحة المهنية</b><small>إعداد: Mohamed Nagib · HSE Manager</small></span></a><nav><a href="index.html">الرئيسية</a><a href="tools.html" class=on>الأدوات والامتثال</a><a href="hazards.html">تحليل الأخطار وتقييم المخاطر</a><a href="incident.html">تحليل الحوادث</a><a href="dashboard.html">لوحة المؤشرات</a><a href="forms.html">النماذج والسجلات الرسمية</a><a href="training.html">ملف التدريب</a><a href="induction.html">Safety Induction</a><a href="firecheck.html">الفحص الشهري للطفايات</a><a href="proc-forms.html">نماذج الإجراءات</a><a href="https://hidden-boat-18b3.mohamed-salem2235.workers.dev/" target="_blank" rel="noopener">سجل الملاحظات والتدريب</a><a href="whatsapp.html">جروب الواتساب</a><a href="tasks.html">مهامي</a><a href="audit.html">سجل الدخول</a><a href="emergency.html">خطة الطوارئ</a></nav><a class="btn" href="#fb" onclick="fbOpen();return false">سجل مشاركة</a></div>
 <main>
 <a class="back" href="tools.html">← كل الأدوات</a>
 <div class="eyebrow">الطوارئ</div>
@@ -62,6 +62,7 @@
 (function(){
 var K='emer.v1',S={plan:{},drills:[]};
 try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s&&s.plan)S=s;}catch(e){}
+ if(!(s&&s.plan)&&window.EM_PRESET){S=JSON.parse(JSON.stringify(EM_PRESET));}
 function sv(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function q(x){return document.querySelector(x)}
 function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -70,7 +71,7 @@ S.plan=S.plan||{};S.plan.risks=S.plan.risks||['fire'];S.plan.roles=S.plan.roles|
 
 var F=[['fac','اسم المنشأة'],['site','الموقع / العنوان'],['act','النشاط'],['workers','عدد العاملين'],['floors','عدد الأدوار / المباني'],['lead','قائد الطوارئ'],['inner','رقم الطوارئ الداخلي'],['assembly','نقطة التجمع'],['assembly2','نقطة تجمع بديلة'],['hospital','أقرب مستشفى'],['hospTel','تليفون المستشفى'],['civil','الدفاع المدني'],['equip','معدات الطوارئ المتاحة'],['date','تاريخ الخطة']];
 function form(){
- q('#fg').innerHTML=F.map(function(f){return '<div><label>'+f[1]+'</label><input data-f="'+f[0]+'" value="'+esc(S.plan[f[0]]||(f[0]==='date'?today():''))+'" '+(f[0]==='date'?'type="date"':'')+'></div>'}).join('');
+ q('#fg').innerHTML=F.map(function(f){return '<div><label>'+f[1]+'</label><input data-f="'+f[0]+'" value="'+esc(S.plan[f[0]]||'')+'" '+(f[0]==='date'?'type="date"':'')+'></div>'}).join('');
  q('#fg').querySelectorAll('[data-f]').forEach(function(i){i.onchange=function(){S.plan[i.dataset.f]=i.value;sv();if(q('#plan').innerHTML)gen()}});
  q('#rk').innerHTML=EM.risks.map(function(r){return '<label><input type="checkbox" data-r="'+r.id+'" '+(S.plan.risks.indexOf(r.id)>=0?'checked':'')+'> '+esc(r.n)+'</label>'}).join('');
  q('#rk').querySelectorAll('[data-r]').forEach(function(c){c.onchange=function(){
@@ -88,11 +89,12 @@ function val(k,d){var v=S.plan[k];return (v===undefined||v==='')?(d||''):v}
 function gen(){
  var P=S.plan,rs=EM.risks.filter(function(r){return P.risks.indexOf(r.id)>=0});
  var h='';
- h+='<div style="text-align:center;margin-bottom:10px"><div style="font-size:12px;color:#5b6670">خطة الطوارئ والإخلاء</div><div style="font-size:20px;font-weight:800;color:#0f2a47">'+esc(val('fac','—'))+'</div><div style="font-size:13px">'+esc(val('site','—'))+' · '+esc(val('act','—'))+'</div><div style="font-size:12px;color:#5b6670;margin-top:4px">إصدار: '+esc(val('date',today()))+' · نسخة 1</div></div>';
+ h+='<div style="text-align:center;margin-bottom:10px"><div style="font-size:12px;color:#5b6670">خطة الطوارئ والإخلاء</div><div style="font-size:20px;font-weight:800;color:#0f2a47">'+esc(val('fac','—'))+'</div><div style="font-size:13px">'+esc(val('site','—'))+' · '+esc(val('act','—'))+'</div><div style="font-size:12px;color:#5b6670;margin-top:4px">إصدار: '+esc(val('date',''))+' · نسخة 1</div></div>';
  h+='<h2>1. الغرض والنطاق</h2><p>تهدف هذه الخطة إلى تحديد إجراءات الاستجابة لحالات الطوارئ المحتملة في موقع '+esc(val('fac','المنشأة'))+'، وتنظيم أدوار فريق الطوارئ، وضمان إخلاء العاملين ('+esc(val('workers','—'))+' عامل) بأمان إلى نقاط التجمع، وحماية الممتلكات والبيئة، والتنسيق مع الجهات الخارجية. تسري الخطة على جميع العاملين والمقاولين والزائرين داخل نطاق الموقع ('+esc(val('floors','—'))+').</p>';
  h+='<h2>2. المخاطر المحتملة</h2><ol>'+rs.map(function(r){return '<li>'+esc(r.n)+'</li>'}).join('')+'</ol>';
+ if(window.EM_PRESET&&EM_PRESET.dates){h+='<h3>مواعيد التنفيذ المتوقعة</h3><table><tr><th>الخطر</th><th>الموعد</th></tr>'+rs.map(function(r){var d=EM_PRESET.dates[r.id]||'';return d?'<tr><td>'+esc(r.n)+'</td><td>'+esc(d)+'</td></tr>':''}).join('')+'</table>'}
  h+='<h2>3. تنظيم الطوارئ والأدوار</h2><table><tr><th>الدور</th><th>المسؤول</th><th>التليفون</th></tr>';
- EM.roles.forEach(function(r){var v=(P.roles[r.id]||{});h+='<tr><td>'+esc(r.n)+'</td><td>'+esc(v.n||'—')+'</td><td>'+esc(v.t||'—')+'</td></tr>'});
+ EM.roles.forEach(function(r){var v=(P.roles[r.id]||{});h+='<tr><td>'+esc(r.n)+'</td><td>'+esc(v.n||'')+'</td><td>'+esc(v.t||'')+'</td></tr>'});
  h+='</table><h3>مسؤوليات مختصرة</h3><ul>'
   +'<li><b>قائد الطوارئ:</b> إدارة الحادث، إعلان حالة الطوارئ، قرار الإخلاء، التنسيق مع الجهات الخارجية.</li>'
   +'<li><b>منسق الإخلاء:</b> توجيه العاملين لمسارات الإخلاء، التأكد من خلو الأدوار، الفرز عند نقطة التجمع.</li>'
@@ -102,7 +104,7 @@ function gen(){
   +'<li><b>مسؤول المعدات والمرافق:</b> فصل الكهرباء والغاز عند اللزوم، وتشغيل أنظمة الإطفاء والإنارة الاحتياطية.</li></ul>';
  h+='<h2>4. الإبلاغ والإنذار</h2><ul><li>أي شخص يلاحظ خطراً يبلغ فوراً الرقم الداخلي <b>'+esc(val('inner','—'))+'</b> أو أقرب مسؤول.</li>'
   +'<li>قائد الطوارئ يقرر إطلاق الإنذار، ويُعلن الإخلاء عبر وسيلة الإنذار المعتمدة في الموقع.</li>'
-  +'<li>يُبلَّغ الدفاع المدني على <b>'+esc(val('civil','180'))+'</b> والمستشفى <b>'+esc(val('hospTel','—'))+'</b> ('+esc(val('hospital','—'))+') عند الحاجة.</li>'
+  +'<li>يُبلَّغ الدفاع المدني على <b>'+esc(val('civil','180'))+'</b> والمستشفى <b>'+esc(val('hospTel',''))+'</b> ('+esc(val('hospital','—'))+') عند الحاجة.</li>'
   +'<li>يُسجَّل زمن الإبلاغ وزمن الإنذار في سجل الحادث.</li></ul>';
  h+='<h2>5. الإخلاء ونقاط التجمع</h2><ul>'
   +'<li>نقطة التجمع الرئيسية: <b>'+esc(val('assembly','—'))+'</b> · البديلة: <b>'+esc(val('assembly2','—'))+'</b>.</li>'
@@ -120,9 +122,10 @@ function gen(){
   +'<tr><td>الطوارئ الداخلية</td><td>'+esc(val('inner','—'))+'</td></tr>'
   +'<tr><td>الدفاع المدني</td><td>'+esc(val('civil','180'))+'</td></tr>'
   +'<tr><td>الإسعاف</td><td>123</td></tr>'
-  +'<tr><td>'+esc(val('hospital','المستشفى'))+'</td><td>'+esc(val('hospTel','—'))+'</td></tr>'
+  +'<tr><td>'+esc(val('hospital','المستشفى'))+'</td><td>'+esc(val('hospTel',''))+'</td></tr>'
   +'<tr><td>قائد الطوارئ</td><td>'+esc((P.roles.lead||{}).t||'—')+'</td></tr></table>';
- h+='<p style="margin-top:14px;font-size:12px;color:#5b6670">اعتماد: ____________________  (قائد الموقع) — التاريخ: '+esc(val('date',today()))+'</p>';
+ if(window.EM_PRESET&&EM_PRESET.contacts){h+='<h3>أرقام فريق إدارة الطوارئ</h3><table><tr><th>الاسم</th><th>الوظيفة</th><th>التليفون</th></tr>'+EM_PRESET.contacts.map(function(c){return '<tr><td>'+esc(c.n)+'</td><td>'+esc(c.j)+'</td><td>'+esc(c.t)+'</td></tr>'}).join('')+'</table>'}
+ h+='<p style="margin-top:14px;font-size:12px;color:#5b6670">اعتماد: ____________________  (قائد الموقع) — التاريخ: '+esc(val('date',''))+'</p>';
  q('#plan').innerHTML=h;
 }
 q('#gen').onclick=function(){gen();q('#pmsg').textContent='اتولدت الخطة — راجعها واطبعها.'};
