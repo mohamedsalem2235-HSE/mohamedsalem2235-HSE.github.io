@@ -16,7 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-SRC = os.environ.get('STANDBY_SRC', 'https://old-bread-f5ce.mohamed-salem2235.workers.dev').rstrip('/')
+SRC = os.environ.get('STANDBY_SRC', 'https://hse.mohamed-salem2235.workers.dev').rstrip('/')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools')
 KEEP = {'.git', '.github', 'tools'}
