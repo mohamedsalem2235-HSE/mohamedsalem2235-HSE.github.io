@@ -750,7 +750,7 @@ const FXB='';
 function loadFX(){const ms=[0,1,2,3].map(i=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')});
  return Promise.all([(window.OFF?OFF.json(FXB+'fx-data.json','fx.data'):fetch(FXB+'fx-data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>({data:d}))).then(r=>r.data).catch(()=>null),
-  ...ms.map(m=>0))])
+  ...ms.map(m=>0)])
   .then(([inv,...cs])=>{FX.inv=inv;ms.forEach((m,i)=>FX.recs[m]=cs[i]||0)})}
 Promise.all([Promise.all(SHEETS.map(s=>(window.OFF?OFF.text(SRC+s,'sheet.'+s):fetch(SRC+s,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>({text:t})))
  .then(r=>{D[s]=csv(r.text)}).catch(()=>{if(s==='lti')return fetchLTI().then(function(t){D[s]=csv(t)});D[s]=D[s]||[]}))),loadFX()])

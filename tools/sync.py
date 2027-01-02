@@ -176,7 +176,7 @@ def add_standby_overrides(blobs):
         record_api_reads = re.compile(
             r"\.\.\.ms\.map\(m=>\(window\.OFF\?OFF\.json\(FXB\+'fxapi/rec\?m='\+m,'fx\.rec\.'\+m\):fetch\(FXB\+'fxapi/rec\?m='\+m,\{cache:'no-store'\}\)\.then\(r=>r\.json\(\)\)\.then\(d=>\(\{data:d\}\)\)\)\.then\(r=>\(r\.data\.records\|\|\[\]\)\.length\)\.catch\(\(\)=>0\)"
         )
-        advanced, api_count = record_api_reads.subn('...ms.map(m=>0)', advanced, count=1)
+        advanced, api_count = record_api_reads.subn('...ms.map(m=>0', advanced, count=1)
         if api_count == 0 and '...ms.map(m=>0)' not in advanced:
             raise RuntimeError('تعذر إيقاف طلبات سجلات الفحص الحية في النسخة الاحتياطية')
         if api_count > 1:
