@@ -224,6 +224,15 @@ def add_standby_overrides(blobs):
             raise RuntimeError('ظهر أكثر من عدد للأجهزة غير المكتملة في لوحة المؤشرات')
         blobs['advanced.html'] = advanced.encode('utf-8')
 
+    sw = blobs.get('sw.js')
+    if sw is not None:
+        sw = sw.decode('utf-8', 'replace')
+        cache_key = re.compile(r"(?m)^var C\s*=\s*(['\"])(sinco-v[^'\"]+?)(?:-standby)?\1\s*;")
+        sw, cache_count = cache_key.subn(lambda m: "var C = '%s-standby';" % m.group(2), sw, count=1)
+        if cache_count != 1 or "-standby';" not in sw:
+            raise RuntimeError('تعذر تحديث كاش النسخة الاحتياطية لإعادة تحميل صفحاتها')
+        blobs['sw.js'] = sw.encode('utf-8')
+
 
 def main():
     manifest = json.load(open(os.path.join(TOOLS, 'manifest.json'), encoding='utf-8'))

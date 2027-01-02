@@ -6,7 +6,7 @@
      الكامل. قبل كده الكاش كان بيتجاهل الشهر، فطلب شهر ممكن ياخد بيانات شهر تاني.
    - الكاش القديم بيتشال بعد ما الكاش الجديد يكتمل
 */
-var C = 'sinco-v20261231-n1';
+var C = 'sinco-v20261231-n1-standby';
 
 var PAGES = ['/','/index.html','/dashboard.html','/tools.html','/forms.html','/checklist.html',
   '/heat.html','/tasks.html','/risk.html','/records.html','/hazards.html','/observations.html',
